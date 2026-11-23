@@ -113,7 +113,6 @@ def upgrade() -> None:
             sa.UUID(),
             sa.ForeignKey("workspaces.id", ondelete="CASCADE"),
             nullable=True,
-            index=True,
         ),
     )
     op.add_column(
@@ -123,7 +122,6 @@ def upgrade() -> None:
             sa.UUID(),
             sa.ForeignKey("workspace_members.id", ondelete="SET NULL"),
             nullable=True,
-            index=True,
         ),
     )
     op.add_column(
@@ -147,8 +145,8 @@ def upgrade() -> None:
             nullable=True,
         ),
     )
-    op.create_index("ix_tasks_workspace_id", "tasks", ["workspace_id"])
-    op.create_index("ix_tasks_assigned_member_id", "tasks", ["assigned_member_id"])
+    op.execute("CREATE INDEX IF NOT EXISTS ix_tasks_workspace_id ON tasks (workspace_id)")
+    op.execute("CREATE INDEX IF NOT EXISTS ix_tasks_assigned_member_id ON tasks (assigned_member_id)")
 
     # 4. Extend task_status enum with BLOCKED value (PostgreSQL only)
     # For SQLite (used in testing), the Enum is stored as VARCHAR so no DDL needed.

@@ -1,0 +1,126 @@
+.homePage {
+  max-width: var(--maxw, 74rem);
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.metricCard {
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--line, #D5DEDE);
+  border-radius: var(--r, 12px);
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.metricIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--surface-2, #F5F8F8);
+  display: grid;
+  place-items: center;
+  color: var(--proof-text, #00787A);
+  flex-shrink: 0;
+}
+
+.metricVal {
+  font-family: var(--fm, monospace);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ink, #141A1A);
+  line-height: 1;
+}
+
+.metricLabel {
+  font-size: 0.82rem;
+  color: var(--ink-3, #6B7A7A);
+  margin-top: 0.25rem;
+}
+
+.banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--s-5);
+  padding: var(--s-6) var(--s-6);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--proof-line);
+  background:
+    radial-gradient(70% 140% at 100% 0%, color-mix(in srgb, var(--proof) 18%, transparent), transparent 60%),
+    var(--surface);
+  overflow: hidden;
+}
+.banner::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 4px;
+  background: var(--proof);
+}
+.bannerIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-lg);
+  background: var(--proof-tint);
+  color: var(--proof-text);
+  border: 1px solid var(--proof-line);
+}
+.bannerText { display: grid; gap: 4px; }
+.bannerKicker { font-size: var(--t-small); font-weight: 600; color: var(--proof-text); }
+.bannerText h2 {
+  font-family: var(--f-display);
+  font-size: var(--t-h2);
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0;
+  color: var(--ink);
+}
+.bannerText p { font-size: var(--t-body); color: var(--ink-2); margin: 0; line-height: 1.7; max-width: 60ch; }
+.bannerGain {
+  display: grid;
+  justify-items: center;
+  padding-inline: var(--s-5);
+  border-inline-start: 1px solid var(--line-soft);
+}
+.gainVal { font-family: var(--f-display); font-size: 2rem; font-weight: 700; color: var(--proof-text); line-height: 1.1; }
+.gainLabel { font-size: var(--t-micro); color: var(--ink-3); white-space: nowrap; }
+@media (max-width: 63.99rem) {
+  .banner { grid-template-columns: auto minmax(0, 1fr); }
+  .bannerGain { grid-column: 1 / -1; justify-items: start; border: 0; padding: 0; display: flex; gap: var(--s-2); align-items: baseline; }
+  .banner > button { grid-column: 1 / -1; justify-self: start; }
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.sectionTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink, #141A1A);
+  margin: 0;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.15rem;
+}

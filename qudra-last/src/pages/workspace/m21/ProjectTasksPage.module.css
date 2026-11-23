@@ -1,0 +1,475 @@
+/* ProjectTasksPage.module.css — لوحة مهام المشروع النشط (سجل الأدلة والتنفيذ) */
+
+.page {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: var(--s-6) var(--gutter) var(--s-16);
+  display: grid;
+  gap: var(--s-6);
+  overflow-x: clip;
+}
+
+/* ═══ بطاقة سياق المشروع القوية (السطح القوي الوحيد) ═══ */
+.projectHero {
+  --surface: #0F4140;
+  --ink: #F1FAF9;
+  --ink-2: #C3DCDA;
+  --ink-3: #94B8B5;
+  --line: #2C6260;
+  --line-soft: #1F4B49;
+  --proof: #22C9C6;
+  --proof-text: #7DEBE8;
+  --gap-text: #FFD566;
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(90% 140% at 100% 0%, rgba(46, 199, 199, 0.18), transparent 55%),
+    #0B3332;
+  color: var(--ink);
+  padding: var(--s-6);
+  display: grid;
+  gap: var(--s-4);
+  box-shadow: 0 24px 50px -32px rgba(11, 51, 50, 0.7);
+}
+
+.heroHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+.heroMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-size: var(--t-small);
+  color: var(--proof-text);
+  font-weight: 600;
+}
+
+.heroCompany {
+  color: var(--ink-2);
+}
+
+.heroTitle {
+  font-family: var(--f-display);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.heroTeam {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--line-soft);
+}
+
+.heroTeamLabel {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.heroTeamList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.teamMemberBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-small);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 3px var(--s-3);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+}
+
+.avSm {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: var(--t-micro);
+  font-weight: 700;
+  background: color-mix(in srgb, var(--hue, 180) 30%, var(--surface));
+  color: #fff;
+}
+
+/* ═══ شريط التحكم والفلترة ═══ */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  padding-bottom: var(--s-2);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.filterChips {
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px var(--s-3);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-soft);
+  background: var(--surface);
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: all var(--d-fast) var(--ease-out);
+}
+
+.filterChip:hover {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.filterChip[data-active='true'] {
+  background: var(--bg-selected);
+  border-color: var(--border-selected);
+  color: var(--ink);
+}
+
+.chipCount {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+.toolbarActions {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+}
+
+/* ═══ أعمدة اللوحة (4 أعمدة) ═══ */
+.boardGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(250px, 1fr));
+  gap: var(--s-4);
+  align-items: start;
+  overflow-x: auto;
+  padding-bottom: var(--s-4);
+}
+
+.column {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-xl);
+  display: flex;
+  flex-direction: column;
+  min-height: 480px;
+  overflow: hidden;
+}
+
+.colHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--s-4);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.colTitle {
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.colBadge {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  padding: 2px var(--s-2);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink-2);
+  border: 1px solid var(--line-soft);
+}
+
+.taskList {
+  list-style: none;
+  margin: 0;
+  padding: var(--s-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  flex: 1;
+}
+
+.taskCard {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  display: grid;
+  gap: var(--s-3);
+  cursor: pointer;
+  text-align: start;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  transition: border-color var(--d-fast) var(--ease-out), box-shadow var(--d-fast) var(--ease-out), transform var(--d-fast) var(--ease-out);
+}
+
+.taskCard:hover {
+  border-color: var(--border-selected);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.taskCard:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.taskHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+.taskTitle {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: var(--t-small);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.taskDesc {
+  font-size: var(--t-micro);
+  color: var(--ink-2);
+  line-height: 1.6;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.taskCaps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.capPill {
+  font-size: var(--t-micro);
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  padding: 1px var(--s-2);
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+}
+
+.taskFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--line-soft);
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+}
+
+.taskAssignee {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.taskDue {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.emptyColumn {
+  padding: var(--s-6) var(--s-4);
+  text-align: center;
+  color: var(--ink-3);
+  font-size: var(--t-small);
+  display: grid;
+  place-items: center;
+  gap: var(--s-2);
+}
+
+/* ═══ نافذة التفاصيل / التسليم (Drawer/Modal) ═══ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 32, 31, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--s-4);
+}
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-xl);
+  max-width: 620px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.35);
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-6);
+}
+
+.modalHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+.modalTitle {
+  font-family: var(--f-display);
+  font-size: var(--t-h3);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.closeBtn {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--ink-3);
+  padding: 4px;
+  border-radius: var(--r-md);
+  display: grid;
+  place-items: center;
+}
+
+.closeBtn:hover {
+  background: var(--hover-tint);
+  color: var(--ink);
+}
+
+.evidenceBenefitBox {
+  background: var(--proof-tint);
+  border: 1px solid var(--proof-line);
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  display: grid;
+  gap: var(--s-2);
+}
+
+.evidenceBenefitTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 700;
+  font-size: var(--t-small);
+  color: var(--proof-text);
+}
+
+.evidenceBenefitText {
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.formGrid {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.input, .textarea, .select {
+  width: 100%;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-body);
+}
+
+.textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.modalFoot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+}
+
+/* ═══ الاستجابة ═══ */
+@media (max-width: 63.99rem) {
+  .boardGrid {
+    grid-template-columns: repeat(4, 280px);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .heroHead {
+    flex-direction: column;
+  }
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .toolbarActions {
+    justify-content: stretch;
+  }
+  .toolbarActions > * {
+    flex: 1;
+  }
+}

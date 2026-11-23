@@ -1,0 +1,396 @@
+/* ═════════ InvitePage.module.css ═════════
+   لغة تصميم «دفتر تدقيق الأدلة» الحديثة
+*/
+
+.invScreen {
+  min-height: 100vh;
+  background: var(--ground, #EDF1F1);
+  padding: clamp(1.5rem, 4vh, 3.5rem) clamp(0.75rem, 2vw, 1.25rem);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.inner {
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.skip {
+  position: absolute;
+  top: 1.25rem;
+  inset-inline-start: 1.25rem;
+  background: none;
+  border: 0;
+  color: var(--ink-2);
+  font-size: var(--t-small, 0.85rem);
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--s-3);
+  transition: color 0.15s ease;
+}
+
+.skip:hover {
+  color: var(--ink);
+}
+
+.skip:focus-visible {
+  outline: 2px solid var(--proof);
+  outline-offset: 2px;
+}
+
+.invhead {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  min-width: 0;
+}
+
+.invhead > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.invav {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-pill, 50%);
+  background: var(--proof-text, #00787A);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.mainTitle {
+  font-family: var(--f-display, inherit);
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  font-weight: 700;
+  color: var(--ink, #141A1A);
+  margin: 0.2rem 0;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.lbl {
+  display: block;
+  font-size: var(--t-micro, 0.78rem);
+  font-weight: 600;
+  color: var(--ink-3, #6B7A7A);
+  margin-bottom: 0.35rem;
+}
+
+.box {
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--line, #D5DEDE);
+  border-radius: var(--r-xl, 16px);
+  padding: clamp(1rem, 2.5vw, 1.35rem);
+  margin-bottom: 1rem;
+  box-sizing: border-box;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.boxGap {
+  background: var(--gap-tint, #FFF8E6);
+  border: 1px solid var(--gap-line, #FFE082);
+  border-radius: var(--r-xl, 16px);
+  padding: clamp(1rem, 2.5vw, 1.35rem);
+  margin-bottom: 1rem;
+  box-sizing: border-box;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.sumtxt {
+  font-size: var(--t-body, 1rem);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.hr {
+  height: 1px;
+  background: var(--line-soft, #E4EBEB);
+  margin: 1rem 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.note {
+  font-size: var(--t-small, 0.82rem);
+  color: var(--ink-3);
+  margin: 0.5rem 0 0;
+  line-height: 1.5;
+}
+
+.noteHighlight {
+  font-size: var(--t-small, 0.88rem);
+  color: var(--ink-2);
+  margin: 0.75rem 0 0;
+  line-height: 1.5;
+}
+
+.noteHighlight b {
+  color: var(--proof-text, #00787A);
+  font-size: 1.05rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 48rem) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.subHeading {
+  font-size: var(--t-body, 0.95rem);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 0.5rem;
+}
+
+.subHeadingGap {
+  font-size: var(--t-body, 0.95rem);
+  font-weight: 700;
+  color: var(--gap-text, #B27B00);
+  margin: 0 0 0.5rem;
+}
+
+.invmsg {
+  background: var(--surface-2, #F5F8F8);
+  border: 1px solid var(--line-soft, #E4EBEB);
+}
+
+.invmsg p {
+  font-size: var(--t-body, 0.94rem);
+  color: var(--ink-2);
+  line-height: 1.65;
+  margin: 0.4rem 0 0;
+  font-style: normal;
+}
+
+.invact {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.8rem 0 0.9rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ctaPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2, 0.5rem);
+  min-height: 48px;
+  min-width: 13rem;
+  padding: 0 var(--s-5, 1.25rem);
+  border-radius: var(--r-pill, 999px);
+  background: var(--proof-text, #00787A);
+  color: #fff;
+  border: 1px solid var(--proof-text, #00787A);
+  font-family: inherit;
+  font-size: var(--t-body, 0.96rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.ctaPrimary:hover {
+  background: #006062;
+  transform: translateY(-1px);
+}
+
+.ctaPrimary:focus-visible {
+  outline: 2px solid var(--proof, #00B8B8);
+  outline-offset: 2px;
+}
+
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 9rem;
+  padding: 0 var(--s-5, 1.25rem);
+  border-radius: var(--r-pill, 999px);
+  background: var(--surface, #FFFFFF);
+  color: var(--ink-2);
+  border: 1px solid var(--line, #D5DEDE);
+  font-family: inherit;
+  font-size: var(--t-body, 0.94rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btnGhost:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+
+.btnGhost:focus-visible {
+  outline: 2px solid var(--proof);
+  outline-offset: 2px;
+}
+
+.noteFooter {
+  font-size: var(--t-small, 0.82rem);
+  color: var(--ink-3);
+  text-align: center;
+  line-height: 1.55;
+  margin: 0.5rem 0 0;
+}
+
+/* ─── بطاقات التأكيد والتراجع (State Cards) ─── */
+.stateCard {
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--line, #D5DEDE);
+  border-radius: var(--r-xl, 16px);
+  padding: clamp(2rem, 5vw, 3rem) clamp(1.5rem, 4vw, 2.5rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  box-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.08);
+}
+
+.stateIconSuccess {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--r-pill, 50%);
+  background: var(--proof-tint, #DFF4F4);
+  color: var(--proof-text, #00787A);
+  display: grid;
+  place-items: center;
+}
+
+.stateIconMuted {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--r-pill, 50%);
+  background: var(--surface-2, #F5F8F8);
+  color: var(--ink-3, #6B7A7A);
+  display: grid;
+  place-items: center;
+}
+
+.stateTitle {
+  font-family: var(--f-display);
+  font-size: clamp(1.35rem, 3.5vw, 1.75rem);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.stateDesc {
+  font-size: var(--t-body, 0.96rem);
+  color: var(--ink-2);
+  line-height: 1.65;
+  max-width: 36ch;
+  margin: 0;
+}
+
+.countdownBox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--proof-tint, #DFF4F4);
+  color: var(--proof-text, #00787A);
+  padding: 0.5rem 1rem;
+  border-radius: var(--r-pill, 999px);
+  font-size: var(--t-small, 0.85rem);
+  font-weight: 600;
+}
+
+.stateActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.undoBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: var(--r-pill, 999px);
+  background: var(--surface, #FFFFFF);
+  color: var(--ink-2);
+  border: 1px solid var(--line, #D5DEDE);
+  font-family: inherit;
+  font-size: var(--t-body, 0.92rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.undoBtn:hover {
+  background: var(--surface-2, #F5F8F8);
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+
+.undoBtn:focus-visible {
+  outline: 2px solid var(--proof);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .invact {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+  .ctaPrimary,
+  .btnGhost,
+  .undoBtn {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .stateActions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+  .stateActions > * {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}

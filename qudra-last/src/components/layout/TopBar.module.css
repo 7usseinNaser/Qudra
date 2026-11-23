@@ -1,0 +1,229 @@
+/* ═════════ TopBar — Evidence Ledger (UIUX_PLAN.md · 4.1) ═════════
+   سطح صلب بلا Glassmorphism، حد رفيع، ارتفاع ثابت --header-h.
+*/
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.in {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+  height: var(--header-h);
+  padding-inline: var(--gutter);
+  max-width: calc(var(--maxw) + 4rem);
+  margin-inline: auto;
+}
+
+.topbar .in {
+  max-width: none;
+}
+
+/* ─── Brand ─── */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-shrink: 0;
+  min-height: var(--target-min);
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: var(--r-md);
+}
+
+.nm {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0; /* عربي: لا تباعد سالب */
+  line-height: 1;
+}
+
+/* الجهة على الشاشات الكبيرة: الشعار داخل SideNav */
+@media (min-width: 64rem) {
+  .topbar .brand { display: none; } /* القرار 020: الشعار داخل SideNav للمساحتين */
+}
+
+/* ─── Talent primary nav ─── */
+.nav {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .nav {
+    display: flex;
+    align-items: stretch;
+    gap: var(--s-1);
+    height: 100%;
+  }
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--s-3);
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--d-fast) var(--ease-out);
+}
+
+.navLink:hover { color: var(--ink); }
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  inset-inline: var(--s-3);
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transition: transform var(--d-slow) var(--ease-out);
+}
+.navLink:hover::after { transform: scaleX(.35); background: var(--line); }
+.navLink:active { color: var(--ink); opacity: .75; }
+
+.navLink[aria-current='page'] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.navLink[aria-current='page']::after { background: var(--accent-selected); transform: scaleX(1); } /* قرار 018: مؤشر التحديد فيروزي */
+
+.navLink:focus-visible { outline-offset: -4px; }
+
+/* ─── End controls ─── */
+.end {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-inline-start: auto;
+}
+
+.search {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 40px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font-size: var(--t-small);
+  cursor: pointer;
+  transition: border-color var(--d-fast) var(--ease-out), color var(--d-fast) var(--ease-out);
+}
+.search:hover { border-color: var(--ink-3); color: var(--ink-2); }
+
+.searchLabel { min-width: 6rem; text-align: start; }
+
+.kbd {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  direction: ltr;
+  padding: 1px var(--s-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink-3);
+}
+
+@media (max-width: 47.99rem) {
+  .search {
+    width: var(--target-min);
+    height: var(--target-min);
+    padding: 0;
+    justify-content: center;
+    border-color: transparent;
+    background: transparent;
+  }
+  .searchLabel, .kbd { display: none; }
+}
+
+
+/* ─── Assessment stepper ─── */
+.stepper {
+  border-top: 1px solid var(--line-soft);
+  background: var(--surface-2);
+}
+
+.stepNav {
+  max-width: calc(var(--maxw) + 4rem);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.stepNav::-webkit-scrollbar { display: none; }
+
+.stepNav ol {
+  display: flex;
+  gap: var(--s-1);
+  margin: 0;
+  padding: var(--s-2) 0;
+  list-style: none;
+  min-width: max-content;
+}
+
+.stepBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-pill);
+  color: var(--ink-3);
+  font-size: var(--t-small);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--d-fast) var(--ease-out), color var(--d-fast) var(--ease-out);
+}
+.stepBtn:hover { background: var(--hover-tint); color: var(--ink); }
+
+.n {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+}
+
+.stepBtn[data-state='done'] { color: var(--ink-2); }
+.stepBtn[data-state='done'] .n {
+  /* v4: التقدّم محايد؛ الفيروزي للمثبت فقط */
+  border-color: var(--border-selected);
+  background: var(--bg-selected);
+  color: var(--ink);
+}
+
+.stepBtn[data-state='current'] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.stepBtn[data-state='current'] .n {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* على الموبايل: الخطوة الحالية فقط تعرض اسمها */
+@media (max-width: 47.99rem) {
+  .stepBtn:not([data-state='current']) .stepLabel { display: none; }
+  .stepBtn:not([data-state='current']) { padding: 0 var(--s-1); }
+}

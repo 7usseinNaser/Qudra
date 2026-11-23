@@ -1,0 +1,142 @@
+/* RequirementAnalysisPage.module.css: مبني على التوكنز ومتوافق مع PageKit */
+.capList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.capItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+  min-width: 0;
+}
+
+.capInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.capSkill {
+  font-size: var(--t-body);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.capConfidence {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-shrink: 0;
+}
+
+.confLabel {
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+}
+
+.confVal {
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--proof-text);
+}
+
+.confBar {
+  width: 5rem;
+}
+
+.ambiguityList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.ambiguityItem {
+  padding: var(--s-3) var(--s-4);
+  background: var(--surface-2);
+  border: 1px solid var(--gap-line);
+  border-radius: var(--r-md);
+  border-inline-start: 4px solid var(--gap);
+}
+
+.ambiguityText {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-body);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.warnIcon {
+  color: var(--gap);
+  font-size: 1rem;
+}
+
+.ambiguitySuggestion {
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  margin-top: var(--s-1);
+  padding-inline-start: var(--s-4);
+}
+
+.suggLabel {
+  font-weight: 700;
+  color: var(--proof-text);
+}
+
+.normList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.normItem {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+  font-size: var(--t-small);
+}
+
+.normFrom {
+  color: var(--ink-3);
+  text-decoration: line-through;
+}
+
+.normArrow {
+  color: var(--proof-text);
+  font-weight: 700;
+}
+
+.normTo {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 47.99rem) {
+  .capItem {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .capConfidence {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .confBar {
+    flex: 1;
+    max-width: 8rem;
+  }
+}

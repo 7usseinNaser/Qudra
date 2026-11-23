@@ -1,0 +1,52 @@
+/* InviteCandidatePage.module.css: مبني على التوكنز ومتوافق مع PageKit */
+.candidateChip {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+.candidateName {
+  font-weight: 600;
+  color: var(--ink);
+  flex: 1;
+}
+
+.previewMsg {
+  margin: 0;
+  padding: var(--s-4);
+  background: var(--surface-2);
+  border-inline-start: 4px solid var(--proof);
+  border-radius: var(--r-md);
+  color: var(--ink);
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.undoBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  background: var(--surface-2);
+  border: 1px solid var(--proof-line);
+  border-radius: var(--r-xl);
+  font-size: var(--t-body);
+  color: var(--ink);
+}
+
+.undoBar b {
+  color: var(--proof-text);
+}
+
+@media (max-width: 47.99rem) {
+  .undoBar {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}

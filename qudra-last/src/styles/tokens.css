@@ -1,0 +1,162 @@
+:root {
+  /* ─── design-system.html:7-41 (Official Primary Tokens) ─── */
+  --ground: #F7F9F9;
+  --surface: #FFFFFF;
+  --surface-2: #F2F5F5;
+  --line: #CCD6D6;
+  --line-soft: #E3E9E9;
+  --ink: #14201F;
+  --ink-2: #4E5D5D;
+  --ink-3: #5F6E6E;
+
+  /* المسار المُثبت */
+  --proof: #00B8B8;
+  --proof-text: #00605F;
+  --proof-tint: #E6F4F4;
+  --proof-line: #9ED6D6;
+
+  /* المسار الناقص */
+  --gap: #E0A300; /* القرار 021: كهرماني أغمق، حتى لا يُخلط بأصفر الإجراء #FFC107 */
+  --gap-text: #7A5500;
+  --gap-tint: #FDF4DF;
+  --gap-line: #F0CF7A;
+
+  --danger: #B42318;
+  --danger-tint: #FEF0EE;
+
+  --shadow: 0 1px 2px rgba(20,26,26,.05), 0 8px 24px -16px rgba(20,26,26,.28);
+
+  /* قرار الفريق 2026-11-12: Roboto. Roboto بلا حروف عربية، فالعربي يأخذ Noto Sans Arabic
+     (مصمَّم من Google لينسجم مع Roboto). المتصفح يختار الخط لكل حرف تلقائياً. */
+  --f-display: "Roboto", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+  --f-body: "Roboto", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+  --f-mono: "Roboto Mono", "Noto Sans Arabic", ui-monospace, monospace; /* العربي داخل mono يأخذ Noto */
+
+  /* ═══ v4 (QUDRA-v4-Frontend-Handoff/prototype/tokens.css) — المرجع منذ 2026-11-09 ═══ */
+  --r-xl: 16px;
+  /* 2026-11-09 (قرار 018): الزر الرئيسي أصفر قُدرة بنص داكن (11.9:1). واحد بكل شاشة. */
+  --action-primary: #FFC107;
+  --action-primary-hover: #F0B000;
+  --action-primary-active: #E0A300;
+  --action-primary-text: #1A1A1A;
+  /* التحديد التفاعلي (رابط نشط، عنصر مختار): فيروزي بتباين ≥3:1 للعناصر غير النصية */
+  --accent-selected: #008C8C;
+  --on-accent-selected: #FFFFFF;
+  --action-tonal: #FFF6D9;
+  --action-tonal-line: #F2CE5C;
+  --action-tonal-text: #1A1A1A;
+  --bg-selected: #F2F5F5;           /* التحديد محايد: الفيروزي للمثبت فقط (D11) */
+  --border-selected: #4E5D5D;
+  --border-strong: #7A8C8C;
+  --text-link: #00696B;
+  --container-max: 1200px;
+  --content-max: 720px;
+
+  --maxw: 74rem;
+  --prose: 62ch;
+
+  /* ═══ ألوان الهوية الخام — للشعار والرسوم فقط. في الواجهة استخدم التوكنز الدلالية ═══ */
+  --brand-yellow: #FFC107;
+  --brand-teal: #00B8B8;
+  --brand-dark: #1A1A1A;
+
+  /* Z-index — طبقات ثابتة بدل أرقام عشوائية */
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-header: 40;
+  --z-dropdown: 60;
+  --z-drawer: 80;
+  --z-modal: 100;
+  --z-toast: 120;
+
+  /* ═══ Evidence Ledger — Design System v2 (docs/ui-ux/UIUX_PLAN.md) ═══ */
+
+  /* Typography scale — 9 steps */
+  --t-display: 2rem;
+  --t-h1: 1.625rem;
+  --t-h2: 1.3125rem;
+  --t-h3: 1.125rem;
+  --t-body-lg: 1.0625rem;
+  --t-body: 0.9375rem;
+  --t-small: 0.8125rem; /* أصغر حجم مسموح للنص العربي */
+  --t-micro: 0.75rem;   /* Mono/أرقام فقط */
+
+  /* Spacing — 4px grid */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-10: 2.5rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+  --s-24: 6rem;
+
+  /* Radius — 4 values */
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-pill: 999px;
+
+  /* Layout */
+  --header-h: 60px;
+  --sidebar-w: 240px;
+  --bottomnav-h: 64px;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  /* Breakpoints (للتوثيق — CSS vars لا تعمل داخل @media):
+     sm 30rem(480) · md 48rem(768) · lg 64rem(1024) · xl 80rem(1280) — mobile-first */
+
+  /* Interaction */
+  --hover-tint: rgba(20, 26, 26, 0.045);
+  --active-tint: rgba(20, 26, 26, 0.08);
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px #00696B;
+  --target-min: 44px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --d-fast: 120ms;
+  --d-base: 200ms;
+  --d-slow: 320ms;
+
+  /* Semantic */
+  --info: #2250A8;
+  --info-tint: #EDF2FC;
+  --scrim: rgba(14, 18, 19, 0.4);
+
+  /* ─── Legacy & Interoperability Aliases (prototype.html compatibility) ─── */
+  --page: var(--ground);
+  --card: var(--surface);
+  --soft: var(--surface-2);
+  --line-2: var(--line);
+  --accent: var(--proof-text);
+  --accent-fill: var(--proof);
+  --accent-soft: var(--proof-tint);
+  --accent-line: var(--proof-line);
+  --gapc: var(--gap-text);
+  --gapc-fill: var(--gap);
+  --gapc-soft: var(--gap-tint);
+  --gapc-line: var(--gap-line);
+  --f: var(--f-body);
+  --fm: var(--f-mono);
+  --fd: var(--f-display);
+  --r: 8px;
+  --on-ink: #FFFFFF;
+  --field: var(--surface-2);
+
+  /* الظلال التفصيلية للنموذج */
+  --sh-1: 0 1px 2px rgba(26,26,26,.04), 0 10px 30px -20px rgba(26,26,26,.25);
+  --sh-2: 0 2px 6px rgba(26,26,26,.05), 0 22px 48px -28px rgba(26,26,26,.32);
+  --sh-btn: 0 6px 18px -8px rgba(0,120,122,.55);
+  --sh-card: 0 1px 2px rgba(20,32,32,.045), 0 12px 28px -18px rgba(20,32,32,.30), 0 2px 6px -3px rgba(20,32,32,.06);
+
+  --glowA: rgba(0,184,184,.11);
+  --glowB: rgba(255,193,7,.075);
+  --glowC: rgba(255,255,255,.55);
+  --barTop: rgba(255,255,255,.82);
+  --barSub: rgba(255,255,255,.74);
+  --barNav: rgba(255,255,255,.90);
+  --barFoot: rgba(255,255,255,.72);
+  --tex-op: .045;
+}

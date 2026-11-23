@@ -1,0 +1,126 @@
+/* ProcessOverlay: شاشة «جارٍ العمل» (UIUX 2026-11-09) */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: var(--s-4);
+  background: color-mix(in srgb, var(--ground) 72%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.card {
+  width: min(32rem, 100%);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: var(--s-6);
+  display: grid;
+  gap: var(--s-5);
+  box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--proof-text) 45%, transparent);
+}
+.card:focus { outline: none; }
+
+.head { display: flex; align-items: center; gap: var(--s-4); }
+.title { font-family: var(--f-display); font-size: var(--t-h2); font-weight: 700; color: var(--ink); line-height: 1.3; }
+.lead { color: var(--ink-2); font-size: var(--t-small); margin-top: 2px; }
+
+/* حلقة تدور أثناء العمل، وتصير علامة صح عند الاكتمال */
+.orb {
+  position: relative;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--action-primary-text);
+  background: var(--proof-tint);
+  transition: background var(--d-base) var(--ease-out);
+}
+.orb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--proof-line);
+  border-top-color: var(--proof);
+}
+.orb[data-done] { background: var(--proof); }
+.orb[data-done]::before { border-color: var(--proof); }
+
+.quote {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border-inline-start: 3px solid var(--border-selected);
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  position: relative;
+}
+
+.track { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.track span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--proof);
+  transition: width 0.6s var(--ease-out);
+  margin-inline-start: 0;
+}
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.steps li { display: flex; align-items: flex-start; gap: var(--s-3); color: var(--ink-3); transition: color var(--d-base); }
+.steps li[data-state='active'] { color: var(--ink); font-weight: 600; }
+.steps li[data-state='done'] { color: var(--ink-2); }
+
+.mark {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--action-primary-text);
+  transition: background var(--d-base), border-color var(--d-base);
+}
+.steps li[data-state='active'] .mark { border-color: var(--proof); border-top-color: transparent; }
+.steps li[data-state='done'] .mark { background: var(--proof); border-color: var(--proof); }
+
+.label { display: grid; gap: 2px; }
+.result { font-size: var(--t-small); font-weight: 500; color: var(--proof-text); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card { animation: cardIn 320ms var(--ease-out) both; }
+  .backdrop { animation: fadeIn 200ms ease-out both; }
+  .orb:not([data-done])::before { animation: spin 0.9s linear infinite; }
+  .orb[data-done] { animation: pop 380ms var(--ease-out); }
+  .steps li[data-state='active'] .mark { animation: spin 0.9s linear infinite; }
+  .steps li[data-state='done'] .mark svg { animation: pop 300ms var(--ease-out); }
+  .result { animation: fadeIn 300ms ease-out both; }
+  .quote::after {
+    /* شريط ضوء يمر على النص: «نقرأ ما كتبت» */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to left, transparent, color-mix(in srgb, var(--proof) 18%, transparent), transparent);
+    transform: translateX(100%);
+    animation: scan 1.6s ease-in-out infinite;
+  }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.12); } 100% { transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+@keyframes scan { to { transform: translateX(-100%); } }

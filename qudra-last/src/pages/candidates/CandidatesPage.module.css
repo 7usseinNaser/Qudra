@@ -1,0 +1,257 @@
+/* ═════════ CandidatesPage.module.css ═════════
+   مطابق حرفياً لـ prototype.html (#s4)
+*/
+
+.candsPage {
+  padding-bottom: 4rem;
+}
+
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+  margin-bottom: 1.2rem;
+}
+
+.back {
+  background: none;
+  border: none;
+  color: var(--ink-2);
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.82rem;
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+.scrt {
+  font-size: var(--t-h1);
+  line-height: 1.46;
+  font-weight: 700;
+  letter-spacing: 0; /* عربي: لا تباعد سالب */
+  margin-bottom: 0.4rem;
+}
+
+.scrp {
+  color: var(--ink-2);
+  max-width: 64ch;
+}
+
+.cands {
+  display: grid;
+  gap: 0.7rem;
+}
+
+/* ── سطر المرشح — Ledger Row (UIUX-4.2) ──
+   Desktop: سطر واحد بأعمدة ثابتة · Mobile: كتلة منظمة بمناطق شبكة */
+.cand {
+  display: grid;
+  grid-template-columns: 1.5rem 44px minmax(9rem, 1.1fr) minmax(0, 2fr) 5.5rem 8.5rem auto auto;
+  grid-template-areas: "rk av who chips sc rdy why inv";
+  align-items: center;
+  column-gap: var(--s-4);
+  row-gap: var(--s-3);
+  width: 100%;
+  padding: var(--s-4) var(--s-5);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  text-align: start;
+  font-family: inherit;
+  color: inherit;
+  transition: border-color var(--d-fast) var(--ease-out);
+}
+.cand:hover { border-color: var(--ink-3); }
+
+.cand .rk { grid-area: rk; }
+.cand .av { grid-area: av; }
+.cand .who { grid-area: who; min-width: 0; }
+.cand .chips { grid-area: chips; min-width: 0; }
+.cand .sc { grid-area: sc; }
+.cand .rdy { grid-area: rdy; }
+.cand .whybtn { grid-area: why; }
+.cand .cinv { grid-area: inv; }
+
+@media (max-width: 63.99rem) {
+  .cand {
+    grid-template-columns: 1.5rem 44px minmax(0, 1fr) 5.5rem;
+    grid-template-areas:
+      "rk av who sc"
+      "chips chips chips chips"
+      "rdy rdy why inv";
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .cand {
+    grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-areas:
+      "av who who sc"
+      "chips chips chips chips"
+      "rdy rdy rdy rdy"
+      "why why inv inv";
+    padding: var(--s-4);
+  }
+  .cand .rk { display: none; }
+  .cand .sc { width: auto; text-align: end; }
+  .cand .whybtn, .cand .cinv { width: 100%; min-height: var(--target-min); }
+}
+
+.cand.lead {
+  border-color: var(--ink);
+}
+
+.cand.won {
+  border-color: var(--accent-fill);
+}
+
+.cand .rk {
+  font-family: var(--fm);
+  font-size: 0.8rem;
+  color: var(--ink-3);
+  width: 22px;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.cand .av {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  flex: none;
+}
+
+
+.cand .who h3 {
+  font-size: 1.02rem;
+  margin: 0;
+}
+
+.cand .who p {
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  font-family: var(--fm);
+  margin: 0.15rem 0 0;
+}
+
+.cand .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cand .sc {
+  text-align: center;
+}
+
+.cand .sc .v {
+  font-family: var(--fm);
+  font-size: 1.4rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.cand .sc .tr {
+  height: 4px;
+  background: var(--soft);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 0.25rem;
+}
+
+.cand .sc .tr i {
+  display: block;
+  height: 100%;
+  background: var(--accent-fill);
+  border-radius: 2px;
+  transition: width 0.45s ease;
+}
+
+
+
+.whybtn {
+  flex: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 8px;
+  height: 42px;
+  padding: 0 1.1rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s;
+  font-family: inherit;
+}
+
+.whybtn:hover {
+  border-color: var(--ink);
+}
+
+.cinv {
+  flex: none;
+  height: 42px;
+  padding: 0 1.2rem;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+}
+
+.cinv:hover {
+  background: #00696b;
+}
+
+/* ── الحالات ── */
+.pillReady {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-line);
+}
+
+.pillNear {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: #fdf6ec;
+  color: #b88230;
+  border: 1px solid #faecd8;
+}
+
+.pillFar {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: var(--soft);
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+}

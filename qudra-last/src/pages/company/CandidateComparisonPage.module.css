@@ -1,0 +1,22 @@
+/* مقارنة المرشحين (UIUX 2026-11-16) */
+.person { display: flex; align-items: center; gap: var(--s-3); }
+.avatar { flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: var(--t-h3); }
+.pct { display: grid; justify-items: end; font-family: var(--f-display); font-size: var(--t-h2); font-weight: 700; color: var(--ink); line-height: 1.1; }
+.pct small { font-family: var(--f-body); font-size: var(--t-micro); font-weight: 500; color: var(--ink-3); }
+
+.tableWrap { overflow-x: auto; margin-inline: calc(var(--s-2) * -1); }
+.table { width: 100%; border-collapse: collapse; min-width: 480px; }
+.table th, .table td { padding: var(--s-3) var(--s-2); text-align: start; border-top: 1px solid var(--line-soft); vertical-align: middle; }
+.table thead th { border-top: 0; font-size: var(--t-small); font-weight: 600; color: var(--ink-3); }
+.table tbody th { font-weight: 600; color: var(--ink); }
+.table tbody th small { display: block; font-size: var(--t-micro); font-weight: 400; color: var(--ink-3); }
+.table td:last-child, .table thead th:last-child { background: var(--surface-2); }
+.capName { display: block; white-space: nowrap; }
+
+.cell { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-small); font-weight: 600; white-space: nowrap; }
+.cell[data-state='proven'] { color: var(--proof-text); }
+.cell[data-state='claimed'] { color: var(--ink-2); }
+.cell[data-state='gap'] { color: var(--gap-text); }
+.cell i { width: 12px; height: 12px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--border-strong); background: repeating-linear-gradient(-45deg, var(--border-strong) 0 1.5px, transparent 1.5px 4px); }
+
+.verdict { font-family: var(--f-display); font-size: clamp(1.25rem, 2.2vw, 1.75rem); font-weight: 700; line-height: 1.5; color: var(--ink); max-width: 32ch; }

@@ -1,0 +1,298 @@
+/* ═════════ SignUpPage.module.css ═════════
+   Reconstruction حرفي ودقيق من prototype.html (#auth)
+*/
+
+.auth {
+  min-height: 100vh;
+  background: var(--card);
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden; /* UIUX-B: كان الشعار الزخرفي يسبب شريط تمرير أفقي */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.band {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 180px;
+  background: linear-gradient(180deg, var(--accent-soft) 0%, transparent 100%);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bandMark {
+  position: absolute;
+  inset-inline-end: -40px;
+  top: -30px;
+  width: 280px;
+  height: auto;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.skip {
+  position: absolute;
+  top: 1.1rem;
+  inset-inline-start: 1.1rem;
+  z-index: 3;
+  background: none;
+  border: 0;
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  transition: color 0.2s;
+}
+
+.skip:hover {
+  color: var(--ink);
+}
+
+.inner {
+  width: 100%;
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vh, 5rem) 1.2rem 3rem;
+  position: relative;
+}
+
+.top {
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+
+.topLogo {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto;
+  display: block;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.top h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0; /* عربي: لا تباعد سالب */
+  margin-top: 0.8rem;
+  color: var(--ink);
+}
+
+.top p {
+  color: var(--ink-2);
+  font-size: 0.89rem;
+  margin-top: 0.35rem;
+  line-height: 1.6;
+}
+
+.fields {
+  display: grid;
+  gap: 1.1rem;
+  margin-bottom: 1.4rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.6rem 0.9rem;
+  transition: border-color 0.18s, background 0.18s;
+}
+
+.field:focus-within {
+  border-color: var(--accent);
+  background: var(--card);
+}
+
+.field label {
+  /* UIUX-G: كان Mono بتباعد حروف يقطّع العربية، صار خط النص العادي */
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.field input {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0;
+  outline: none;
+  min-height: 26px;
+}
+
+.field input::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.cta {
+  min-height: 48px;
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  box-shadow: 0 10px 26px -10px rgba(0, 120, 122, 0.65);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  background: #00696B;
+}
+
+.alt {
+  text-align: center;
+  font-size: 0.87rem;
+  color: var(--ink-2);
+  margin-top: 1rem;
+}
+
+.alt button {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.87rem;
+  padding: 0.3rem 0.5rem;
+}
+
+.alt button:hover {
+  text-decoration: underline;
+}
+
+.errorBanner {
+  background: var(--danger-tint, #FBE7E5);
+  color: var(--danger, #C2372B);
+  padding: 0.75rem 1rem;
+  border-radius: var(--r-md, 8px);
+  font-size: var(--t-small, 0.85rem);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  border: 1px solid var(--danger-line, #F6B8B3);
+}
+
+.termsGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.3rem 0;
+}
+
+.termsLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  user-select: none;
+  font-size: var(--t-small, 0.85rem);
+  color: var(--ink-2);
+  min-height: 44px;
+}
+
+.termsInput {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.termsBox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1.5px solid var(--line-2, #D5DEDE);
+  background: var(--surface, #FFFFFF);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+
+.termsInput:focus-visible + .termsBox {
+  outline: 2px solid var(--proof, #00B8B8);
+  outline-offset: 2px;
+}
+
+.termsInput:checked + .termsBox {
+  background: var(--proof-text, #00787A);
+  border-color: var(--proof-text, #00787A);
+}
+
+.termsInput:checked + .termsBox::after {
+  content: "";
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.termsText {
+  flex: 1;
+  line-height: 1.5;
+}
+
+.termsLink {
+  color: var(--proof-text, #00787A);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.termsNotice {
+  font-size: var(--t-micro, 0.78rem);
+  color: var(--ink-3, #6B7A7A);
+  padding-inline-start: 1.8rem;
+}
+
+/* UIUX-G: اختيار نوع الحساب أعلى النموذج */
+.audience {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  margin: 0 0 var(--s-5);
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+}
+.audience button {
+  min-height: 40px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--d-fast) var(--ease-out), color var(--d-fast) var(--ease-out);
+}
+.audience button[aria-checked='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--sh-1);
+}
+
+/* UIUX 2026-11-14: عمودان على ≥1024: النموذج + لوحة «لماذا قُدرة» */
+.split { display: block; width: 100%; }
+@media (min-width: 64rem) {
+  .auth { justify-content: stretch; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); min-height: 100vh; }
+  .split > :first-child { align-self: center; }
+}

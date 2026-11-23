@@ -20,9 +20,9 @@ depends_on: Union[str, Sequence[str], None] = None
 
 def upgrade() -> None:
     bind = op.get_bind()
-    problem_status = sa.Enum('DRAFT', 'ANALYZING', 'ANALYZED', 'FAILED', name='problem_status')
+    problem_status = postgresql.ENUM('DRAFT', 'ANALYZING', 'ANALYZED', 'FAILED', name='problem_status', create_type=False)
     if bind.dialect.name == 'postgresql':
-        problem_status.create(bind, checkfirst=True)
+        sa.Enum('DRAFT', 'ANALYZING', 'ANALYZED', 'FAILED', name='problem_status').create(bind, checkfirst=True)
 
     # 1. Create problems table
     op.create_table(

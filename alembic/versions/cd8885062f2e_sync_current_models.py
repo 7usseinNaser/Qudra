@@ -192,55 +192,10 @@ def upgrade() -> None:
     op.add_column(
         'evidence',
         sa.Column(
-            'score',
-            sa.Float(),
-            nullable=False,
-            server_default=sa.text('0')
-        )
-    )
-
-    op.add_column(
-        'evidence',
-        sa.Column(
             'quality',
             sa.Float(),
             nullable=False,
             server_default=sa.text('0')
-        )
-    )
-
-    verification_status_enum = postgresql.ENUM(
-        'PENDING',
-        'VERIFIED',
-        'REJECTED',
-        name='verification_status',
-        create_type=False
-    )
-
-    verification_status_enum.create(
-        op.get_bind(),
-        checkfirst=True
-    )
-
-    op.add_column(
-        'evidence',
-        sa.Column(
-            'verification_status',
-            verification_status_enum,
-            nullable=False,
-            server_default='PENDING'
-        )
-    )
-
-    op.add_column(
-        'evidence',
-        sa.Column(
-            'evidence_metadata',
-            sa.JSON().with_variant(
-                postgresql.JSONB(astext_type=sa.Text()),
-                'postgresql'
-            ),
-            nullable=True
         )
     )
 

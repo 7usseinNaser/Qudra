@@ -1,0 +1,79 @@
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-6);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-8);
+}
+
+.lead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+.leading { flex-shrink: 0; }
+
+.text { min-width: 0; }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-1);
+  font-size: var(--t-small);
+  color: var(--ink-3);
+}
+
+.title {
+  font-family: var(--f-display);
+  font-size: var(--t-h1);
+  font-weight: 700;
+  line-height: 1.46;
+  letter-spacing: 0; /* عربي: لا تباعد سالب */
+  color: var(--ink);
+}
+
+.desc {
+  margin-top: var(--s-2);
+  max-width: 65ch;
+  font-size: var(--t-body);
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 47.99rem) {
+  .head { margin-bottom: var(--s-6); align-items: stretch; }
+  .title { font-size: var(--t-h2); }
+  .actions { width: 100%; }
+  .actions > * { flex: 1 1 auto; }
+}
+
+/* زر رجوع اختياري (قوالب B وD) */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  margin-bottom: var(--s-3);
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: var(--t-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--d-fast) var(--ease-out);
+}
+.back:hover { color: var(--ink); }
+.back svg { transition: transform var(--d-fast) var(--ease-out); }
+.back:hover svg { transform: translateX(3px); }

@@ -14,12 +14,14 @@ depends_on = None
 
 
 def upgrade() -> None:
+    bind = op.get_bind()
     op.add_column("projects", sa.Column("technologies", sa.Text(), nullable=True))
     op.add_column("projects", sa.Column("contribution", sa.Text(), nullable=True))
 
-    op.add_column("user_capabilities", sa.Column("evidence_strength", sa.Float(), nullable=False, server_default="0.0"))
-    op.add_column("user_capabilities", sa.Column("evidence_count", sa.Integer(), nullable=False, server_default="0"))
-    op.add_column("user_capabilities", sa.Column("breakdown", sa.Text(), nullable=True))
+    if bind.dialect.name == "postgresql":
+        op.execute("ALTER TABLE user_capabilities ADD COLUMN IF NOT EXISTS evidence_strength FLOAT NOT NULL DEFAULT 0.0")
+        op.execute("ALTER TABLE user_capabilities ADD COLUMN IF NOT EXISTS evidence_count INTEGER NOT NULL DEFAULT 0")
+        op.execute("ALTER TABLE user_capabilities ADD COLUMN IF NOT EXISTS breakdown TEXT")
 
 
 def downgrade() -> None:
