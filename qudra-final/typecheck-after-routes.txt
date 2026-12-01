@@ -1,0 +1,7 @@
+
+> typecheck
+> npm run typecheck --prefix qudra-final
+
+
+> qudra@0.1.0 typecheck
+> tsc --noEmit

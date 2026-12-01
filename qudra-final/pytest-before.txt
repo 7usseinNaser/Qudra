@@ -1,0 +1,2065 @@
+.FFF............FFF.............FFF.FFFFFFFFF.........F................. [ 45%]
+...........FFFF..F.FFFFFFFFFFF.......FF.F..................F.FEEEEEEEEEE [ 91%]
+EEEEEEEEEEEEF                                                            [100%]
+=================================== ERRORS ====================================
+___________________ ERROR at setup of test_create_workspace ___________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DBBB050>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DBBB050>
+email = 'owner_0db34398@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+______________ ERROR at setup of test_create_workspace_duplicate ______________
+
+client = <starlette.testclient.TestClient object at 0x000001785DB9D220>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DB9D220>
+email = 'owner_da1faf0b@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+____________ ERROR at setup of test_create_workspace_without_team _____________
+
+client = <starlette.testclient.TestClient object at 0x000001785DB9D7F0>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DB9D7F0>
+email = 'owner_ab005cdc@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+____________________ ERROR at setup of test_get_workspace _____________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DBDED50>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DBDED50>
+email = 'owner_babfca9f@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+_______________ ERROR at setup of test_get_workspace_not_found ________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC0E360>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC0E360>
+email = 'owner_88f2c24c@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+_______________ ERROR at setup of test_get_workspace_forbidden ________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DD53F50>
+
+    @pytest.fixture()
+    def other_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"other_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:73:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DD53F50>
+email = 'other_6588a29e@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+________________ ERROR at setup of test_list_workspace_members ________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DD37FB0>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DD37FB0>
+email = 'owner_12d8654e@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+______________ ERROR at setup of test_list_workspace_tasks_empty ______________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC1A930>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC1A930>
+email = 'owner_d5164e94@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+________________ ERROR at setup of test_create_workspace_task _________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DB9F260>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DB9F260>
+email = 'owner_98f62663@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+_ ERROR at setup of test_workspace_transitions_to_in_progress_on_task_create __
+
+client = <starlette.testclient.TestClient object at 0x000001785DC0C6E0>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC0C6E0>
+email = 'owner_6135bdea@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+______________________ ERROR at setup of test_start_task ______________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC0DDC0>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC0DDC0>
+email = 'owner_a2f63e0d@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+_______________ ERROR at setup of test_start_task_invalid_state _______________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC83200>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC83200>
+email = 'owner_be941375@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+____________________ ERROR at setup of test_complete_task _____________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DBBB5C0>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DBBB5C0>
+email = 'owner_731fb5b2@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+______________ ERROR at setup of test_complete_todo_task_invalid ______________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC83590>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC83590>
+email = 'owner_47155de6@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+_________________ ERROR at setup of test_block_task_from_todo _________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC0F110>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC0F110>
+email = 'owner_d3825fcb@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+_____________ ERROR at setup of test_block_task_from_in_progress ______________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC0FE30>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC0FE30>
+email = 'owner_a261b226@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+________________ ERROR at setup of test_complete_blocked_task _________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC1BF80>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC1BF80>
+email = 'owner_8834ab7e@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+__________________ ERROR at setup of test_workspace_progress __________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DD368A0>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DD368A0>
+email = 'owner_0e13206a@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+_______________ ERROR at setup of test_workspace_auto_complete ________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DD52F30>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DD52F30>
+email = 'owner_0e52b3bd@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+__________ ERROR at setup of test_create_task_in_completed_workspace __________
+
+client = <starlette.testclient.TestClient object at 0x000001785DBDD1F0>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DBDD1F0>
+email = 'owner_3885a58b@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+________________ ERROR at setup of test_unauthenticated_access ________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC0CB30>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC0CB30>
+email = 'owner_7a331b25@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+___________________ ERROR at setup of test_get_task_detail ____________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC0E960>
+
+    @pytest.fixture()
+    def owner_token(client: TestClient) -> str:
+>       return _register_and_login(client, f"owner_{uuid.uuid4().hex[:8]}@test.com")
+
+tests\test_workspace.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC0E960>
+email = 'owner_9b7bf23f@test.com', password = 'Test1234!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+----------------------------- Captured log setup ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+================================== FAILURES ===================================
+____________ test_problem_analyzer_creates_normalized_capabilities ____________
+
+client = <starlette.testclient.TestClient object at 0x000001785D6F7FB0>
+
+    def test_problem_analyzer_creates_normalized_capabilities(client):
+        """Problem Analyzer should extract capabilities and deduplicate them via normalization."""
+>       headers = _auth_headers(client, email="analyzer_user@example.com")
+
+tests\test_ai_features_spec.py:38:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785D6F7FB0>
+email = 'analyzer_user@example.com'
+
+    def _auth_headers(client, email="features_test@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana Tafish"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_ai_features_spec.py:13: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+_______________ test_project_with_technologies_and_contribution _______________
+
+client = <starlette.testclient.TestClient object at 0x000001785D7C4440>
+
+    def test_project_with_technologies_and_contribution(client):
+        """Project entity can store technologies, contribution, and auto-generates project evidence."""
+>       headers = _auth_headers(client, email="project_user@example.com")
+
+tests\test_ai_features_spec.py:75:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785D7C4440>
+email = 'project_user@example.com'
+
+    def _auth_headers(client, email="features_test@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana Tafish"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_ai_features_spec.py:13: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+________________ test_capability_profile_multi_factor_scoring _________________
+
+client = <starlette.testclient.TestClient object at 0x000001785D7864B0>
+
+    def test_capability_profile_multi_factor_scoring(client):
+        """Test the exact multi-factor evidence scoring formula:
+        Practical 40% + Project 30% + Oral 20% + Freshness 10%.
+        """
+>       headers = _auth_headers(client, email="dana_tafish@example.com")
+
+tests\test_ai_features_spec.py:134:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785D7864B0>
+email = 'dana_tafish@example.com'
+
+    def _auth_headers(client, email="features_test@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana Tafish"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_ai_features_spec.py:13: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+_______________________ test_create_and_list_capability _______________________
+
+client = <starlette.testclient.TestClient object at 0x000001785D985520>
+
+    def test_create_and_list_capability(client):
+>       headers = _register_and_login(client)
+
+tests\test_capabilities.py:14:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785D985520>
+email = 'dana@example.com'
+
+    def _register_and_login(client, email="dana@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       token = resp.json()["access_token"]
+E       KeyError: 'access_token'
+
+tests\test_capabilities.py:9: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+__________________ test_create_duplicate_capability_rejected __________________
+
+client = <starlette.testclient.TestClient object at 0x000001785D987200>
+
+    def test_create_duplicate_capability_rejected(client):
+>       headers = _register_and_login(client)
+
+tests\test_capabilities.py:31:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785D987200>
+email = 'dana@example.com'
+
+    def _register_and_login(client, email="dana@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       token = resp.json()["access_token"]
+E       KeyError: 'access_token'
+
+tests\test_capabilities.py:9: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+________________________ test_get_capability_not_found ________________________
+
+client = <starlette.testclient.TestClient object at 0x000001785D786E70>
+
+    def test_get_capability_not_found(client):
+>       headers = _register_and_login(client)
+
+tests\test_capabilities.py:38:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785D786E70>
+email = 'dana@example.com'
+
+    def _register_and_login(client, email="dana@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       token = resp.json()["access_token"]
+E       KeyError: 'access_token'
+
+tests\test_capabilities.py:9: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+_____________________ test_api_get_my_capabilities_scores _____________________
+
+client = <starlette.testclient.TestClient object at 0x000001785D9F1B50>
+
+    def test_api_get_my_capabilities_scores(client):
+>       headers = _auth_headers(client, email="api_caps@example.com")
+
+tests\test_capability_score.py:474:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785D9F1B50>
+email = 'api_caps@example.com'
+
+    def _auth_headers(client, email="scorer@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Scorer User"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_capability_score.py:25: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+____________________ test_api_get_single_capability_score _____________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DA03BF0>
+
+    def test_api_get_single_capability_score(client):
+>       headers = _auth_headers(client, email="single_score@example.com")
+
+tests\test_capability_score.py:504:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DA03BF0>
+email = 'single_score@example.com'
+
+    def _auth_headers(client, email="scorer@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Scorer User"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_capability_score.py:25: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+________________________ test_api_recalculate_endpoint ________________________
+
+client = <starlette.testclient.TestClient object at 0x000001785D640E00>
+
+    def test_api_recalculate_endpoint(client):
+>       headers = _auth_headers(client, email="api_recalc@example.com")
+
+tests\test_capability_score.py:542:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785D640E00>
+email = 'api_recalc@example.com'
+
+    def _auth_headers(client, email="scorer@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Scorer User"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_capability_score.py:25: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+____________________ test_api_invalid_capability_not_found ____________________
+
+client = <starlette.testclient.TestClient object at 0x000001785D9D1F70>
+
+    def test_api_invalid_capability_not_found(client):
+>       headers = _auth_headers(client, email="notfound_test@example.com")
+
+tests\test_capability_score.py:565:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785D9D1F70>
+email = 'notfound_test@example.com'
+
+    def _auth_headers(client, email="scorer@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Scorer User"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_capability_score.py:25: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+___________ test_automatic_recalculation_on_evidence_status_change ____________
+
+client = <starlette.testclient.TestClient object at 0x000001785D987AA0>
+
+    def test_automatic_recalculation_on_evidence_status_change(client):
+        """When an evidence status is updated (e.g.
+
+        VERIFIED -> REJECTED), recalculation occurs automatically.
+        """
+>       headers = _auth_headers(client, email="auto_recalc@example.com")
+
+tests\test_capability_score.py:579:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785D987AA0>
+email = 'auto_recalc@example.com'
+
+    def _auth_headers(client, email="scorer@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Scorer User"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_capability_score.py:25: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+____________ test_create_oral_evidence_updates_capability_profile _____________
+
+client = <starlette.testclient.TestClient object at 0x000001785D986F90>
+
+    def test_create_oral_evidence_updates_capability_profile(client):
+>       headers = _auth_headers(client)
+
+tests\test_evidence.py:13:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785D986F90>
+email = 'dana@example.com'
+
+    def _auth_headers(client, email="dana@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_evidence.py:9: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+_________________ test_multiple_evidence_accumulates_strength _________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DA4A0F0>
+
+    def test_multiple_evidence_accumulates_strength(client):
+>       headers = _auth_headers(client)
+
+tests\test_evidence.py:40:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DA4A0F0>
+email = 'dana@example.com'
+
+    def _auth_headers(client, email="dana@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_evidence.py:9: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+________________ test_project_evidence_requires_owned_project _________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DA4B2F0>
+
+    def test_project_evidence_requires_owned_project(client):
+>       headers = _auth_headers(client)
+
+tests\test_evidence.py:62:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DA4B2F0>
+email = 'dana@example.com'
+
+    def _auth_headers(client, email="dana@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_evidence.py:9: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+______________ test_project_evidence_without_project_id_rejected ______________
+
+client = <starlette.testclient.TestClient object at 0x000001785D989D90>
+
+    def test_project_evidence_without_project_id_rejected(client):
+>       headers = _auth_headers(client)
+
+tests\test_evidence.py:86:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785D989D90>
+email = 'dana@example.com'
+
+    def _auth_headers(client, email="dana@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_evidence.py:9: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+_____________ test_project_evidence_for_unowned_project_rejected ______________
+
+client = <starlette.testclient.TestClient object at 0x000001785D9267E0>
+
+    def test_project_evidence_for_unowned_project_rejected(client):
+>       headers_a = _auth_headers(client, email="a@example.com")
+
+tests\test_evidence.py:105:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785D9267E0>
+email = 'a@example.com'
+
+    def _auth_headers(client, email="dana@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_evidence.py:9: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+__________________ test_evidence_unknown_capability_rejected __________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DA02C30>
+
+    def test_evidence_unknown_capability_rejected(client):
+>       headers = _auth_headers(client)
+
+tests\test_evidence.py:130:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DA02C30>
+email = 'dana@example.com'
+
+    def _auth_headers(client, email="dana@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_evidence.py:9: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+____________________________ test_list_my_evidence ____________________________
+
+client = <starlette.testclient.TestClient object at 0x000001785D9260F0>
+
+    def test_list_my_evidence(client):
+>       headers = _auth_headers(client)
+
+tests\test_evidence.py:145:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785D9260F0>
+email = 'dana@example.com'
+
+    def _auth_headers(client, email="dana@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_evidence.py:9: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+_____________ TestTaskAllocationAPI.test_task_allocation_api_flow _____________
+
+self = <qudra.tests.test_human_ai_allocation.TestTaskAllocationAPI object at 0x000001785D6A7D70>
+client = <starlette.testclient.TestClient object at 0x000001785DA02F30>
+db_session = <sqlalchemy.orm.session.Session object at 0x000001785DA9B2C0>
+
+    def test_task_allocation_api_flow(self, client, db_session: Session):
+>       headers = _register_and_login(client, "api_alloc_user@test.com", "API Alloc User")
+
+tests\test_human_ai_allocation.py:412:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DA02F30>
+email = 'api_alloc_user@test.com', name = 'API Alloc User'
+
+    def _register_and_login(client, email: str = "alloc_owner@test.com", name: str = "Alloc Owner"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "Pass1234!", "full_name": name},
+        )
+        resp = client.post(
+            "/api/v1/auth/login",
+            data={"username": email, "password": "Pass1234!"},
+        )
+>       token = resp.json()["access_token"]
+E       KeyError: 'access_token'
+
+tests\test_human_ai_allocation.py:160: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+__________________ TestMatchingAPI.test_get_matches_endpoint __________________
+
+self = <qudra.tests.test_matching.TestMatchingAPI object at 0x000001785D6F5250>
+client = <starlette.testclient.TestClient object at 0x000001785DC0F6E0>
+db_session = <sqlalchemy.orm.session.Session object at 0x000001785DC0F7A0>
+
+    def test_get_matches_endpoint(self, client, db_session: Session):
+        """Test GET /api/v1/problems/{id}/matches returns valid response."""
+>       headers = _register_and_login(client, "matchapi@test.com", "MatchOwner")
+
+tests\test_matching.py:603:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC0F6E0>
+email = 'matchapi@test.com', name = 'MatchOwner'
+
+    def _register_and_login(client, email: str = "owner@test.com", name: str = "Owner"):
+        """Registers a user and returns the auth header."""
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "Pass1234!", "full_name": name},
+        )
+        resp = client.post(
+            "/api/v1/auth/login",
+            data={"username": email, "password": "Pass1234!"},
+        )
+>       token = resp.json()["access_token"]
+E       KeyError: 'access_token'
+
+tests\test_matching.py:179: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+______________ TestMatchingAPI.test_recalculate_matches_endpoint ______________
+
+self = <qudra.tests.test_matching.TestMatchingAPI object at 0x000001785D6F5460>
+client = <starlette.testclient.TestClient object at 0x000001785DC96AB0>
+db_session = <sqlalchemy.orm.session.Session object at 0x000001785DC96A80>
+
+    def test_recalculate_matches_endpoint(self, client, db_session: Session):
+        """Test POST /api/v1/problems/{id}/matches/recalculate."""
+>       headers = _register_and_login(client, "recalcapi@test.com", "RecalcAPI")
+
+tests\test_matching.py:634:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC96AB0>
+email = 'recalcapi@test.com', name = 'RecalcAPI'
+
+    def _register_and_login(client, email: str = "owner@test.com", name: str = "Owner"):
+        """Registers a user and returns the auth header."""
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "Pass1234!", "full_name": name},
+        )
+        resp = client.post(
+            "/api/v1/auth/login",
+            data={"username": email, "password": "Pass1234!"},
+        )
+>       token = resp.json()["access_token"]
+E       KeyError: 'access_token'
+
+tests\test_matching.py:179: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+_____________ TestMatchingAPI.test_matches_unanalyzed_returns_400 _____________
+
+self = <qudra.tests.test_matching.TestMatchingAPI object at 0x000001785D6F5670>
+client = <starlette.testclient.TestClient object at 0x000001785DC95250>
+db_session = <sqlalchemy.orm.session.Session object at 0x000001785DC95310>
+
+    def test_matches_unanalyzed_returns_400(self, client, db_session: Session):
+        """Test that matching an unanalyzed problem returns 400."""
+>       headers = _register_and_login(client, "unanalyzed_api@test.com", "Unanalyzed")
+
+tests\test_matching.py:654:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC95250>
+email = 'unanalyzed_api@test.com', name = 'Unanalyzed'
+
+    def _register_and_login(client, email: str = "owner@test.com", name: str = "Owner"):
+        """Registers a user and returns the auth header."""
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "Pass1234!", "full_name": name},
+        )
+        resp = client.post(
+            "/api/v1/auth/login",
+            data={"username": email, "password": "Pass1234!"},
+        )
+>       token = resp.json()["access_token"]
+E       KeyError: 'access_token'
+
+tests\test_matching.py:179: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+____________ TestMatchingAPI.test_matches_nonexistent_returns_404 _____________
+
+self = <qudra.tests.test_matching.TestMatchingAPI object at 0x000001785D6F5880>
+client = <starlette.testclient.TestClient object at 0x000001785DC978C0>
+db_session = <sqlalchemy.orm.session.Session object at 0x000001785DC96CF0>
+
+    def test_matches_nonexistent_returns_404(self, client, db_session: Session):
+        """Test that matching a non-existent problem returns 404."""
+>       headers = _register_and_login(client, "notfound_api@test.com", "NotFound")
+
+tests\test_matching.py:668:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC978C0>
+email = 'notfound_api@test.com', name = 'NotFound'
+
+    def _register_and_login(client, email: str = "owner@test.com", name: str = "Owner"):
+        """Registers a user and returns the auth header."""
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "Pass1234!", "full_name": name},
+        )
+        resp = client.post(
+            "/api/v1/auth/login",
+            data={"username": email, "password": "Pass1234!"},
+        )
+>       token = resp.json()["access_token"]
+E       KeyError: 'access_token'
+
+tests\test_matching.py:179: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+_________________________ test_create_problem_success _________________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC465D0>
+
+    def test_create_problem_success(client):
+>       headers = _register_and_login(client, "user1@example.com")
+
+tests\test_problems.py:24:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC465D0>
+email = 'user1@example.com'
+
+    def _register_and_login(client, email="user_problems@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpassword123", "full_name": "Problem Owner"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpassword123"}
+        )
+>       token = resp.json()["access_token"]
+E       KeyError: 'access_token'
+
+tests\test_problems.py:14: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+____________________________ test_get_own_problem _____________________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC2DB80>
+
+    def test_get_own_problem(client):
+>       headers = _register_and_login(client, "owner@example.com")
+
+tests\test_problems.py:55:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC2DB80>
+email = 'owner@example.com'
+
+    def _register_and_login(client, email="user_problems@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpassword123", "full_name": "Problem Owner"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpassword123"}
+        )
+>       token = resp.json()["access_token"]
+E       KeyError: 'access_token'
+
+tests\test_problems.py:14: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+__________________ test_prevent_access_to_other_user_problem __________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC2D160>
+
+    def test_prevent_access_to_other_user_problem(client):
+>       headers_owner = _register_and_login(client, "alice@example.com")
+
+tests\test_problems.py:72:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC2D160>
+email = 'alice@example.com'
+
+    def _register_and_login(client, email="user_problems@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpassword123", "full_name": "Problem Owner"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpassword123"}
+        )
+>       token = resp.json()["access_token"]
+E       KeyError: 'access_token'
+
+tests\test_problems.py:14: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+_____________________ test_list_user_problems_pagination ______________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC97D70>
+
+    def test_list_user_problems_pagination(client):
+>       headers = _register_and_login(client, "list_user@example.com")
+
+tests\test_problems.py:91:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC97D70>
+email = 'list_user@example.com'
+
+    def _register_and_login(client, email="user_problems@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpassword123", "full_name": "Problem Owner"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpassword123"}
+        )
+>       token = resp.json()["access_token"]
+E       KeyError: 'access_token'
+
+tests\test_problems.py:14: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+________________________ test_analyze_problem_success _________________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC46660>
+
+    def test_analyze_problem_success(client):
+>       headers = _register_and_login(client, "analyzer@example.com")
+
+tests\test_problems.py:110:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC46660>
+email = 'analyzer@example.com'
+
+    def _register_and_login(client, email="user_problems@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpassword123", "full_name": "Problem Owner"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpassword123"}
+        )
+>       token = resp.json()["access_token"]
+E       KeyError: 'access_token'
+
+tests\test_problems.py:14: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+__________________________ test_get_problem_analysis __________________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC4DF70>
+
+    def test_get_problem_analysis(client):
+>       headers = _register_and_login(client, "analysis_reader@example.com")
+
+tests\test_problems.py:134:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC4DF70>
+email = 'analysis_reader@example.com'
+
+    def _register_and_login(client, email="user_problems@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpassword123", "full_name": "Problem Owner"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpassword123"}
+        )
+>       token = resp.json()["access_token"]
+E       KeyError: 'access_token'
+
+tests\test_problems.py:14: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+_________ test_duplicate_capability_prevention_via_slug_normalization _________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC834D0>
+
+    def test_duplicate_capability_prevention_via_slug_normalization(client):
+>       headers = _register_and_login(client, "slug_user@example.com")
+
+tests\test_problems.py:156:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC834D0>
+email = 'slug_user@example.com'
+
+    def _register_and_login(client, email="user_problems@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpassword123", "full_name": "Problem Owner"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpassword123"}
+        )
+>       token = resp.json()["access_token"]
+E       KeyError: 'access_token'
+
+tests\test_problems.py:14: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+________________________ test_create_list_get_project _________________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC83710>
+
+    def test_create_list_get_project(client):
+>       headers = _auth_headers(client)
+
+tests\test_projects.py:13:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC83710>
+email = 'dana@example.com'
+
+    def _auth_headers(client, email="dana@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_projects.py:9: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+_____________________________ test_update_project _____________________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC81A30>
+
+    def test_update_project(client):
+>       headers = _auth_headers(client)
+
+tests\test_projects.py:34:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC81A30>
+email = 'dana@example.com'
+
+    def _auth_headers(client, email="dana@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_projects.py:9: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+_______________ test_project_not_owned_by_other_user_forbidden ________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC0F7A0>
+
+    def test_project_not_owned_by_other_user_forbidden(client):
+>       headers_a = _auth_headers(client, email="a@example.com")
+
+tests\test_projects.py:50:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC0F7A0>
+email = 'a@example.com'
+
+    def _auth_headers(client, email="dana@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_projects.py:9: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+___________________________ test_project_not_found ____________________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC95040>
+
+    def test_project_not_found(client):
+>       headers = _auth_headers(client)
+
+tests\test_projects.py:62:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC95040>
+email = 'dana@example.com'
+
+    def _auth_headers(client, email="dana@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_projects.py:9: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+_______________________ test_add_capability_to_project ________________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC968A0>
+
+    def test_add_capability_to_project(client):
+>       headers = _auth_headers(client)
+
+tests\test_projects.py:70:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC968A0>
+email = 'dana@example.com'
+
+    def _auth_headers(client, email="dana@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Dana"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_projects.py:9: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+_________________________ test_api_skill_gap_workflow _________________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC2DA90>
+
+    def test_api_skill_gap_workflow(client):
+>       headers = _auth_headers(client, email="api_gap@example.com")
+
+tests\test_skill_gap.py:422:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC2DA90>
+email = 'api_gap@example.com'
+
+    def _auth_headers(client, email="gap_user@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Gap User"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_skill_gap.py:27: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+________________ test_api_unauthorized_problem_access_blocked _________________
+
+client = <starlette.testclient.TestClient object at 0x000001785D6F77D0>
+
+    def test_api_unauthorized_problem_access_blocked(client):
+>       headers_owner = _auth_headers(client, email="owner@example.com")
+
+tests\test_skill_gap.py:488:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785D6F77D0>
+email = 'owner@example.com'
+
+    def _auth_headers(client, email="gap_user@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Gap User"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_skill_gap.py:27: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+___________________ test_api_nonexistent_problem_not_found ____________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DD518B0>
+
+    def test_api_nonexistent_problem_not_found(client):
+>       headers = _auth_headers(client, email="notfound_gap@example.com")
+
+tests\test_skill_gap.py:512:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DD518B0>
+email = 'notfound_gap@example.com'
+
+    def _auth_headers(client, email="gap_user@example.com"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "strongpass123", "full_name": "Gap User"},
+        )
+        resp = client.post(
+            "/api/v1/auth/login", data={"username": email, "password": "strongpass123"}
+        )
+>       return {"Authorization": f"Bearer {resp.json()['access_token']}"}
+E       KeyError: 'access_token'
+
+tests\test_skill_gap.py:27: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+___________ TestTeamComposerAPI.test_compose_team_endpoint_success ____________
+
+self = <qudra.tests.test_team_composer.TestTeamComposerAPI object at 0x000001785D735DC0>
+client = <starlette.testclient.TestClient object at 0x000001785D709CA0>
+db_session = <sqlalchemy.orm.session.Session object at 0x000001785D709FD0>
+
+    def test_compose_team_endpoint_success(self, client, db_session: Session):
+>       headers = _register_and_login(client, "api_team_owner@test.com", "API Team Owner")
+
+tests\test_team_composer.py:470:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785D709CA0>
+email = 'api_team_owner@test.com', name = 'API Team Owner'
+
+    def _register_and_login(client, email: str = "team_owner@test.com", name: str = "Team Owner"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "Pass1234!", "full_name": name},
+        )
+        resp = client.post(
+            "/api/v1/auth/login",
+            data={"username": email, "password": "Pass1234!"},
+        )
+>       token = resp.json()["access_token"]
+E       KeyError: 'access_token'
+
+tests\test_team_composer.py:160: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+____ TestTeamComposerAPI.test_compose_team_unauthorized_problem_forbidden _____
+
+self = <qudra.tests.test_team_composer.TestTeamComposerAPI object at 0x000001785D736330>
+client = <starlette.testclient.TestClient object at 0x000001785DD36480>
+db_session = <sqlalchemy.orm.session.Session object at 0x000001785DD34C20>
+
+    def test_compose_team_unauthorized_problem_forbidden(self, client, db_session: Session):
+>       owner_headers = _register_and_login(client, "real_prob_owner@test.com", "Real")
+
+tests\test_team_composer.py:508:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DD36480>
+email = 'real_prob_owner@test.com', name = 'Real'
+
+    def _register_and_login(client, email: str = "team_owner@test.com", name: str = "Team Owner"):
+        client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": "Pass1234!", "full_name": name},
+        )
+        resp = client.post(
+            "/api/v1/auth/login",
+            data={"username": email, "password": "Pass1234!"},
+        )
+>       token = resp.json()["access_token"]
+E       KeyError: 'access_token'
+
+tests\test_team_composer.py:160: KeyError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 403 Forbidden"
+_______________________ test_end_to_end_f1_through_f10 ________________________
+
+client = <starlette.testclient.TestClient object at 0x000001785DC2E540>
+
+    def test_end_to_end_f1_through_f10(client: TestClient):
+        """
+        Exercises the complete QUDRA pipeline:
+
+        F1  ù Register + login
+        F2  ù Create capability
+        F3  ù Create project with capability tag
+        F4  ù Submit evidence for capability
+        F5  ù Capability score present on user capability
+        F6  ù Create problem + skill gap is computable
+        F7  ù Run matching
+        F8  ù Compose team
+        F9  ù Create task + allocate
+        F10 \u2014 Create workspace \u2192 add tasks \u2192 run state machine \u2192 verify progress
+        """
+        email = f"e2e_{uuid.uuid4().hex[:8]}@test.com"
+        password = "E2EPass1!"
+
+        # F1 ù Auth
+>       token = _register_and_login(client, email, password)
+
+tests\test_workspace.py:433:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <starlette.testclient.TestClient object at 0x000001785DC2E540>
+email = 'e2e_a3da3714@test.com', password = 'E2EPass1!'
+
+    def _register_and_login(client: TestClient, email: str, password: str = "Test1234!") -> str:
+        """Register a user and return the Bearer token."""
+        client.post("/api/auth/register", json={"email": email, "password": password, "full_name": "Test User"})
+        resp = client.post("/api/auth/login", data={"username": email, "password": password})
+>       assert resp.status_code == 200, f"Login failed: {resp.text}"
+E       AssertionError: Login failed: {"detail":"و╤╠ه ╩├▀و╧ ╟ط╚╤و╧ ╟ط┼ط▀╩╤µغو ▐╚ط ╩╙╠وط ╟ط╧╬µط."}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests\test_workspace.py:29: AssertionError
+---------------------------- Captured stderr call -----------------------------
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/register "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 403 Forbidden"
+============================== warnings summary ===============================
+.venv-audit312\Lib\site-packages\starlette\testclient.py:40
+  C:\Users\Dana\Desktop\QUDRA-team-handoff-2026-11-26\workspace\qudra\.venv-audit312\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+tests/test_auth.py::test_current_user_with_valid_token
+  C:\Users\Dana\Desktop\QUDRA-team-handoff-2026-11-26\workspace\qudra\.venv-audit312\Lib\site-packages\jose\jwt.py:311: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = timegm(datetime.utcnow().utctimetuple())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_ai_features_spec.py::test_problem_analyzer_creates_normalized_capabilities
+FAILED tests/test_ai_features_spec.py::test_project_with_technologies_and_contribution
+FAILED tests/test_ai_features_spec.py::test_capability_profile_multi_factor_scoring
+FAILED tests/test_capabilities.py::test_create_and_list_capability - KeyError...
+FAILED tests/test_capabilities.py::test_create_duplicate_capability_rejected
+FAILED tests/test_capabilities.py::test_get_capability_not_found - KeyError: ...
+FAILED tests/test_capability_score.py::test_api_get_my_capabilities_scores - ...
+FAILED tests/test_capability_score.py::test_api_get_single_capability_score
+FAILED tests/test_capability_score.py::test_api_recalculate_endpoint - KeyErr...
+FAILED tests/test_capability_score.py::test_api_invalid_capability_not_found
+FAILED tests/test_capability_score.py::test_automatic_recalculation_on_evidence_status_change
+FAILED tests/test_evidence.py::test_create_oral_evidence_updates_capability_profile
+FAILED tests/test_evidence.py::test_multiple_evidence_accumulates_strength - ...
+FAILED tests/test_evidence.py::test_project_evidence_requires_owned_project
+FAILED tests/test_evidence.py::test_project_evidence_without_project_id_rejected
+FAILED tests/test_evidence.py::test_project_evidence_for_unowned_project_rejected
+FAILED tests/test_evidence.py::test_evidence_unknown_capability_rejected - Ke...
+FAILED tests/test_evidence.py::test_list_my_evidence - KeyError: 'access_token'
+FAILED tests/test_human_ai_allocation.py::TestTaskAllocationAPI::test_task_allocation_api_flow
+FAILED tests/test_matching.py::TestMatchingAPI::test_get_matches_endpoint - K...
+FAILED tests/test_matching.py::TestMatchingAPI::test_recalculate_matches_endpoint
+FAILED tests/test_matching.py::TestMatchingAPI::test_matches_unanalyzed_returns_400
+FAILED tests/test_matching.py::TestMatchingAPI::test_matches_nonexistent_returns_404
+FAILED tests/test_problems.py::test_create_problem_success - KeyError: 'acces...
+FAILED tests/test_problems.py::test_get_own_problem - KeyError: 'access_token'
+FAILED tests/test_problems.py::test_prevent_access_to_other_user_problem - Ke...
+FAILED tests/test_problems.py::test_list_user_problems_pagination - KeyError:...
+FAILED tests/test_problems.py::test_analyze_problem_success - KeyError: 'acce...
+FAILED tests/test_problems.py::test_get_problem_analysis - KeyError: 'access_...
+FAILED tests/test_problems.py::test_duplicate_capability_prevention_via_slug_normalization
+FAILED tests/test_projects.py::test_create_list_get_project - KeyError: 'acce...
+FAILED tests/test_projects.py::test_update_project - KeyError: 'access_token'
+FAILED tests/test_projects.py::test_project_not_owned_by_other_user_forbidden
+FAILED tests/test_projects.py::test_project_not_found - KeyError: 'access_token'
+FAILED tests/test_projects.py::test_add_capability_to_project - KeyError: 'ac...
+FAILED tests/test_skill_gap.py::test_api_skill_gap_workflow - KeyError: 'acce...
+FAILED tests/test_skill_gap.py::test_api_unauthorized_problem_access_blocked
+FAILED tests/test_skill_gap.py::test_api_nonexistent_problem_not_found - KeyE...
+FAILED tests/test_team_composer.py::TestTeamComposerAPI::test_compose_team_endpoint_success
+FAILED tests/test_team_composer.py::TestTeamComposerAPI::test_compose_team_unauthorized_problem_forbidden
+FAILED tests/test_workspace.py::test_end_to_end_f1_through_f10 - AssertionErr...
+ERROR tests/test_workspace.py::test_create_workspace - AssertionError: Login ...
+ERROR tests/test_workspace.py::test_create_workspace_duplicate - AssertionErr...
+ERROR tests/test_workspace.py::test_create_workspace_without_team - Assertion...
+ERROR tests/test_workspace.py::test_get_workspace - AssertionError: Login fai...
+ERROR tests/test_workspace.py::test_get_workspace_not_found - AssertionError:...
+ERROR tests/test_workspace.py::test_get_workspace_forbidden - AssertionError:...
+ERROR tests/test_workspace.py::test_list_workspace_members - AssertionError: ...
+ERROR tests/test_workspace.py::test_list_workspace_tasks_empty - AssertionErr...
+ERROR tests/test_workspace.py::test_create_workspace_task - AssertionError: L...
+ERROR tests/test_workspace.py::test_workspace_transitions_to_in_progress_on_task_create
+ERROR tests/test_workspace.py::test_start_task - AssertionError: Login failed...
+ERROR tests/test_workspace.py::test_start_task_invalid_state - AssertionError...
+ERROR tests/test_workspace.py::test_complete_task - AssertionError: Login fai...
+ERROR tests/test_workspace.py::test_complete_todo_task_invalid - AssertionErr...
+ERROR tests/test_workspace.py::test_block_task_from_todo - AssertionError: Lo...
+ERROR tests/test_workspace.py::test_block_task_from_in_progress - AssertionEr...
+ERROR tests/test_workspace.py::test_complete_blocked_task - AssertionError: L...
+ERROR tests/test_workspace.py::test_workspace_progress - AssertionError: Logi...
+ERROR tests/test_workspace.py::test_workspace_auto_complete - AssertionError:...
+ERROR tests/test_workspace.py::test_create_task_in_completed_workspace - Asse...
+ERROR tests/test_workspace.py::test_unauthenticated_access - AssertionError: ...
+ERROR tests/test_workspace.py::test_get_task_detail - AssertionError: Login f...
+41 failed, 94 passed, 2 warnings, 22 errors in 65.70s (0:01:05)

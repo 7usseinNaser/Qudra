@@ -1,0 +1,25 @@
+........................................................................ [ 45%]
+........................................................................ [ 90%]
+................                                                         [100%]
+============================== warnings summary ===============================
+.venv-audit312\Lib\site-packages\starlette\testclient.py:40
+  C:\Users\Dana\Desktop\QUDRA-team-handoff-2026-11-26\workspace\qudra\.venv-audit312\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+tests/test_ai_features_spec.py: 13 warnings
+tests/test_auth.py: 2 warnings
+tests/test_capabilities.py: 5 warnings
+tests/test_capability_score.py: 15 warnings
+tests/test_evidence.py: 20 warnings
+tests/test_human_ai_allocation.py: 7 warnings
+tests/test_matching.py: 10 warnings
+tests/test_problems.py: 21 warnings
+tests/test_projects.py: 12 warnings
+tests/test_skill_gap.py: 10 warnings
+tests/test_team_composer.py: 6 warnings
+tests/test_workspace.py: 168 warnings
+  C:\Users\Dana\Desktop\QUDRA-team-handoff-2026-11-26\workspace\qudra\.venv-audit312\Lib\site-packages\jose\jwt.py:311: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = timegm(datetime.utcnow().utctimetuple())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+160 passed, 290 warnings in 79.38s (0:01:19)

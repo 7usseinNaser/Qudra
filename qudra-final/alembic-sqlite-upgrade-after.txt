@@ -1,0 +1,36 @@
+.\.venv-audit312\Scripts\python.exe : INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+At line:4 char:1
++ .\.venv-audit312\Scripts\python.exe -m alembic upgrade head *> qudra- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO  [alembic....mpl SQLiteImpl.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> e198ea0acdd6, create users table
+INFO  [alembic.runtime.migration] Running upgrade e198ea0acdd6 -> c866348b018b, add capabilities, user_capabilities,
+projects, project_capabilities, evidence
+INFO  [alembic.runtime.migration] Running upgrade c866348b018b -> f5_cap_score, add capability score columns and
+verification status
+INFO  [alembic.runtime.migration] Running upgrade f5_cap_score -> d98129e410a1, add problems, problem_capabilities,
+and problem_analyses tables
+INFO  [alembic.runtime.migration] Running upgrade d98129e410a1 -> f7_match_results, add match_results table
+INFO  [alembic.runtime.migration] Running upgrade f7_match_results -> f8_teams, add teams, team_members, and
+team_capabilities tables
+INFO  [alembic.runtime.migration] Running upgrade f8_teams -> f9_tasks_allocations, add tasks, task_capabilities, and
+task_allocations tables
+INFO  [alembic.runtime.migration] Running upgrade f9_tasks_allocations -> f10_workspace, Feature 10: Mini Project
+Workspace ù add workspaces, workspace_members tables and alter tasks.
+INFO  [alembic.runtime.migration] Running upgrade d98129e410a1 -> cd8885062f2e, sync current models
+INFO  [alembic.runtime.migration] Running upgrade cd8885062f2e -> a1b2c3d4e5f6, add user profile columns
+INFO  [alembic.runtime.migration] Running upgrade a1b2c3d4e5f6 -> f3a4b5c6d7e8, add gaps and opportunities tables
+INFO  [alembic.runtime.migration] Running upgrade f3a4b5c6d7e8 -> g4b5c6d7e8f9, add github oauth columns to users
+INFO  [alembic.runtime.migration] Running upgrade g4b5c6d7e8f9 -> h5c6d7e8f9g0, Revision kept for migration-chain
+compatibility.
+INFO  [alembic.runtime.migration] Running upgrade h5c6d7e8f9g0, f10_workspace -> m1_merge_heads, Merge the two
+pre-existing Alembic heads.
+INFO  [alembic.runtime.migration] Running upgrade m1_merge_heads -> m2_auth_verification_reset, Add email verification
+and password reset state to users.
+INFO  [alembic.runtime.migration] Running upgrade m2_auth_verification_reset -> m3_user_social_profiles, Store user
+provided GitHub and LinkedIn profile URLs.
+INFO  [alembic.runtime.migration] Running upgrade m3_user_social_profiles -> m4_project_evidence_fields, Persist
+project technologies and contribution details used by PROJECT evidence.

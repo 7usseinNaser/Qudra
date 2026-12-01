@@ -1,0 +1,611 @@
+BEGIN;
+
+CREATE TABLE alembic_version (
+    version_num VARCHAR(32) NOT NULL,
+    CONSTRAINT alembic_version_pkc PRIMARY KEY (version_num)
+);
+
+-- Running upgrade  -> e198ea0acdd6
+
+CREATE TABLE users (
+    id UUID NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    hashed_password VARCHAR(255) NOT NULL,
+    full_name VARCHAR(255) NOT NULL,
+    is_active BOOLEAN NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id)
+);
+
+CREATE UNIQUE INDEX ix_users_email ON users (email);
+
+INSERT INTO alembic_version (version_num) VALUES ('e198ea0acdd6') RETURNING alembic_version.version_num;
+
+-- Running upgrade e198ea0acdd6 -> c866348b018b
+
+CREATE TABLE capabilities (
+    id UUID NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    category VARCHAR(120),
+    description TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id)
+);
+
+CREATE UNIQUE INDEX ix_capabilities_name ON capabilities (name);
+
+CREATE TYPE project_status AS ENUM ('DRAFT', 'IN_PROGRESS', 'COMPLETED');
+
+CREATE TABLE projects (
+    id UUID NOT NULL,
+    owner_id UUID NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    status project_status NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(owner_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+CREATE TABLE user_capabilities (
+    id UUID NOT NULL,
+    user_id UUID NOT NULL,
+    capability_id UUID NOT NULL,
+    strength FLOAT NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(capability_id) REFERENCES capabilities (id) ON DELETE CASCADE,
+    FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT uq_user_capability UNIQUE (user_id, capability_id)
+);
+
+CREATE TYPE evidence_type AS ENUM ('PROJECT', 'ORAL', 'PRACTICAL');
+
+CREATE TABLE evidence (
+    id UUID NOT NULL,
+    user_id UUID NOT NULL,
+    capability_id UUID NOT NULL,
+    type evidence_type NOT NULL,
+    project_id UUID,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    strength FLOAT NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(capability_id) REFERENCES capabilities (id) ON DELETE CASCADE,
+    FOREIGN KEY(project_id) REFERENCES projects (id) ON DELETE SET NULL,
+    FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+CREATE TABLE project_capabilities (
+    id UUID NOT NULL,
+    project_id UUID NOT NULL,
+    capability_id UUID NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(capability_id) REFERENCES capabilities (id) ON DELETE CASCADE,
+    FOREIGN KEY(project_id) REFERENCES projects (id) ON DELETE CASCADE,
+    CONSTRAINT uq_project_capability UNIQUE (project_id, capability_id)
+);
+
+UPDATE alembic_version SET version_num='c866348b018b' WHERE alembic_version.version_num = 'e198ea0acdd6';
+
+-- Running upgrade c866348b018b -> f5_cap_score
+
+CREATE TYPE verification_status AS ENUM ('PENDING', 'VERIFIED', 'REJECTED');
+
+ALTER TABLE evidence ADD COLUMN score FLOAT DEFAULT '0.0' NOT NULL;
+
+ALTER TABLE evidence ADD COLUMN verification_status verification_status DEFAULT 'VERIFIED' NOT NULL;
+
+ALTER TABLE evidence ADD COLUMN evidence_metadata JSONB;
+
+ALTER TABLE user_capabilities ADD COLUMN evidence_strength FLOAT DEFAULT '0.0' NOT NULL;
+
+ALTER TABLE user_capabilities ADD COLUMN evidence_count INTEGER DEFAULT '0' NOT NULL;
+
+ALTER TABLE user_capabilities ADD COLUMN last_evaluated_at TIMESTAMP WITH TIME ZONE;
+
+ALTER TABLE user_capabilities ADD COLUMN breakdown JSONB;
+
+UPDATE alembic_version SET version_num='f5_cap_score' WHERE alembic_version.version_num = 'c866348b018b';
+
+-- Running upgrade f5_cap_score -> d98129e410a1
+
+CREATE TYPE problem_status AS ENUM ('DRAFT', 'ANALYZING', 'ANALYZED', 'FAILED');
+
+CREATE TABLE problems (
+    id UUID NOT NULL,
+    user_id UUID NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    domain VARCHAR(120),
+    project_type VARCHAR(120),
+    status problem_status NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+CREATE INDEX ix_problems_user_id ON problems (user_id);
+
+CREATE TABLE problem_capabilities (
+    id UUID NOT NULL,
+    problem_id UUID NOT NULL,
+    capability_id UUID NOT NULL,
+    importance INTEGER NOT NULL,
+    required_level VARCHAR(50) NOT NULL,
+    reason TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(capability_id) REFERENCES capabilities (id) ON DELETE CASCADE,
+    FOREIGN KEY(problem_id) REFERENCES problems (id) ON DELETE CASCADE,
+    CONSTRAINT uq_problem_capability UNIQUE (problem_id, capability_id)
+);
+
+CREATE INDEX ix_problem_capabilities_problem_id ON problem_capabilities (problem_id);
+
+CREATE INDEX ix_problem_capabilities_capability_id ON problem_capabilities (capability_id);
+
+CREATE TABLE problem_analyses (
+    id UUID NOT NULL,
+    problem_id UUID NOT NULL,
+    project_type VARCHAR(255),
+    domain VARCHAR(120),
+    problem_summary TEXT,
+    solution_direction TEXT,
+    target_users JSONB,
+    technical_requirements JSONB,
+    potential_features JSONB,
+    constraints JSONB,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(problem_id) REFERENCES problems (id) ON DELETE CASCADE,
+    UNIQUE (problem_id)
+);
+
+CREATE UNIQUE INDEX ix_problem_analyses_problem_id ON problem_analyses (problem_id);
+
+UPDATE alembic_version SET version_num='d98129e410a1' WHERE alembic_version.version_num = 'f5_cap_score';
+
+-- Running upgrade d98129e410a1 -> f7_match_results
+
+CREATE TABLE match_results (
+    id UUID NOT NULL,
+    problem_id UUID NOT NULL,
+    user_id UUID NOT NULL,
+    total_score FLOAT DEFAULT '0.0' NOT NULL,
+    capability_score FLOAT DEFAULT '0.0' NOT NULL,
+    practical_score FLOAT DEFAULT '0.0' NOT NULL,
+    project_relevance_score FLOAT DEFAULT '0.0' NOT NULL,
+    oral_score FLOAT DEFAULT '0.0' NOT NULL,
+    freshness_score FLOAT DEFAULT '0.0' NOT NULL,
+    explanation JSONB,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(problem_id) REFERENCES problems (id) ON DELETE CASCADE,
+    FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT uq_problem_user_match UNIQUE (problem_id, user_id)
+);
+
+CREATE INDEX ix_match_results_problem_id ON match_results (problem_id);
+
+CREATE INDEX ix_match_results_user_id ON match_results (user_id);
+
+UPDATE alembic_version SET version_num='f7_match_results' WHERE alembic_version.version_num = 'd98129e410a1';
+
+-- Running upgrade f7_match_results -> f8_teams
+
+CREATE TYPE team_status AS ENUM ('DRAFT', 'PROPOSED', 'ACCEPTED', 'ACTIVE', 'COMPLETED', 'ARCHIVED');
+
+CREATE TABLE teams (
+    id UUID NOT NULL,
+    problem_id UUID NOT NULL,
+    name VARCHAR(255),
+    status team_status DEFAULT 'PROPOSED' NOT NULL,
+    team_score FLOAT DEFAULT '0.0' NOT NULL,
+    coverage_score FLOAT DEFAULT '0.0' NOT NULL,
+    explanation JSONB,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(problem_id) REFERENCES problems (id) ON DELETE CASCADE
+);
+
+CREATE INDEX ix_teams_problem_id ON teams (problem_id);
+
+CREATE TYPE team_member_status AS ENUM ('PROPOSED', 'INVITED', 'ACCEPTED', 'DECLINED', 'REMOVED');
+
+CREATE TABLE team_members (
+    id UUID NOT NULL,
+    team_id UUID NOT NULL,
+    user_id UUID NOT NULL,
+    suggested_role VARCHAR(255),
+    contribution_score FLOAT DEFAULT '0.0' NOT NULL,
+    member_status team_member_status DEFAULT 'PROPOSED' NOT NULL,
+    covered_capabilities JSONB,
+    joined_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(team_id) REFERENCES teams (id) ON DELETE CASCADE,
+    FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+CREATE INDEX ix_team_members_team_id ON team_members (team_id);
+
+CREATE INDEX ix_team_members_user_id ON team_members (user_id);
+
+CREATE TABLE team_capabilities (
+    id UUID NOT NULL,
+    team_id UUID NOT NULL,
+    capability_id UUID NOT NULL,
+    coverage_score FLOAT DEFAULT '0.0' NOT NULL,
+    coverage_status VARCHAR(20) DEFAULT 'GAP' NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(team_id) REFERENCES teams (id) ON DELETE CASCADE,
+    FOREIGN KEY(capability_id) REFERENCES capabilities (id) ON DELETE CASCADE
+);
+
+CREATE INDEX ix_team_capabilities_team_id ON team_capabilities (team_id);
+
+CREATE INDEX ix_team_capabilities_capability_id ON team_capabilities (capability_id);
+
+UPDATE alembic_version SET version_num='f8_teams' WHERE alembic_version.version_num = 'f7_match_results';
+
+-- Running upgrade f8_teams -> f9_tasks_allocations
+
+CREATE TYPE task_status AS ENUM ('TODO', 'IN_PROGRESS', 'DONE', 'CANCELLED');
+
+CREATE TYPE task_priority AS ENUM ('HIGH', 'MEDIUM', 'LOW');
+
+CREATE TYPE task_complexity AS ENUM ('HIGH', 'MEDIUM', 'LOW');
+
+CREATE TABLE tasks (
+    id UUID NOT NULL,
+    problem_id UUID NOT NULL,
+    team_id UUID,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    task_type VARCHAR(100),
+    status task_status DEFAULT 'TODO' NOT NULL,
+    priority task_priority DEFAULT 'MEDIUM' NOT NULL,
+    complexity task_complexity DEFAULT 'MEDIUM' NOT NULL,
+    requires_human_judgment BOOLEAN DEFAULT 'false' NOT NULL,
+    requires_verification BOOLEAN DEFAULT 'true' NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(problem_id) REFERENCES problems (id) ON DELETE CASCADE,
+    FOREIGN KEY(team_id) REFERENCES teams (id) ON DELETE SET NULL
+);
+
+CREATE INDEX ix_tasks_problem_id ON tasks (problem_id);
+
+CREATE INDEX ix_tasks_team_id ON tasks (team_id);
+
+CREATE TABLE task_capabilities (
+    id UUID NOT NULL,
+    task_id UUID NOT NULL,
+    capability_id UUID NOT NULL,
+    importance INTEGER DEFAULT '50' NOT NULL,
+    required_level VARCHAR(50) DEFAULT 'INTERMEDIATE' NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(task_id) REFERENCES tasks (id) ON DELETE CASCADE,
+    FOREIGN KEY(capability_id) REFERENCES capabilities (id) ON DELETE CASCADE,
+    CONSTRAINT uq_task_capability UNIQUE (task_id, capability_id)
+);
+
+CREATE INDEX ix_task_capabilities_task_id ON task_capabilities (task_id);
+
+CREATE INDEX ix_task_capabilities_capability_id ON task_capabilities (capability_id);
+
+CREATE TYPE allocation_type AS ENUM ('HUMAN', 'AI', 'HUMAN_AI');
+
+CREATE TABLE task_allocations (
+    id UUID NOT NULL,
+    task_id UUID NOT NULL,
+    allocation_type allocation_type NOT NULL,
+    primary_team_member_id UUID,
+    human_suitability_score FLOAT DEFAULT '0.0' NOT NULL,
+    ai_suitability_score FLOAT DEFAULT '0.0' NOT NULL,
+    reason TEXT NOT NULL,
+    ai_contribution JSONB,
+    human_contribution JSONB,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(task_id) REFERENCES tasks (id) ON DELETE CASCADE,
+    FOREIGN KEY(primary_team_member_id) REFERENCES team_members (id) ON DELETE SET NULL,
+    CONSTRAINT uq_task_allocation_task_id UNIQUE (task_id)
+);
+
+CREATE INDEX ix_task_allocations_task_id ON task_allocations (task_id);
+
+CREATE INDEX ix_task_allocations_primary_team_member_id ON task_allocations (primary_team_member_id);
+
+UPDATE alembic_version SET version_num='f9_tasks_allocations' WHERE alembic_version.version_num = 'f8_teams';
+
+-- Running upgrade f9_tasks_allocations -> f10_workspace
+
+CREATE TYPE workspace_status AS ENUM ('PLANNING', 'IN_PROGRESS', 'COMPLETED', 'ARCHIVED');
+
+CREATE TABLE workspaces (
+    id UUID NOT NULL,
+    problem_id UUID NOT NULL,
+    team_id UUID NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    status workspace_status DEFAULT 'PLANNING' NOT NULL,
+    progress FLOAT DEFAULT '0.0' NOT NULL,
+    started_at TIMESTAMP WITH TIME ZONE,
+    completed_at TIMESTAMP WITH TIME ZONE,
+    outcome_summary TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(problem_id) REFERENCES problems (id) ON DELETE CASCADE,
+    FOREIGN KEY(team_id) REFERENCES teams (id) ON DELETE CASCADE
+);
+
+CREATE INDEX ix_workspaces_problem_id ON workspaces (problem_id);
+
+CREATE INDEX ix_workspaces_team_id ON workspaces (team_id);
+
+CREATE TYPE workspace_member_status AS ENUM ('ACTIVE', 'REMOVED');
+
+CREATE TABLE workspace_members (
+    id UUID NOT NULL,
+    workspace_id UUID NOT NULL,
+    user_id UUID NOT NULL,
+    team_member_id UUID NOT NULL,
+    role VARCHAR(255) NOT NULL,
+    status workspace_member_status DEFAULT 'ACTIVE' NOT NULL,
+    joined_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(workspace_id) REFERENCES workspaces (id) ON DELETE CASCADE,
+    FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE,
+    FOREIGN KEY(team_member_id) REFERENCES team_members (id) ON DELETE CASCADE
+);
+
+CREATE INDEX ix_workspace_members_workspace_id ON workspace_members (workspace_id);
+
+CREATE INDEX ix_workspace_members_user_id ON workspace_members (user_id);
+
+CREATE INDEX ix_workspace_members_team_member_id ON workspace_members (team_member_id);
+
+ALTER TABLE tasks ADD COLUMN workspace_id UUID;
+
+ALTER TABLE tasks ADD FOREIGN KEY(workspace_id) REFERENCES workspaces (id) ON DELETE CASCADE;
+
+ALTER TABLE tasks ADD COLUMN assigned_member_id UUID;
+
+ALTER TABLE tasks ADD FOREIGN KEY(assigned_member_id) REFERENCES workspace_members (id) ON DELETE SET NULL;
+
+ALTER TABLE tasks ADD COLUMN estimated_effort VARCHAR(50);
+
+ALTER TABLE tasks ADD COLUMN due_at TIMESTAMP WITH TIME ZONE;
+
+ALTER TABLE tasks ADD COLUMN completed_at TIMESTAMP WITH TIME ZONE;
+
+ALTER TABLE tasks ADD COLUMN created_by UUID;
+
+ALTER TABLE tasks ADD FOREIGN KEY(created_by) REFERENCES users (id) ON DELETE SET NULL;
+
+CREATE INDEX ix_tasks_workspace_id ON tasks (workspace_id);
+
+CREATE INDEX ix_tasks_assigned_member_id ON tasks (assigned_member_id);
+
+ALTER TYPE task_status ADD VALUE IF NOT EXISTS 'BLOCKED';
+
+ALTER TYPE task_priority ADD VALUE IF NOT EXISTS 'CRITICAL';
+
+UPDATE alembic_version SET version_num='f10_workspace' WHERE alembic_version.version_num = 'f9_tasks_allocations';
+
+-- Running upgrade d98129e410a1 -> cd8885062f2e
+
+CREATE TABLE challenges (
+    id UUID NOT NULL,
+    capability_id UUID NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    difficulty VARCHAR(50) NOT NULL,
+    time_limit_minutes INTEGER,
+    evaluation_criteria JSONB,
+    starter_content TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY(capability_id) REFERENCES capabilities (id) ON DELETE CASCADE
+);
+
+CREATE INDEX ix_challenges_capability_id ON challenges (capability_id);
+
+CREATE TYPE oral_assessment_status AS ENUM ('CREATED', 'PROCESSING', 'COMPLETED', 'FAILED');
+
+CREATE TABLE oral_assessments (
+    id UUID NOT NULL,
+    user_id UUID NOT NULL,
+    capability_id UUID NOT NULL,
+    question TEXT NOT NULL,
+    difficulty VARCHAR(50) NOT NULL,
+    audio_url VARCHAR(500),
+    transcript TEXT,
+    correctness_score FLOAT NOT NULL,
+    relevance_score FLOAT NOT NULL,
+    depth_score FLOAT NOT NULL,
+    clarity_score FLOAT NOT NULL,
+    overall_score FLOAT NOT NULL,
+    feedback TEXT,
+    status oral_assessment_status NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    completed_at TIMESTAMP WITH TIME ZONE,
+    PRIMARY KEY (id),
+    FOREIGN KEY(capability_id) REFERENCES capabilities (id) ON DELETE CASCADE,
+    FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+CREATE INDEX ix_oral_assessments_capability_id ON oral_assessments (capability_id);
+
+CREATE INDEX ix_oral_assessments_user_id ON oral_assessments (user_id);
+
+CREATE TYPE challenge_submission_status AS ENUM ('SUBMITTED', 'EVALUATING', 'COMPLETED', 'FAILED');
+
+CREATE TABLE challenge_submissions (
+    id UUID NOT NULL,
+    challenge_id UUID NOT NULL,
+    user_id UUID NOT NULL,
+    submission_text TEXT,
+    code TEXT,
+    repository_url VARCHAR(500),
+    test_score FLOAT,
+    ai_score FLOAT,
+    final_score FLOAT,
+    feedback TEXT,
+    status challenge_submission_status NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    evaluated_at TIMESTAMP WITH TIME ZONE,
+    PRIMARY KEY (id),
+    FOREIGN KEY(challenge_id) REFERENCES challenges (id) ON DELETE CASCADE,
+    FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+CREATE INDEX ix_challenge_submissions_challenge_id ON challenge_submissions (challenge_id);
+
+CREATE INDEX ix_challenge_submissions_user_id ON challenge_submissions (user_id);
+
+ALTER TABLE evidence ADD COLUMN source_id UUID;
+
+ALTER TABLE evidence ADD COLUMN quality FLOAT DEFAULT 0 NOT NULL;
+
+ALTER TABLE evidence ADD COLUMN expires_at TIMESTAMP WITH TIME ZONE;
+
+CREATE INDEX ix_evidence_capability_id ON evidence (capability_id);
+
+CREATE INDEX ix_evidence_user_id ON evidence (user_id);
+
+ALTER TABLE problem_analyses DROP CONSTRAINT problem_analyses_problem_id_key;
+
+INSERT INTO alembic_version (version_num) VALUES ('cd8885062f2e') RETURNING alembic_version.version_num;
+
+-- Running upgrade cd8885062f2e -> a1b2c3d4e5f6
+
+ALTER TABLE users ADD COLUMN role VARCHAR(50) DEFAULT 'talent' NOT NULL;
+
+ALTER TABLE users ADD COLUMN username VARCHAR(100);
+
+ALTER TABLE users ADD COLUMN headline VARCHAR(255);
+
+ALTER TABLE users ADD COLUMN bio TEXT;
+
+ALTER TABLE users ADD COLUMN avatar_url VARCHAR(500);
+
+ALTER TABLE users ADD COLUMN is_email_verified BOOLEAN DEFAULT false NOT NULL;
+
+ALTER TABLE users ADD COLUMN is_onboarded BOOLEAN DEFAULT false NOT NULL;
+
+UPDATE alembic_version SET version_num='a1b2c3d4e5f6' WHERE alembic_version.version_num = 'cd8885062f2e';
+
+-- Running upgrade a1b2c3d4e5f6 -> f3a4b5c6d7e8
+
+CREATE TABLE gaps (
+    id UUID NOT NULL,
+    user_id UUID NOT NULL,
+    capability_id UUID NOT NULL,
+    capability_name VARCHAR(255) NOT NULL,
+    current_strength FLOAT DEFAULT '0.0' NOT NULL,
+    required_strength FLOAT DEFAULT '0.0' NOT NULL,
+    target_strength FLOAT DEFAULT '0.0' NOT NULL,
+    severity VARCHAR(50) DEFAULT 'moderate' NOT NULL,
+    reason TEXT,
+    recommended_action TEXT,
+    impact TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id)
+);
+
+CREATE INDEX ix_gaps_capability_id ON gaps (capability_id);
+
+CREATE INDEX ix_gaps_user_id ON gaps (user_id);
+
+CREATE TABLE opportunities (
+    id UUID NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    organization VARCHAR(255) NOT NULL,
+    type VARCHAR(50) DEFAULT 'job' NOT NULL,
+    location VARCHAR(50) DEFAULT 'remote' NOT NULL,
+    field VARCHAR(100) NOT NULL,
+    city VARCHAR(100),
+    description TEXT NOT NULL,
+    requirements TEXT,
+    compensation VARCHAR(255),
+    duration VARCHAR(255),
+    experience VARCHAR(255),
+    is_verified_org BOOLEAN DEFAULT 'false' NOT NULL,
+    posted_date TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+    PRIMARY KEY (id)
+);
+
+UPDATE alembic_version SET version_num='f3a4b5c6d7e8' WHERE alembic_version.version_num = 'a1b2c3d4e5f6';
+
+-- Running upgrade f3a4b5c6d7e8 -> g4b5c6d7e8f9
+
+ALTER TABLE users ADD COLUMN github_id VARCHAR(100);
+
+ALTER TABLE users ADD COLUMN github_username VARCHAR(100);
+
+ALTER TABLE users ADD COLUMN github_access_token VARCHAR(255);
+
+ALTER TABLE users ADD CONSTRAINT uq_users_github_id UNIQUE (github_id);
+
+CREATE INDEX ix_users_github_id ON users (github_id);
+
+UPDATE alembic_version SET version_num='g4b5c6d7e8f9' WHERE alembic_version.version_num = 'f3a4b5c6d7e8';
+
+-- Running upgrade g4b5c6d7e8f9 -> h5c6d7e8f9g0
+
+UPDATE alembic_version SET version_num='h5c6d7e8f9g0' WHERE alembic_version.version_num = 'g4b5c6d7e8f9';
+
+-- Running upgrade h5c6d7e8f9g0, f10_workspace -> m1_merge_heads
+
+DELETE FROM alembic_version WHERE alembic_version.version_num = 'h5c6d7e8f9g0';
+
+UPDATE alembic_version SET version_num='m1_merge_heads' WHERE alembic_version.version_num = 'f10_workspace';
+
+-- Running upgrade m1_merge_heads -> m2_auth_verification_reset
+
+ALTER TABLE users ADD COLUMN email_verified BOOLEAN DEFAULT true NOT NULL;
+
+ALTER TABLE users ADD COLUMN email_verification_token VARCHAR(64);
+
+ALTER TABLE users ADD COLUMN email_verification_expires_at TIMESTAMP WITH TIME ZONE;
+
+ALTER TABLE users ADD COLUMN password_reset_token VARCHAR(64);
+
+ALTER TABLE users ADD COLUMN password_reset_expires_at TIMESTAMP WITH TIME ZONE;
+
+UPDATE alembic_version SET version_num='m2_auth_verification_reset' WHERE alembic_version.version_num = 'm1_merge_heads';
+
+-- Running upgrade m2_auth_verification_reset -> m3_user_social_profiles
+
+ALTER TABLE users ADD COLUMN github_profile_url VARCHAR(500);
+
+ALTER TABLE users ADD COLUMN linkedin_profile_url VARCHAR(500);
+
+UPDATE alembic_version SET version_num='m3_user_social_profiles' WHERE alembic_version.version_num = 'm2_auth_verification_reset';
+
+-- Running upgrade m3_user_social_profiles -> m4_project_evidence_fields
+
+ALTER TABLE projects ADD COLUMN technologies JSONB DEFAULT '[]' NOT NULL;
+
+ALTER TABLE projects ADD COLUMN contribution JSONB DEFAULT '[]' NOT NULL;
+
+UPDATE alembic_version SET version_num='m4_project_evidence_fields' WHERE alembic_version.version_num = 'm3_user_social_profiles';
+
+COMMIT;
