@@ -1,6 +1,8 @@
-import pytest
 from app.ai.provider import AIProvider
-from app.schemas.problem import ProblemAnalysisResponse, RequiredCapabilityAnalysis
+from app.schemas.problem import (
+    ProblemAnalysisResponse,
+    RequiredCapabilityAnalysis,
+)
 
 
 def _register_and_login(client, email="user_problems@example.com"):
