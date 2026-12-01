@@ -59,8 +59,8 @@ export function SignUpPage() {
       });
       signup(name, email);
       navigate(ROUTES.VERIFY_EMAIL);
-    } catch {
-      setError('حدث خطأ أثناء إنشاء الحساب، يرجى المحاولة مرة أخرى.');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'حدث خطأ أثناء إنشاء الحساب، يرجى المحاولة مرة أخرى.');
     } finally {
       setLoading(false);
     }

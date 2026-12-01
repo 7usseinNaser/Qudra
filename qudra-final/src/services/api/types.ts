@@ -35,7 +35,31 @@ export interface RemoteUser {
   email: string;
   full_name: string;
   is_active: boolean;
+  email_verified: boolean;
   created_at: string;
+}
+
+export interface RemoteUserSocialProfiles {
+  github_profile_url: string | null;
+  linkedin_profile_url: string | null;
+}
+
+export interface RemoteProfileAnalysis {
+  review_status: 'DRAFT_FOR_HUMAN_REVIEW';
+  generated_at: string;
+  summary: string;
+  findings: Array<{
+    capability: string;
+    observation: string;
+    citations: Array<{
+      source_type: 'PUBLIC_GITHUB' | 'USER_SUPPLIED_LINKEDIN';
+      source_label: string;
+      source_url: string | null;
+      excerpt: string;
+    }>;
+  }>;
+  repositories: Array<{ full_name: string; url: string; languages: string[]; files_reviewed: string[] }>;
+  limitations: string[];
 }
 
 // Backend Capability Payload

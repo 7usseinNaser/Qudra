@@ -190,7 +190,7 @@ export const RepoDeepInspectorPage: React.FC = () => {
   const handleSaveToken = async () => {
     GitHubService.setToken(tokenInput.trim());
     setIsTokenModalOpen(false);
-    setStatusNotice('تم حفظ مفتاح GitHub Token بنجاح! جاري جلب المستودعات الخاصة والعامة...');
+    setStatusNotice('تم تفعيل مفتاح GitHub Token لهذه الجلسة فقط. جاري جلب المستودعات الخاصة والعامة...');
 
     try {
       const freshRepos = await GitHubService.fetchRealUserRepos(owner, tokenInput.trim());
@@ -767,7 +767,7 @@ export const RepoDeepInspectorPage: React.FC = () => {
 
               <div style={{ background: 'rgba(245, 158, 11, 0.08)', border: '1px solid rgba(245, 158, 11, 0.25)', borderRadius: '10px', padding: '0.75rem', fontSize: '0.8rem', color: '#E2E8F0', lineHeight: 1.5 }}>
                 🔒 <strong>الخصوصية التامة:</strong><br />
-                الرمز يُخزن محلياً فقط في متصفحك ولا يُرسل لأي خادم وسيط. يُستخدم حصرياً للتواصل المباشر مع واجهة <code>api.github.com</code>.
+                الرمز يُحفظ في ذاكرة هذه الجلسة فقط ولا يُخزن في المتصفح ولا يُرسل لأي خادم وسيط. يُستخدم حصرياً للتواصل المباشر مع واجهة <code>api.github.com</code>، ويُزال عند إغلاق الصفحة أو تسجيل الخروج.
               </div>
             </div>
 

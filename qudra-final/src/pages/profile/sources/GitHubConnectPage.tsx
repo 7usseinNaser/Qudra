@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { Shield, Lock, CheckCircle2, ArrowRight, Search } from 'lucide-react';
 import { ROUTES } from '../../../constants/routes';
 import { GitHubService } from '../../../services/github.service';
+import { normalizeGitHubProfileUrl, SocialProfilesService } from '../../../services/social-profiles.service';
+import { QudraStore } from '../../../services/store';
 import { Button } from '../../../components/ui/Button';
 import { GithubIcon } from '../../../components/ui/GithubIcon';
 
@@ -10,6 +12,7 @@ export const GitHubConnectPage: React.FC = () => {
   const navigate = useNavigate();
   const [username, setUsername] = useState('');
   const [connecting, setConnecting] = useState(false);
+  const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleFetchRealRepos = async (e?: React.FormEvent) => {
@@ -22,7 +25,11 @@ export const GitHubConnectPage: React.FC = () => {
     setConnecting(true);
     setError(null);
     try {
-      await GitHubService.fetchRealUserRepos(username);
+      const profileUrl = normalizeGitHubProfileUrl(username);
+      await SocialProfilesService.save({ github_profile_url: profileUrl });
+      QudraStore.setGitHubRepos([]);
+      QudraStore.setGitHubConnected(false);
+      await GitHubService.fetchPublicUserRepos(profileUrl);
       navigate(ROUTES.GITHUB_SELECT);
     } catch (err: unknown) {
       if (err instanceof Error) {
@@ -30,17 +37,6 @@ export const GitHubConnectPage: React.FC = () => {
       } else {
         setError('تعذر الاتصال بحساب GitHub. يرجى التحقق من الاسم والمحاولة مجدداً.');
       }
-    } finally {
-      setConnecting(false);
-    }
-  };
-
-  const handleConnectDemo = async () => {
-    setConnecting(true);
-    setError(null);
-    try {
-      await GitHubService.connect();
-      navigate(ROUTES.GITHUB_SELECT);
     } finally {
       setConnecting(false);
     }
@@ -97,7 +93,7 @@ export const GitHubConnectPage: React.FC = () => {
             ربط حساب GitHub واستخراج الأدلة الحقيقية
           </h1>
           <p style={{ color: 'var(--ink-2)', fontSize: '0.92rem', maxWidth: '48ch', margin: '0 auto', lineHeight: 1.6 }}>
-            أدخل اسم حسابك في GitHub لجلب مستودعاتك البرمجية الفعلية وفحص كفاءاتك الحقيقية.
+            أدخل حسابك العام لجلب مستودعاتك وملخص بياناتها. ستختار أنت المستودعات التي تريد مراجعتها.
           </p>
         </div>
 
@@ -151,9 +147,20 @@ export const GitHubConnectPage: React.FC = () => {
               />
             </div>
             <span style={{ fontSize: '0.78rem', color: 'var(--ink-3)', display: 'block', marginTop: '0.35rem' }}>
-              سنقوم بالاتصال بـ GitHub API لجلب مستودعاتك الحقيقية وتصنيف مهاراتك منها.
+              نستخدم GitHub API العام من دون رمز وصول، ونحفظ رابط الحساب على ملفك.
             </span>
           </div>
+
+          <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem', fontSize: '0.84rem', lineHeight: 1.55, cursor: 'pointer' }}>
+            <input
+              type="checkbox"
+              checked={consent}
+              onChange={event => setConsent(event.target.checked)}
+              required
+              style={{ marginTop: '0.2rem' }}
+            />
+            <span>أوافق على جلب بيانات مستودعاتي العامة وقراءة ملفات README للمستودعات التي أحددها لعرض ملخصها. لا يُحفظ محتوى README ولا يُرسل إلى Gemini.</span>
+          </label>
 
 
           <Button
@@ -162,6 +169,7 @@ export const GitHubConnectPage: React.FC = () => {
             size="lg"
             fullWidth
             loading={connecting}
+            disabled={!consent}
             leftIcon={<Search size={18} />}
           >
             جلب مستودعاتي الحقيقية من GitHub
@@ -182,11 +190,11 @@ export const GitHubConnectPage: React.FC = () => {
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.84rem', color: 'var(--ink)' }}>
             <CheckCircle2 size={16} color="var(--proof)" />
-            <span><strong>صلاحية قراءة فقط (Read-Only)</strong> — قراءة عامة للبيانات والملفات.</span>
+            <span><strong>صلاحية قراءة فقط (Read-Only)</strong> — لا نغير أي مستودع أو ملف.</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.84rem', color: 'var(--ink)' }}>
             <Shield size={16} color="var(--proof)" />
-            <span><strong>الخصوصية مضمونة</strong> — لا نخزن الكود المصدري بل مخرجات التحليل الهندسي.</span>
+            <span><strong>نحتفظ بملخص محدود</strong> — اللغات وعناوين README فقط؛ لا نخزن محتوى الكود أو README.</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.84rem', color: 'var(--ink)' }}>
             <Lock size={16} color="var(--proof)" />
@@ -194,20 +202,6 @@ export const GitHubConnectPage: React.FC = () => {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={handleConnectDemo}
-          style={{
-            background: 'none',
-            border: 'none',
-            color: 'var(--ink-3)',
-            fontSize: '0.84rem',
-            cursor: 'pointer',
-            textDecoration: 'underline'
-          }}
-        >
-          أو المتابعة بالمستودعات التجريبية الحالية (Demo Mode)
-        </button>
       </div>
     </div>
   );

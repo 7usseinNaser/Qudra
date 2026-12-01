@@ -13,6 +13,7 @@ import { RouteFallback } from '../../components/layout/RouteFallback';
 const SignUpPage = lazy(() => import('../../pages/auth/SignUpPage').then(m => ({ default: m.SignUpPage })));
 const LoginPage = lazy(() => import('../../pages/auth/LoginPage').then(m => ({ default: m.LoginPage })));
 const EmailVerificationPage = lazy(() => import('../../pages/auth/EmailVerificationPage').then(m => ({ default: m.EmailVerificationPage })));
+const PasswordResetPage = lazy(() => import('../../pages/auth/PasswordResetPage').then(m => ({ default: m.PasswordResetPage })));
 const RoleSelectPage = lazy(() => import('../../pages/onboarding/RoleSelectPage').then(m => ({ default: m.RoleSelectPage })));
 const BasicIdentityPage = lazy(() => import('../../pages/onboarding/BasicIdentityPage').then(m => ({ default: m.BasicIdentityPage })));
 const FirstIntentPage = lazy(() => import('../../pages/onboarding/FirstIntentPage').then(m => ({ default: m.FirstIntentPage })));
@@ -41,7 +42,6 @@ const WhyThisLevelPage = lazy(() => import('../../pages/profile/master/WhyThisLe
 
 // Profile, Source Center & Passport
 const LinkedInProfilePage = lazy(() => import('../../pages/profile/LinkedInProfilePage').then(m => ({ default: m.LinkedInProfilePage })));
-const SourceCenterPage = lazy(() => import('../../pages/profile/sources/SourceCenterPage').then(m => ({ default: m.SourceCenterPage })));
 const CapabilityPassportPage = lazy(() => import('../../pages/passport/CapabilityPassportPage').then(m => ({ default: m.CapabilityPassportPage })));
 
 // Interactive Challenge Sandbox & Full Vision Pages
@@ -70,6 +70,8 @@ export const router = createBrowserRouter([
   { path: ROUTES.SIGNUP, element: <Suspense fallback={<RouteFallback />}><SignUpPage /></Suspense> },
   { path: ROUTES.LOGIN, element: <Suspense fallback={<RouteFallback />}><LoginPage /></Suspense> },
   { path: ROUTES.VERIFY_EMAIL, element: <Suspense fallback={<RouteFallback />}><EmailVerificationPage /></Suspense> },
+  { path: ROUTES.FORGOT_PASSWORD, element: <Suspense fallback={<RouteFallback />}><PasswordResetPage mode="request" /></Suspense> },
+  { path: ROUTES.RESET_PASSWORD, element: <Suspense fallback={<RouteFallback />}><PasswordResetPage mode="reset" /></Suspense> },
   { path: ROUTES.ROLE_SELECT, element: <Suspense fallback={<RouteFallback />}><RoleSelectPage /></Suspense> },
   { path: ROUTES.ONBOARDING_IDENTITY, element: <Suspense fallback={<RouteFallback />}><BasicIdentityPage /></Suspense> },
   { path: ROUTES.ONBOARDING_INTENT, element: <Suspense fallback={<RouteFallback />}><FirstIntentPage /></Suspense> },
@@ -114,7 +116,7 @@ export const router = createBrowserRouter([
 
       // Profile, Source Center & Capability Passport
       { path: '/profile/edit', element: <Suspense fallback={<RouteFallback />}><LinkedInProfilePage /></Suspense> },
-      { path: '/profile/sources', element: <Suspense fallback={<RouteFallback />}><SourceCenterPage /></Suspense> },
+      { path: ROUTES.SOURCES, element: <Suspense fallback={<RouteFallback />}><ProfilePage /></Suspense> },
       { path: '/profile/passport', element: <Suspense fallback={<RouteFallback />}><CapabilityPassportPage /></Suspense> },
       { path: '/passport', element: <Suspense fallback={<RouteFallback />}><CapabilityPassportPage /></Suspense> },
       { path: ROUTES.PROFILE, element: <Suspense fallback={<RouteFallback />}><ProfilePage /></Suspense> },
@@ -134,6 +136,14 @@ export const router = createBrowserRouter([
       { path: ROUTES.PROBLEM_MATCH_REPORT, element: <Suspense fallback={<RouteFallback />}><ProblemMatchReportPage /></Suspense> },
       { path: '/problems/match', element: <Suspense fallback={<RouteFallback />}><ProblemMatchReportPage /></Suspense> },
       { path: '/problems/match-report', element: <Suspense fallback={<RouteFallback />}><ProblemMatchReportPage /></Suspense> },
+
+      // Legacy code-intelligence URLs now use the live GitHub public-metadata workflow.
+      { path: ROUTES.M14_OVERVIEW, element: <Suspense fallback={<RouteFallback />}><GitHubConnectPage /></Suspense> },
+      { path: ROUTES.M14_DETAILS, element: <Suspense fallback={<RouteFallback />}><RepoDetailPage /></Suspense> },
+      { path: ROUTES.M14_CREATE, element: <Suspense fallback={<RouteFallback />}><GitHubConnectPage /></Suspense> },
+      { path: ROUTES.M14_RESULTS, element: <Suspense fallback={<RouteFallback />}><GitHubResultsPage /></Suspense> },
+      { path: ROUTES.M14_EMPTY, element: <Suspense fallback={<RouteFallback />}><GitHubConnectPage /></Suspense> },
+      { path: ROUTES.M14_ERROR, element: <Suspense fallback={<RouteFallback />}><GitHubConnectPage /></Suspense> },
     ],
   },
 

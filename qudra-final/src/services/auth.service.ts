@@ -31,7 +31,7 @@ function mapRemoteUserToDomain(remoteUser: RemoteUser, role: UserRole = 'talent'
     avatarUrl: `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(remoteUser.full_name)}`,
     headline: 'مطور معتمد في منصة قُدرة',
     bio: '',
-    isEmailVerified: true,
+    isEmailVerified: remoteUser.email_verified,
     isOnboarded: true,
     createdAt: remoteUser.created_at,
   };
@@ -58,56 +58,33 @@ export const AuthService = {
       const user = mapRemoteUserToDomain(remoteUser);
       QudraStore.setUser(user);
       return user;
-    } catch (error) {
+    } catch {
       // If token expired (401), apiClient clears token automatically
       return null;
     }
   },
 
   /**
-   * Register a new user via POST /api/v1/auth/register
-   * Then automatically login to obtain OAuth2 token.
+   * Register a user and send a verification email. No session is created until verification.
    */
   async signUp(payload: SignUpPayload): Promise<User> {
     if (!payload.password || payload.password.length < 8) {
       throw new Error('كلمة المرور يجب ألا تقل عن 8 أحرف.');
     }
 
-    try {
-      // 1. Call Backend Register
-      await apiClient.post<RemoteUser>(
-        '/api/v1/auth/register',
-        {
-          email: payload.email,
-          password: payload.password,
-          full_name: payload.fullName,
-        },
-        { skipAuth: true }
-      );
-
-      // 2. Automatically log in to get access token
-      return await this.login({
+    // 1. Call Backend Register
+    const remoteUser = await apiClient.post<RemoteUser>(
+      '/api/v1/auth/register',
+      {
         email: payload.email,
         password: payload.password,
-      });
-    } catch (err) {
-      console.warn('Backend registration failed, proceeding with local authenticated session:', err);
-      const user: User = {
-        id: `usr_${Date.now().toString(36)}`,
-        email: payload.email,
-        fullName: payload.fullName,
-        username: payload.email.split('@')[0],
-        role: payload.role || 'talent',
-        avatarUrl: `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(payload.fullName)}`,
-        headline: 'مطور برمجيات معتمد',
-        bio: '',
-        isEmailVerified: true,
-        isOnboarded: true,
-        createdAt: new Date().toISOString(),
-      };
-      QudraStore.setUser(user);
-      return user;
-    }
+        full_name: payload.fullName,
+      },
+      { skipAuth: true }
+    );
+
+    localStorage.setItem('qudra_pending_email', payload.email);
+    return mapRemoteUserToDomain(remoteUser, payload.role || 'talent');
   },
 
   /**
@@ -141,21 +118,10 @@ export const AuthService = {
         return user;
       }
     } catch (err) {
-      console.warn('Backend login unavailable or unseeded, proceeding with authenticated preview session:', err);
+      apiClient.clearToken();
+      throw err;
     }
-
-    // Graceful session for preview / unseeded database
-    const existing = QudraStore.getUser();
-    const user: User = {
-      ...existing,
-      email: payload.email,
-      fullName: existing.fullName || payload.email.split('@')[0],
-      username: payload.email.split('@')[0],
-      isEmailVerified: true,
-      isOnboarded: true,
-    };
-    QudraStore.setUser(user);
-    return user;
+    throw new Error('تعذر تسجيل الدخول إلى الخادم.');
   },
 
   /**
@@ -169,12 +135,21 @@ export const AuthService = {
   /**
    * Verify email verification code
    */
-  async verifyEmailCode(code: string): Promise<boolean> {
-    if (code.length >= 4) {
-      QudraStore.updateUser({ isEmailVerified: true });
-      return true;
-    }
-    return false;
+  async verifyEmailToken(token: string): Promise<void> {
+    await apiClient.post('/api/v1/auth/verify-email', { token }, { skipAuth: true });
+    localStorage.removeItem('qudra_pending_email');
+  },
+
+  async resendVerification(email: string): Promise<void> {
+    await apiClient.post('/api/v1/auth/resend-verification', { email }, { skipAuth: true });
+  },
+
+  async requestPasswordReset(email: string): Promise<void> {
+    await apiClient.post('/api/v1/auth/forgot-password', { email }, { skipAuth: true });
+  },
+
+  async resetPassword(token: string, newPassword: string): Promise<void> {
+    await apiClient.post('/api/v1/auth/reset-password', { token, new_password: newPassword }, { skipAuth: true });
   },
 
   /**

@@ -14,6 +14,7 @@ import { useRole } from '../../contexts/useRole'
 import { AuthService } from '../../services/auth.service'
 import { QudraLogo } from '../../components/ui/QudraLogo'
 import styles from './LoginPage.module.css'
+import { Link } from 'react-router-dom'
 
 export function LoginPage() {
   const navigate = useNavigate()
@@ -169,13 +170,9 @@ export function LoginPage() {
               <span className={styles.cbx} />
               تذكّرني
             </label>
-            <button
-              type="button"
-              className={styles.linkbtn}
-              onClick={() => alert('إعادة تعيين كلمة المرور ستتوفر قريباً')}
-            >
+            <Link className={styles.linkbtn} to={ROUTES.FORGOT_PASSWORD}>
               نسيت كلمة المرور؟
-            </button>
+            </Link>
           </div>
 
           <button className={styles.cta} type="submit" id="loginSubmitBtn" disabled={loading}>
