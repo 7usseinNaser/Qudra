@@ -3,7 +3,7 @@ from typing import Sequence
 
 from sqlalchemy.orm import Session
 
-from app.ai.provider import AIProvider, MockAIProvider
+from app.ai.provider import AIProvider, resolve_ai_provider
 from app.core.exceptions import (
     AppError,
     CapabilityNotFoundError,
@@ -31,7 +31,7 @@ class ChallengeService:
         self.repo = ChallengeRepository(db)
         self.cap_repo = CapabilityRepository(db)
         self.user_cap_repo = UserCapabilityRepository(db)
-        self.ai_provider = ai_provider or MockAIProvider()
+        self.ai_provider = resolve_ai_provider(ai_provider)
 
     def create_challenge(self, data: ChallengeCreate) -> ChallengeRead:
         capability = self.cap_repo.get_by_id(data.capability_id)

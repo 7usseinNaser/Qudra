@@ -29,6 +29,8 @@ class UserCapabilityRead(BaseModel):
     evidence_strength: float = 0.0
     evidence_count: int = 0
     components: dict[str, float] = Field(default_factory=dict)
+    # Compatibility view used by the capability-profile UI/spec tests.
+    breakdown: dict[str, float] = Field(default_factory=dict)
     weights: dict[str, float] = Field(default_factory=dict)
     last_evaluated_at: datetime | None = None
     updated_at: datetime
@@ -60,3 +62,8 @@ class CapabilityScoreDetailRead(BaseModel):
     weights: CapabilityScoreWeights
     evidence_count: int
     last_evaluated_at: datetime | None = None
+
+
+class UserCapabilityProfileRead(BaseModel):
+    full_name: str
+    capabilities: list[UserCapabilityRead] = Field(default_factory=list)

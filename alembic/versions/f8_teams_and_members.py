@@ -35,19 +35,19 @@ def upgrade() -> None:
         sa.Column('coverage_score', sa.Float(), nullable=False, server_default='0.0'),
         sa.Column(
             'explanation',
-            postgresql.JSONB(astext_type=sa.Text()),
+            sa.JSON().with_variant(postgresql.JSONB(), 'postgresql'),
             nullable=True,
         ),
         sa.Column(
             'created_at',
             sa.DateTime(timezone=True),
-            server_default=sa.text('now()'),
+            server_default=sa.func.now(),
             nullable=False,
         ),
         sa.Column(
             'updated_at',
             sa.DateTime(timezone=True),
-            server_default=sa.text('now()'),
+            server_default=sa.func.now(),
             nullable=False,
         ),
         sa.ForeignKeyConstraint(['problem_id'], ['problems.id'], ondelete='CASCADE'),
@@ -71,13 +71,13 @@ def upgrade() -> None:
         ),
         sa.Column(
             'covered_capabilities',
-            postgresql.JSONB(astext_type=sa.Text()),
+            sa.JSON().with_variant(postgresql.JSONB(), 'postgresql'),
             nullable=True,
         ),
         sa.Column(
             'joined_at',
             sa.DateTime(timezone=True),
-            server_default=sa.text('now()'),
+            server_default=sa.func.now(),
             nullable=False,
         ),
         sa.ForeignKeyConstraint(['team_id'], ['teams.id'], ondelete='CASCADE'),
@@ -98,7 +98,7 @@ def upgrade() -> None:
         sa.Column(
             'created_at',
             sa.DateTime(timezone=True),
-            server_default=sa.text('now()'),
+            server_default=sa.func.now(),
             nullable=False,
         ),
         sa.ForeignKeyConstraint(['team_id'], ['teams.id'], ondelete='CASCADE'),

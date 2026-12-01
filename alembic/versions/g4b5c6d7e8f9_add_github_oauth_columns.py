@@ -17,13 +17,15 @@ def upgrade() -> None:
     op.add_column("users", sa.Column("github_id", sa.String(100), nullable=True))
     op.add_column("users", sa.Column("github_username", sa.String(100), nullable=True))
     op.add_column("users", sa.Column("github_access_token", sa.String(255), nullable=True))
-    op.create_unique_constraint("uq_users_github_id", "users", ["github_id"])
+    if op.get_bind().dialect.name == "postgresql":
+        op.create_unique_constraint("uq_users_github_id", "users", ["github_id"])
     op.create_index("ix_users_github_id", "users", ["github_id"])
 
 
 def downgrade() -> None:
     op.drop_index("ix_users_github_id", table_name="users")
-    op.drop_constraint("uq_users_github_id", "users", type_="unique")
+    if op.get_bind().dialect.name == "postgresql":
+        op.drop_constraint("uq_users_github_id", "users", type_="unique")
     op.drop_column("users", "github_access_token")
     op.drop_column("users", "github_username")
     op.drop_column("users", "github_id")

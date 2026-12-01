@@ -20,9 +20,19 @@ depends_on: Union[str, Sequence[str], None] = None
 
 def upgrade() -> None:
     bind = op.get_bind()
-    problem_status = sa.Enum('DRAFT', 'ANALYZING', 'ANALYZED', 'FAILED', name='problem_status')
+    # Create the enum explicitly once. On PostgreSQL the column uses
+    # postgresql.ENUM(create_type=False) so Alembic does not emit a second
+    # CREATE TYPE for the same enum. SQLite keeps the portable sa.Enum.
+    problem_status_type = sa.Enum('DRAFT', 'ANALYZING', 'ANALYZED', 'FAILED', name='problem_status')
     if bind.dialect.name == 'postgresql':
-        problem_status.create(bind, checkfirst=True)
+        problem_status_type.create(bind, checkfirst=True)
+        problem_status = postgresql.ENUM(
+            'DRAFT', 'ANALYZING', 'ANALYZED', 'FAILED',
+            name='problem_status',
+            create_type=False,
+        )
+    else:
+        problem_status = problem_status_type
 
     # 1. Create problems table
     op.create_table(
@@ -34,8 +44,8 @@ def upgrade() -> None:
         sa.Column('domain', sa.String(length=120), nullable=True),
         sa.Column('project_type', sa.String(length=120), nullable=True),
         sa.Column('status', problem_status, nullable=False),
-        sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
-        sa.Column('updated_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
+        sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
+        sa.Column('updated_at', sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.ForeignKeyConstraint(['user_id'], ['users.id'], ondelete='CASCADE'),
         sa.PrimaryKeyConstraint('id')
     )
@@ -50,7 +60,7 @@ def upgrade() -> None:
         sa.Column('importance', sa.Integer(), nullable=False),
         sa.Column('required_level', sa.String(length=50), nullable=False),
         sa.Column('reason', sa.Text(), nullable=True),
-        sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
+        sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.ForeignKeyConstraint(['capability_id'], ['capabilities.id'], ondelete='CASCADE'),
         sa.ForeignKeyConstraint(['problem_id'], ['problems.id'], ondelete='CASCADE'),
         sa.PrimaryKeyConstraint('id'),
@@ -72,7 +82,7 @@ def upgrade() -> None:
         sa.Column('technical_requirements', sa.JSON().with_variant(postgresql.JSONB(), 'postgresql'), nullable=True),
         sa.Column('potential_features', sa.JSON().with_variant(postgresql.JSONB(), 'postgresql'), nullable=True),
         sa.Column('constraints', sa.JSON().with_variant(postgresql.JSONB(), 'postgresql'), nullable=True),
-        sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
+        sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.ForeignKeyConstraint(['problem_id'], ['problems.id'], ondelete='CASCADE'),
         sa.PrimaryKeyConstraint('id'),
         sa.UniqueConstraint('problem_id')

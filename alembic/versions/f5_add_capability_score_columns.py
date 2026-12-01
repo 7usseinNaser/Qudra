@@ -18,9 +18,18 @@ depends_on: Union[str, Sequence[str], None] = None
 
 def upgrade() -> None:
     bind = op.get_bind()
-    verification_status = sa.Enum('PENDING', 'VERIFIED', 'REJECTED', name='verification_status')
+    # Create the enum once; on PostgreSQL the column uses create_type=False
+    # so generated SQL does not contain a duplicate CREATE TYPE statement.
+    verification_status_type = sa.Enum('PENDING', 'VERIFIED', 'REJECTED', name='verification_status')
     if bind.dialect.name == 'postgresql':
-        verification_status.create(bind, checkfirst=True)
+        verification_status_type.create(bind, checkfirst=True)
+        verification_status = postgresql.ENUM(
+            'PENDING', 'VERIFIED', 'REJECTED',
+            name='verification_status',
+            create_type=False,
+        )
+    else:
+        verification_status = verification_status_type
 
     op.add_column('evidence', sa.Column('score', sa.Float(), server_default='0.0', nullable=False))
     op.add_column('evidence', sa.Column(

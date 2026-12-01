@@ -46,13 +46,13 @@ def upgrade() -> None:
         sa.Column(
             "created_at",
             sa.DateTime(timezone=True),
-            server_default=sa.text("now()"),
+            server_default=sa.func.now(),
             nullable=False,
         ),
         sa.Column(
             "updated_at",
             sa.DateTime(timezone=True),
-            server_default=sa.text("now()"),
+            server_default=sa.func.now(),
             nullable=False,
         ),
         sa.ForeignKeyConstraint(["problem_id"], ["problems.id"], ondelete="CASCADE"),
@@ -83,7 +83,7 @@ def upgrade() -> None:
         sa.Column(
             "joined_at",
             sa.DateTime(timezone=True),
-            server_default=sa.text("now()"),
+            server_default=sa.func.now(),
             nullable=False,
         ),
         sa.ForeignKeyConstraint(
@@ -105,27 +105,33 @@ def upgrade() -> None:
         "ix_workspace_members_team_member_id", "workspace_members", ["team_member_id"]
     )
 
-    # 3. Alter tasks table — add workspace columns
-    op.add_column(
-        "tasks",
-        sa.Column(
-            "workspace_id",
-            sa.UUID(),
-            sa.ForeignKey("workspaces.id", ondelete="CASCADE"),
-            nullable=True,
-            index=True,
-        ),
-    )
-    op.add_column(
-        "tasks",
-        sa.Column(
-            "assigned_member_id",
-            sa.UUID(),
-            sa.ForeignKey("workspace_members.id", ondelete="SET NULL"),
-            nullable=True,
-            index=True,
-        ),
-    )
+    # 3. Alter tasks table — add workspace columns.
+    # SQLite cannot ALTER TABLE to add a foreign key. Tests still get the
+    # constraints from Base.metadata.create_all(); PostgreSQL gets them here.
+    bind = op.get_bind()
+    is_postgresql = bind.dialect.name == "postgresql"
+    if is_postgresql:
+        op.add_column(
+            "tasks",
+            sa.Column(
+                "workspace_id",
+                sa.UUID(),
+                sa.ForeignKey("workspaces.id", ondelete="CASCADE"),
+                nullable=True,
+            ),
+        )
+        op.add_column(
+            "tasks",
+            sa.Column(
+                "assigned_member_id",
+                sa.UUID(),
+                sa.ForeignKey("workspace_members.id", ondelete="SET NULL"),
+                nullable=True,
+            ),
+        )
+    else:
+        op.add_column("tasks", sa.Column("workspace_id", sa.UUID(), nullable=True))
+        op.add_column("tasks", sa.Column("assigned_member_id", sa.UUID(), nullable=True))
     op.add_column(
         "tasks",
         sa.Column("estimated_effort", sa.String(50), nullable=True),
@@ -138,22 +144,24 @@ def upgrade() -> None:
         "tasks",
         sa.Column("completed_at", sa.DateTime(timezone=True), nullable=True),
     )
-    op.add_column(
-        "tasks",
-        sa.Column(
-            "created_by",
-            sa.UUID(),
-            sa.ForeignKey("users.id", ondelete="SET NULL"),
-            nullable=True,
-        ),
-    )
+    if is_postgresql:
+        op.add_column(
+            "tasks",
+            sa.Column(
+                "created_by",
+                sa.UUID(),
+                sa.ForeignKey("users.id", ondelete="SET NULL"),
+                nullable=True,
+            ),
+        )
+    else:
+        op.add_column("tasks", sa.Column("created_by", sa.UUID(), nullable=True))
     op.create_index("ix_tasks_workspace_id", "tasks", ["workspace_id"])
     op.create_index("ix_tasks_assigned_member_id", "tasks", ["assigned_member_id"])
 
     # 4. Extend task_status enum with BLOCKED value (PostgreSQL only)
     # For SQLite (used in testing), the Enum is stored as VARCHAR so no DDL needed.
-    bind = op.get_bind()
-    if bind.dialect.name == "postgresql":
+    if is_postgresql:
         op.execute("ALTER TYPE task_status ADD VALUE IF NOT EXISTS 'BLOCKED'")
         op.execute("ALTER TYPE task_priority ADD VALUE IF NOT EXISTS 'CRITICAL'")
 

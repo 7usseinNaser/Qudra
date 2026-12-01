@@ -5,7 +5,11 @@ from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
-from app.core.exceptions import InactiveUserError, NotAuthenticatedError
+from app.core.exceptions import (
+    EmailNotVerifiedError,
+    InactiveUserError,
+    NotAuthenticatedError,
+)
 from app.core.security import decode_access_token
 from app.db.models.user import User
 from app.db.session import get_db
@@ -32,5 +36,7 @@ def get_current_user(
         raise NotAuthenticatedError()
     if not user.is_active:
         raise InactiveUserError()
+    if settings.REQUIRE_EMAIL_VERIFICATION and not user.email_verified:
+        raise EmailNotVerifiedError()
 
     return user

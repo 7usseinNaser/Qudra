@@ -2,7 +2,12 @@ import json
 import logging
 from abc import ABC, abstractmethod
 
+import httpx
+
+from app.ai.gemini import analyze_problem_with_gemini
 from app.ai.prompts.problem_analysis import PROBLEM_ANALYSIS_SYSTEM_PROMPT
+from app.core.config import settings
+from app.core.exceptions import AIServiceUnavailableError
 from app.schemas.problem import ProblemAnalysisResponse, RequiredCapabilityAnalysis
 
 logger = logging.getLogger("qudra.ai")
@@ -39,7 +44,7 @@ class AIProvider(ABC):
 
 
 class MockAIProvider(AIProvider):
-    """Deterministic mock provider for unit testing and offline development."""
+    """Deterministic test double. Must never be selected by default in production."""
 
     async def analyze_problem(
         self, description: str, title: str | None = None, domain: str | None = None
@@ -183,3 +188,124 @@ class MockAIProvider(AIProvider):
             "final_score": final_score,
             "feedback": feedback,
         }
+
+
+class GeminiAIProvider(AIProvider):
+    """Real Gemini-backed provider for assessment workflows."""
+
+    def __init__(self, api_key: str | None = None, model: str | None = None):
+        self.api_key = api_key or settings.GEMINI_API_KEY
+        self.model = model or settings.GEMINI_MODEL
+
+    async def _call_gemini(self, prompt: str, *, json_mode: bool) -> str:
+        if not self.api_key:
+            raise RuntimeError("Gemini is not configured (GEMINI_API_KEY is missing).")
+        generation_config: dict[str, object] = {"temperature": 0.2}
+        if json_mode:
+            generation_config["responseMimeType"] = "application/json"
+        url = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{self.model}:generateContent"
+        )
+        async with httpx.AsyncClient(timeout=45) as client:
+            response = await client.post(
+                url,
+                headers={"x-goog-api-key": self.api_key},
+                json={
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": generation_config,
+                },
+            )
+        if response.is_error:
+            raise RuntimeError(f"Gemini API returned HTTP {response.status_code}.")
+        data = response.json()
+        try:
+            return data["candidates"][0]["content"]["parts"][0]["text"]
+        except (KeyError, IndexError, TypeError) as exc:
+            raise RuntimeError("Gemini returned an invalid response.") from exc
+
+    @staticmethod
+    def _parse_json(text: str) -> dict[str, object]:
+        try:
+            parsed = json.loads(text)
+        except json.JSONDecodeError as exc:
+            raise RuntimeError("Gemini returned invalid JSON.") from exc
+        if not isinstance(parsed, dict):
+            raise RuntimeError("Gemini returned a non-object JSON response.")
+        return parsed
+
+    async def analyze_problem(
+        self, description: str, title: str | None = None, domain: str | None = None
+    ) -> ProblemAnalysisResponse:
+        return await analyze_problem_with_gemini(
+            description=description, title=title, domain=domain
+        )
+
+    async def generate_oral_question(
+        self, capability_name: str, category: str | None = None
+    ) -> str:
+        prompt = (
+            "Generate one clear, technically meaningful oral assessment question "
+            f"for the capability '{capability_name}' ({category or 'general'}). "
+            "Return only the question text in Arabic, with no preamble."
+        )
+        question = (await self._call_gemini(prompt, json_mode=False)).strip()
+        if not question:
+            raise RuntimeError("Gemini returned an empty oral question.")
+        return question
+
+    async def evaluate_oral_answer(
+        self, question: str, transcript: str, capability_name: str
+    ) -> dict[str, float | str]:
+        prompt = (
+            "Evaluate the oral answer strictly against the question and capability. "
+            "Return JSON with numeric keys correctness_score, relevance_score, depth_score, "
+            "completeness_score, overall_score (0-100) and string key feedback. "
+            f"Capability: {capability_name}\nQuestion: {question}\nAnswer: {transcript}"
+        )
+        data = self._parse_json(await self._call_gemini(prompt, json_mode=True))
+        numeric_keys = (
+            "correctness_score",
+            "relevance_score",
+            "depth_score",
+            "completeness_score",
+            "overall_score",
+        )
+        for key in numeric_keys:
+            if key not in data:
+                raise RuntimeError(f"Gemini evaluation missing {key}.")
+        return {
+            **{key: max(0.0, min(100.0, float(data[key]))) for key in numeric_keys},
+            "feedback": str(data.get("feedback", "")),
+        }
+
+    async def evaluate_practical_submission(
+        self, challenge_title: str, description: str, answer: str | None, code: str | None
+    ) -> dict[str, float | str]:
+        prompt = (
+            "Evaluate this practical challenge submission. Return JSON with numeric keys "
+            "test_score, ai_score, final_score (0-100) and string key feedback. "
+            f"Challenge: {challenge_title}\nRequirements: {description}\n"
+            f"Answer: {answer or ''}\nCode: {code or ''}"
+        )
+        data = self._parse_json(await self._call_gemini(prompt, json_mode=True))
+        for key in ("test_score", "ai_score", "final_score"):
+            if key not in data:
+                raise RuntimeError(f"Gemini evaluation missing {key}.")
+        return {
+            "test_score": max(0.0, min(100.0, float(data["test_score"]))),
+            "ai_score": max(0.0, min(100.0, float(data["ai_score"]))),
+            "final_score": max(0.0, min(100.0, float(data["final_score"]))),
+            "feedback": str(data.get("feedback", "")),
+        }
+
+
+def resolve_ai_provider(explicit_provider: AIProvider | None) -> AIProvider:
+    """Select an AI provider without ever silently falling back to a mock."""
+    if explicit_provider is not None:
+        return explicit_provider
+    if settings.ALLOW_MOCK_AI:
+        return MockAIProvider()
+    if settings.GEMINI_API_KEY:
+        return GeminiAIProvider()
+    raise AIServiceUnavailableError()

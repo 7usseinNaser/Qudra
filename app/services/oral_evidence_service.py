@@ -1,7 +1,7 @@
 import uuid
 from sqlalchemy.orm import Session
 
-from app.ai.provider import AIProvider, MockAIProvider
+from app.ai.provider import AIProvider, resolve_ai_provider
 from app.core.exceptions import (
     AppError,
     CapabilityNotFoundError,
@@ -33,7 +33,7 @@ class OralEvidenceService:
         self.repo = OralAssessmentRepository(db)
         self.cap_repo = CapabilityRepository(db)
         self.user_cap_repo = UserCapabilityRepository(db)
-        self.ai_provider = ai_provider or MockAIProvider()
+        self.ai_provider = resolve_ai_provider(ai_provider)
 
     async def start_assessment(
         self, user_id: uuid.UUID, capability_id: uuid.UUID

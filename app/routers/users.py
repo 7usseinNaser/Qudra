@@ -1,6 +1,6 @@
 import uuid
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import CapabilityNotFoundError
@@ -14,13 +14,16 @@ from app.schemas.capability import (
     CapabilityScoreDetailRead,
     CapabilityScoreWeights,
     CapabilitySummary,
+    UserCapabilityProfileRead,
     UserCapabilityRead,
 )
-from app.schemas.user import UserRead
+from app.schemas.user import UserRead, UserSocialProfilesRead, UserSocialProfilesUpdate
+from app.schemas.social_profile_analysis import GitHubProfileAnalysisRead, GitHubProfileAnalysisRequest
 from app.services.capability_scoring_service import (
     CAPABILITY_SCORE_WEIGHTS,
     CapabilityScoringService,
 )
+from app.services.social_profile_analysis_service import ProfileAnalysisError, analyze_github_profile
 
 router = APIRouter(prefix="/users", tags=["users"])
 
@@ -30,28 +33,86 @@ def read_current_user(current_user: User = Depends(get_current_user)) -> UserRea
     return current_user
 
 
+@router.get("/me/social-profiles", response_model=UserSocialProfilesRead)
+def read_my_social_profiles(
+    current_user: User = Depends(get_current_user),
+) -> UserSocialProfilesRead:
+    return UserSocialProfilesRead(
+        github_profile_url=current_user.github_profile_url,
+        linkedin_profile_url=current_user.linkedin_profile_url,
+    )
+
+
+@router.patch("/me/social-profiles", response_model=UserSocialProfilesRead)
+def update_my_social_profiles(
+    payload: UserSocialProfilesUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> UserSocialProfilesRead:
+    for field in payload.model_fields_set:
+        setattr(current_user, field, getattr(payload, field))
+    db.add(current_user)
+    db.commit()
+    db.refresh(current_user)
+    return UserSocialProfilesRead(
+        github_profile_url=current_user.github_profile_url,
+        linkedin_profile_url=current_user.linkedin_profile_url,
+    )
+
+
+@router.post("/me/social-profiles/analyze-github", response_model=GitHubProfileAnalysisRead)
+async def analyze_my_github_profile(
+    payload: GitHubProfileAnalysisRequest,
+    current_user: User = Depends(get_current_user),
+) -> GitHubProfileAnalysisRead:
+    try:
+        return await analyze_github_profile(profile_url=current_user.github_profile_url, payload=payload)
+    except ProfileAnalysisError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+def _user_capability_read(uc, cap) -> UserCapabilityRead:
+    components = uc.breakdown or {}
+    return UserCapabilityRead(
+        id=uc.id,
+        capability_id=uc.capability_id,
+        capability_name=cap.name,
+        capability_category=cap.category,
+        strength=uc.strength,
+        evidence_strength=uc.evidence_strength if uc.last_evaluated_at is not None else uc.strength,
+        evidence_count=uc.evidence_count,
+        components=components,
+        breakdown={
+            "practical_evidence": components.get("practical", 0.0),
+            "project_evidence": components.get("project", 0.0),
+            "oral_evidence": components.get("oral", 0.0),
+            "freshness": components.get("freshness", 0.0),
+        },
+        weights=CAPABILITY_SCORE_WEIGHTS,
+        last_evaluated_at=uc.last_evaluated_at,
+        updated_at=uc.updated_at,
+    )
+
+
 @router.get("/me/capabilities", response_model=list[UserCapabilityRead])
 def read_my_capability_profile(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> list[UserCapabilityRead]:
     rows = UserCapabilityRepository(db).list_for_user_with_capability(current_user.id)
-    return [
-        UserCapabilityRead(
-            id=uc.id,
-            capability_id=uc.capability_id,
-            capability_name=cap.name,
-            capability_category=cap.category,
-            strength=uc.strength,
-            evidence_strength=uc.evidence_strength if uc.last_evaluated_at is not None else uc.strength,
-            evidence_count=uc.evidence_count,
-            components=uc.breakdown or {},
-            weights=CAPABILITY_SCORE_WEIGHTS,
-            last_evaluated_at=uc.last_evaluated_at,
-            updated_at=uc.updated_at,
-        )
-        for uc, cap in rows
-    ]
+    return [_user_capability_read(uc, cap) for uc, cap in rows]
+
+
+@router.get("/me/capability-profile", response_model=UserCapabilityProfileRead)
+def read_full_capability_profile(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> UserCapabilityProfileRead:
+    rows = UserCapabilityRepository(db).list_for_user_with_capability(current_user.id)
+    return UserCapabilityProfileRead(
+        full_name=current_user.full_name,
+        capabilities=[_user_capability_read(uc, cap) for uc, cap in rows],
+    )
 
 
 @router.get(

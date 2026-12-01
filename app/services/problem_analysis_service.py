@@ -1,6 +1,5 @@
 import logging
 import uuid
-from typing import Any
 
 from sqlalchemy.orm import Session
 
@@ -10,12 +9,13 @@ from app.core.exceptions import (
     ProblemNotFoundError,
 )
 from app.db.models.capability import Capability
+from app.core.config import settings
+from app.ai.gemini import analyze_problem_with_gemini
 from app.db.models.problem import Problem, ProblemStatus
 from app.repositories.capability_repository import CapabilityRepository
 from app.repositories.problem_repository import ProblemRepository
 from app.schemas.problem import (
     ProblemAnalysisRead,
-    ProblemAnalysisResponse,
     ProblemCreate,
     ProblemRead,
     RequiredCapabilityAnalysis,
@@ -72,12 +72,15 @@ class ProblemAnalysisService:
         self.repo.update_status(problem, ProblemStatus.ANALYZING)
 
         try:
-            analysis_response = self._generate_analysis(
+            if not settings.GEMINI_API_KEY:
+                raise RuntimeError(
+                    "Gemini integration is unavailable: GEMINI_API_KEY is not configured."
+                )
+            validated_response = await analyze_problem_with_gemini(
                 description=problem.description,
                 title=problem.title,
                 domain=problem.domain,
             )
-            validated_response = ProblemAnalysisResponse.model_validate(analysis_response)
         except Exception as exc:
             logger.exception("Problem analysis failed for problem %s: %s", problem_id, exc)
             self.repo.update_status(problem, ProblemStatus.FAILED)
@@ -129,103 +132,6 @@ class ProblemAnalysisService:
             required_capabilities=req_caps,
             created_at=problem.analysis.created_at,
         )
-
-    def _generate_analysis(
-        self, description: str, title: str | None = None, domain: str | None = None
-    ) -> dict[str, Any]:
-        desc_lower = description.lower()
-        title_lower = (title or "").lower()
-        domain_val = domain or "Technology"
-
-        req_capabilities: list[dict[str, Any]] = []
-
-        if "audio" in desc_lower or "speech" in desc_lower or "reading" in desc_lower or "voice" in desc_lower:
-            req_capabilities.append(
-                {
-                    "name": "Speech Processing",
-                    "category": "Artificial Intelligence",
-                    "importance": 95,
-                    "required_level": "HIGH",
-                    "reason": "The application needs to process student audio recording.",
-                }
-            )
-            req_capabilities.append(
-                {
-                    "name": "NLP",
-                    "category": "Artificial Intelligence",
-                    "importance": 90,
-                    "required_level": "HIGH",
-                    "reason": "The system needs to analyze and score textual feedback.",
-                }
-            )
-
-        if "mobile" in desc_lower or "app" in desc_lower or "flutter" in desc_lower:
-            req_capabilities.append(
-                {
-                    "name": "Mobile Development",
-                    "category": "Software Engineering",
-                    "importance": 80,
-                    "required_level": "HIGH",
-                    "reason": "Front-end mobile interface for user interaction.",
-                }
-            )
-
-        if "ui" in desc_lower or "ux" in desc_lower or "design" in desc_lower:
-            req_capabilities.append(
-                {
-                    "name": "UI/UX Design",
-                    "category": "Design",
-                    "importance": 65,
-                    "required_level": "MEDIUM",
-                    "reason": "User experience and interface design.",
-                }
-            )
-
-        if not req_capabilities:
-            req_capabilities = [
-                {
-                    "name": "Backend Development",
-                    "category": "Software Engineering",
-                    "importance": 85,
-                    "required_level": "HIGH",
-                    "reason": "The application requires robust APIs and server processing.",
-                },
-                {
-                    "name": "Database Design",
-                    "category": "Software Engineering",
-                    "importance": 70,
-                    "required_level": "MEDIUM",
-                    "reason": "Relational database setup to persist user data.",
-                },
-            ]
-        else:
-            req_capabilities.append(
-                {
-                    "name": "Backend Development",
-                    "category": "Software Engineering",
-                    "importance": 85,
-                    "required_level": "HIGH",
-                    "reason": "API endpoints and server side orchestration.",
-                }
-            )
-
-        proj_type = (
-            f"AI {domain_val} Application"
-            if "ai" in desc_lower or "ai" in title_lower
-            else f"{domain_val} Software Platform"
-        )
-
-        return {
-            "project_type": proj_type,
-            "domain": domain_val,
-            "target_users": ["End Users", "Administrators"],
-            "problem_summary": f"Problem summary for {title or 'project'}: {description[:100]}...",
-            "solution_direction": "Construct a modular service with secure APIs and client apps.",
-            "required_capabilities": req_capabilities,
-            "technical_requirements": ["RESTful API", "Secure Auth", "Relational Database"],
-            "potential_features": ["User Dashboard", "Real-time Processing", "Export Reports"],
-            "constraints": ["Data Privacy", "Scalability"],
-        }
 
     def _get_or_create_capability(self, name: str, category: str | None) -> Capability:
         norm_name = normalize_capability_name(name)

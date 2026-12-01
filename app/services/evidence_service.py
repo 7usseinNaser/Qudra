@@ -1,13 +1,14 @@
 import uuid
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.core.exceptions import (
     CapabilityNotFoundError,
     EvidenceValidationError,
     ProjectAccessDeniedError,
     ProjectNotFoundError,
 )
-from app.db.models.evidence import Evidence, EvidenceType
+from app.db.models.evidence import Evidence, EvidenceType, VerificationStatus
 from app.repositories.capability_repository import CapabilityRepository
 from app.repositories.evidence_repository import EvidenceRepository
 from app.repositories.project_repository import ProjectRepository
@@ -38,6 +39,13 @@ class EvidenceService:
         elif data.project_id is not None:
             raise EvidenceValidationError("project_id must be omitted unless evidence type is PROJECT.")
 
+        verification_status = data.verification_status
+        if (
+            verification_status == VerificationStatus.VERIFIED
+            and not settings.ALLOW_SELF_VERIFIED_EVIDENCE
+        ):
+            verification_status = VerificationStatus.PENDING
+
         evidence = self.repo.create(
             user_id=user_id,
             capability_id=data.capability_id,
@@ -47,7 +55,7 @@ class EvidenceService:
             description=data.description,
             strength=data.strength,
             score=data.score if (data.score and data.score > 0) else data.strength,
-            verification_status=data.verification_status,
+            verification_status=verification_status,
             evidence_metadata=data.evidence_metadata,
         )
 
@@ -72,7 +80,19 @@ class EvidenceService:
         if evidence.user_id != user_id:
             raise ProjectAccessDeniedError("You do not have access to this evidence.")
 
-        evidence.verification_status = status
+        try:
+            target_status = VerificationStatus(status)
+        except ValueError as exc:
+            raise EvidenceValidationError("Invalid verification status.") from exc
+        if (
+            target_status == VerificationStatus.VERIFIED
+            and not settings.ALLOW_SELF_VERIFIED_EVIDENCE
+        ):
+            raise EvidenceValidationError(
+                "Evidence cannot be self-verified; an authorized review is required."
+            )
+
+        evidence.verification_status = target_status
         self.repo.db.commit()
         self.repo.db.refresh(evidence)
 
