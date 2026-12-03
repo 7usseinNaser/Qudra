@@ -1,0 +1,57 @@
+/* M18EmptyPage.module.css — الحالات الفارغة بلغة PageKit */
+
+.page {
+  max-width: 640px;
+  margin-inline: auto;
+  padding: var(--s-12) var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 55vh;
+}
+
+.emptyCard {
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: var(--r-xl);
+  padding: var(--s-8) var(--s-6);
+  text-align: center;
+  display: grid;
+  gap: var(--s-3);
+  justify-items: center;
+  width: 100%;
+}
+
+.icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  color: var(--ink-2);
+  display: grid;
+  place-items: center;
+}
+
+.title {
+  font-size: var(--t-h3);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.desc {
+  color: var(--ink-2);
+  line-height: 1.8;
+  font-size: var(--t-small);
+  margin: 0;
+  max-width: 44ch;
+}
+
+.actions {
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--s-2);
+}

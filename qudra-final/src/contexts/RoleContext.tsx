@@ -27,8 +27,12 @@ export function RoleProvider({ children }: { children: ReactNode }) {
       name: trimmed || 'مستخدم جديد',
       email: email.trim(),
       avatar: av,
+<<<<<<< HEAD
       // Registration is pending email verification; only backend login creates a session.
       isAuthenticated: false,
+=======
+      isAuthenticated: true,
+>>>>>>> 66e35f0773688226e2c1600a4e3aec4150aa1a84
     })
   }, [])
 

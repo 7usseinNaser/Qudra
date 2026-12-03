@@ -1,0 +1,73 @@
+/* M19ErrorPage.module.css — حالات الخطأ بالمسار بلغة PageKit */
+
+.page {
+  max-width: 640px;
+  margin-inline: auto;
+  padding: var(--s-12) var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 55vh;
+}
+
+.errorCard {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-xl);
+  padding: var(--s-8) var(--s-6);
+  text-align: center;
+  display: grid;
+  gap: var(--s-3);
+  justify-items: center;
+  width: 100%;
+}
+
+.icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-pill);
+  background: var(--gap-tint);
+  border: 1px solid var(--gap-line);
+  color: var(--gap-text);
+  display: grid;
+  place-items: center;
+}
+
+.title {
+  font-size: var(--t-h3);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.desc {
+  color: var(--ink-2);
+  line-height: 1.8;
+  font-size: var(--t-small);
+  margin: 0;
+  max-width: 44ch;
+}
+
+.codeBadge {
+  font-size: var(--t-micro);
+  font-family: var(--f-mono);
+  color: var(--ink-3);
+  background: var(--surface-2);
+  padding: 2px var(--s-2);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-soft);
+}
+
+.actions {
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--s-2);
+}
+
+.note {
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+  margin: 0;
+}

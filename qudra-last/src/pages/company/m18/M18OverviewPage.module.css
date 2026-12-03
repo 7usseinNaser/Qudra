@@ -1,0 +1,145 @@
+/* M18OverviewPage.module.css — مساحة عمل المنشأة وفق لغة PageKit */
+
+.page {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: var(--s-6) var(--gutter) var(--s-16);
+  display: grid;
+  gap: var(--s-6);
+  overflow-x: clip;
+}
+
+/* السطح القوي الوحيد للإجراء التالي */
+.nextAction {
+  --ink: #F1FAF9;
+  --ink-2: #C3DCDA;
+  --ink-3: #94B8B5;
+  --line-soft: #1F4B49;
+  --surface: #0F4140;
+  --proof: #22C9C6;
+  --proof-text: #7DEBE8;
+  --proof-tint: rgba(34, 201, 198, 0.16);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-xl);
+  color: var(--ink);
+  background: radial-gradient(90% 140% at 100% 0%, rgba(46, 199, 199, 0.18), transparent 55%), #0B3332;
+  border: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+}
+
+.nextActionText {
+  display: grid;
+  gap: 4px;
+}
+
+.nextActionLabel {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  color: var(--proof-text);
+  letter-spacing: 0.02em;
+}
+
+.nextActionTitle {
+  font-size: var(--t-body);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.nextActionDesc {
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  margin: 0;
+}
+
+/* التخطيط المنقسم */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--s-6);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mainCol {
+  display: grid;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+.sideCol {
+  display: grid;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-md);
+  background: var(--proof-tint);
+  border: 1px solid var(--proof-line);
+  color: var(--proof-text);
+  font-weight: 700;
+  font-family: var(--f-display);
+  font-size: 1.25rem;
+  display: grid;
+  place-items: center;
+}
+
+.verifiedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--t-small);
+  color: var(--proof-text);
+  font-weight: 600;
+}
+
+.sectionActionBtn {
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sectionActionBtn:hover {
+  color: var(--ink);
+}
+
+.rowAction {
+  padding: 4px 10px;
+  font-size: var(--t-micro);
+  font-weight: 600;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-soft);
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rowAction:hover {
+  background: var(--line-soft);
+}
+
+.footerAction {
+  margin-top: var(--s-3);
+  width: 100%;
+}

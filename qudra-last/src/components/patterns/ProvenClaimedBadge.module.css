@@ -1,0 +1,71 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+/* Sizes */
+.sm {
+  font-size: var(--t-micro);
+  padding: 2px 7px;
+}
+
+.sm .icon {
+  font-size: 0.75rem;
+}
+
+.md {
+  font-size: var(--t-micro);
+  padding: 2px 8px;
+}
+
+.md .icon {
+  font-size: 0.8rem;
+}
+
+/* States — icon + text, never color alone */
+.proven {
+  background: color-mix(in srgb, var(--proof) 12%, transparent);
+  color: var(--proof-text);
+  border-color: color-mix(in srgb, var(--proof) 30%, transparent);
+}
+
+.claimed {
+  background: rgba(59, 130, 246, 0.12);
+  color: #3b82f6;
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.inProgress {
+  background: color-mix(in srgb, var(--gap) 12%, transparent);
+  color: #b45309;
+  border-color: color-mix(in srgb, var(--gap) 30%, transparent);
+}
+
+.rejected {
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 30%, transparent);
+}
+
+.pendingReview {
+  background: rgba(139, 92, 246, 0.12);
+  color: #8b5cf6;
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+/* Focus for accessibility */
+.badge:focus-visible {
+  outline: 2px solid var(--proof, #00B8B8);
+  outline-offset: 2px;
+}
+
+/* RTL support */
+[dir="rtl"] .badge {
+  direction: rtl;
+}

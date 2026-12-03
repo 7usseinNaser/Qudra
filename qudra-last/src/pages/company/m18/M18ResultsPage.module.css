@@ -1,0 +1,123 @@
+/* M18ResultsPage.module.css — نتائج مطابقة الكفاءات بلغة PageKit */
+
+.page {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: var(--s-6) var(--gutter) var(--s-16);
+  display: grid;
+  gap: var(--s-6);
+  overflow-x: clip;
+}
+
+.resultsList {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.candidateCard {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-xl);
+  padding: var(--s-5) var(--s-6);
+  display: grid;
+  gap: var(--s-4);
+  transition: border-color 0.15s ease;
+}
+
+.candidateCard:hover {
+  border-color: var(--line);
+}
+
+.candidateHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.candidateIdentity {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  display: grid;
+  place-items: center;
+}
+
+.candidateInfo {
+  display: grid;
+  gap: 2px;
+}
+
+.candidateName {
+  font-size: var(--t-body);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.candidateTitle {
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.scoreBadgeGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.matchScore {
+  font-family: var(--f-display);
+  font-size: var(--t-h3);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.skillsContainer {
+  display: grid;
+  gap: var(--s-3);
+  padding-block: var(--s-3);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.skillGroup {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.skillGroupLabel {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  color: var(--ink-3);
+  min-width: 60px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.candidateActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}

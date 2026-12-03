@@ -1,0 +1,4 @@
+/* FindTalentPage.module.css: مبني على متغيرات النظام (tokens) ومتكامل مع PageKit */
+.form {
+  gap: var(--s-4);
+}

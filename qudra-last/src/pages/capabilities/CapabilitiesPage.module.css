@@ -1,0 +1,530 @@
+/* CapabilitiesPage.module.css — لغة PageKit وسِجلّ الأدلة لمسار التقييم */
+
+.pageContainer {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: var(--s-6) var(--gutter, 1.25rem) var(--s-16);
+  display: grid;
+  gap: var(--s-6);
+  overflow-x: clip;
+}
+
+/* ═══ كرت ملخص المشكلة والتصنيف ═══ */
+.summaryCard {
+  padding: var(--s-5) var(--s-6);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-xl);
+  display: grid;
+  gap: var(--s-3);
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+.summaryTextGroup {
+  display: grid;
+  gap: var(--s-1);
+  min-width: 0;
+  flex: 1;
+}
+
+.summaryLabel {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+
+.summaryContent {
+  font-size: var(--t-body-lg);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.7;
+  max-width: 65ch;
+  margin: 0;
+}
+
+.categoryBadgeGroup {
+  display: grid;
+  gap: var(--s-1);
+  flex-shrink: 0;
+  text-align: end;
+}
+
+.categoryLabel {
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+}
+
+.categoryBadge {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--proof-text);
+  background: var(--proof-tint);
+  border: 1px solid var(--proof-line);
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+
+/* ═══ التخطيط المقسم (المحتوى والشريط الجانبي) ═══ */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--s-6);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mainColumn {
+  display: grid;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+.railColumn {
+  position: sticky;
+  top: calc(var(--header-h, 64px) + var(--s-4));
+  display: grid;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+@media (max-width: 960px) {
+  .railColumn {
+    position: static;
+  }
+}
+
+/* ═══ كرت سِجلّ القدرات (Ledger Card) ═══ */
+.ledgerCard {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5) var(--s-6);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-xl);
+}
+
+.ledgerHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.ledgerTitle {
+  font-family: var(--f-display);
+  font-size: var(--t-h2);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.ledgerSub {
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  margin: var(--s-1) 0 0;
+  line-height: 1.6;
+}
+
+.countBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--t-small);
+  font-weight: 700;
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  color: var(--ink-2);
+}
+
+/* قائمة السطور بأسلوب Ledger */
+.capabilitiesList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.capabilityRow {
+  display: flex;
+  gap: var(--s-4);
+  align-items: flex-start;
+  padding-block: var(--s-4);
+  border-top: 1px solid var(--line-soft);
+}
+
+.capabilityRow:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.capabilityRow:last-child {
+  padding-bottom: 0;
+}
+
+.rowIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-lg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border: 1px solid var(--line-soft);
+  transition: all var(--d-fast) var(--ease-out);
+}
+
+.rowIcon[data-essential='true'] {
+  background: var(--proof-tint);
+  color: var(--proof-text);
+  border-color: var(--proof-line);
+}
+
+.rowBody {
+  display: grid;
+  gap: var(--s-1);
+  min-width: 0;
+  flex: 1;
+}
+
+.rowTitleBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.capabilityName {
+  font-size: var(--t-body-lg);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.priorityStamp {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  padding: 2px var(--s-2);
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+
+.priorityEssential {
+  color: var(--proof-text);
+  background: var(--proof-tint);
+  border: 1px solid var(--proof-line);
+}
+
+.prioritySupport {
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+}
+
+.capabilityReason {
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.capabilityReason q {
+  font-style: normal;
+  quotes: "«" "»";
+  color: var(--ink);
+}
+
+/* ═══ السطح المظلم القوي الوحيد في الشاشة (.strong) ═══ */
+.strongChallengeBox {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-6);
+  border-radius: var(--r-xl);
+  color: var(--surface);
+  background: radial-gradient(90% 140% at 100% 0%, rgba(34, 201, 198, 0.22), transparent 55%), #0B3332;
+  border: 1px solid rgba(127, 169, 166, 0.4);
+  box-shadow: 0 20px 40px -24px rgba(11, 51, 50, 0.8);
+}
+
+.challengeHead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.challengeIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-lg);
+  display: grid;
+  place-items: center;
+  background: rgba(34, 201, 198, 0.16);
+  color: #7DEBE8;
+  border: 1px solid rgba(34, 201, 198, 0.4);
+  flex-shrink: 0;
+}
+
+.challengeInfo {
+  display: grid;
+  gap: 2px;
+}
+
+.challengeKicker {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  color: #7DEBE8;
+  text-transform: uppercase;
+}
+
+.challengeTitle {
+  font-family: var(--f-display);
+  font-size: var(--t-h2);
+  font-weight: 700;
+  color: #F1FAF9;
+  margin: 0;
+}
+
+.challengeText {
+  color: #C3DCDA;
+  line-height: 1.8;
+  font-size: var(--t-body);
+  margin: 0;
+}
+
+.ctaRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  padding-top: var(--s-2);
+}
+
+.primaryCta {
+  min-height: 48px;
+  padding: 0 var(--s-6);
+  font-size: var(--t-body);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  background: var(--action-primary);
+  color: var(--action-primary-text);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: transform var(--d-fast) var(--ease-out), background var(--d-fast) var(--ease-out);
+}
+
+.primaryCta:hover {
+  background: var(--action-primary-hover);
+  transform: translateY(-1px);
+}
+
+.ctaTimeHint {
+  font-size: var(--t-small);
+  color: #94B8B5;
+}
+
+/* ═══ بطاقات الشريط الجانبي ═══ */
+.railCard {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-xl);
+}
+
+.railCardHead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--ink);
+}
+
+.railCardTitle {
+  font-size: var(--t-body);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.priorityGuides {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.priorityGuideItem {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.guideBarHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--t-small);
+  color: var(--ink);
+}
+
+.meterTrack {
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+}
+
+.meterFill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--proof);
+}
+
+.supportMeter {
+  background: var(--ink-3);
+}
+
+.guideNote {
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.railFootNote {
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+  line-height: 1.6;
+  border-top: 1px solid var(--line-soft);
+  padding-top: var(--s-2);
+  margin: 0;
+}
+
+.railSubDesc {
+  font-size: var(--t-small);
+  color: var(--ink-3);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.excludedList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+
+.excludedItem {
+  display: grid;
+  gap: 2px;
+  padding: var(--s-2) var(--s-3);
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  font-size: var(--t-small);
+}
+
+.excludedItem b {
+  color: var(--ink);
+  font-size: var(--t-small);
+}
+
+.excludedItem span {
+  color: var(--ink-2);
+  font-size: var(--t-micro);
+  line-height: 1.5;
+}
+
+.railFocusCard {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-5);
+  background: var(--proof-tint);
+  border: 1px solid var(--proof-line);
+  border-radius: var(--r-xl);
+}
+
+.railFocusHead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--proof-text);
+}
+
+.railFocusHead h4 {
+  font-size: var(--t-small);
+  font-weight: 700;
+  margin: 0;
+}
+
+.railFocusCard p {
+  font-size: var(--t-small);
+  color: var(--proof-text);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ═══ أسفل الصفحة ═══ */
+.pageFooter {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: var(--s-4);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--ink-2);
+  text-decoration: none;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-md);
+  transition: all var(--d-fast) var(--ease-out);
+}
+
+.backLink:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+/* ═══ التجاوب للشاشات الصغيرة والجوال ═══ */
+@media (max-width: 640px) {
+  .pageContainer {
+    padding-bottom: calc(var(--s-16) + 48px);
+  }
+
+  .ctaRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .primaryCta {
+    width: 100%;
+  }
+}

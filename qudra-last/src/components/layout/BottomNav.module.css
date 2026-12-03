@@ -1,0 +1,79 @@
+/* ═════════ BottomNav — <1024 (UIUX_PLAN.md · 4.1) ═════════ */
+
+.bottomNav {
+  display: none;
+}
+
+@media (max-width: 63.99rem) {
+  .bottomNav {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-top: 1px solid var(--line-soft);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+.navInner {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  height: var(--bottomnav-h);
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 0 var(--s-1);
+  list-style: none;
+}
+
+.navBtn {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--ink-3);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--d-fast) var(--ease-out);
+}
+
+.navBtn:active { background: var(--active-tint); }
+.navBtn svg { transition: transform var(--d-base) var(--ease-out); }
+.navBtn:active svg { transform: scale(.85); }
+.navBtn[aria-current='page'] svg { animation: iconPop var(--d-slow) var(--ease-out); }
+@keyframes iconPop { 40% { transform: translateY(-3px) scale(1.08); } }
+@keyframes tabIn { from { transform: scaleX(0); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .navBtn[aria-current='page'] svg, .navBtn[aria-current='page']::before { animation: none; }
+}
+
+.navLabel {
+  font-size: var(--t-small);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.navBtn[aria-current='page'] {
+  color: var(--ink);
+}
+.navBtn[aria-current='page'] .navLabel { font-weight: 700; }
+.navBtn[aria-current='page'] svg { color: var(--accent-selected); }
+
+.navBtn[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 28px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--accent-selected);
+  animation: tabIn var(--d-slow) var(--ease-out) both;
+}
+
+.navBtn:focus-visible { outline-offset: -4px; }

@@ -1,0 +1,6 @@
+/* JobDefinitionPage.module.css: مبني على التوكنز ومتوافق مع PageKit */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}

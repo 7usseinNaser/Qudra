@@ -59,6 +59,7 @@ export function SignUpPage() {
       });
       signup(name, email);
       navigate(ROUTES.VERIFY_EMAIL);
+<<<<<<< HEAD
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : '';
       if (errorMessage.includes('تم إنشاء الحساب، لكن تعذر إرسال رسالة التفعيل')) {
@@ -68,6 +69,10 @@ export function SignUpPage() {
         return;
       }
       setError(err instanceof Error ? err.message : 'حدث خطأ أثناء إنشاء الحساب، يرجى المحاولة مرة أخرى.');
+=======
+    } catch {
+      setError('حدث خطأ أثناء إنشاء الحساب، يرجى المحاولة مرة أخرى.');
+>>>>>>> 66e35f0773688226e2c1600a4e3aec4150aa1a84
     } finally {
       setLoading(false);
     }

@@ -1,9 +1,13 @@
 import uuid
 from datetime import datetime
 
+<<<<<<< HEAD
 from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
+=======
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
+>>>>>>> 66e35f0773688226e2c1600a4e3aec4150aa1a84
 
 
 class UserCreate(BaseModel):
@@ -19,6 +23,7 @@ class UserRead(BaseModel):
     email: EmailStr
     full_name: str
     is_active: bool
+<<<<<<< HEAD
     email_verified: bool = False
     created_at: datetime
 
@@ -75,3 +80,6 @@ class UserSocialProfilesUpdate(BaseModel):
 class UserSocialProfilesRead(BaseModel):
     github_profile_url: str | None
     linkedin_profile_url: str | None
+=======
+    created_at: datetime
+>>>>>>> 66e35f0773688226e2c1600a4e3aec4150aa1a84
