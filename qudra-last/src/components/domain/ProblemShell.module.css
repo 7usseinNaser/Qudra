@@ -1,0 +1,99 @@
+/* ProblemShell: رأس «المشكلة كائن واحد» (الجولة 1، UIUX 2026-11-13) */
+
+.page {
+  max-width: 1360px;
+  margin-inline: auto;
+  padding: var(--s-6) var(--gutter) var(--s-16);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  margin-bottom: var(--s-3);
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: var(--t-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+.back:hover { color: var(--ink); }
+.back svg { transition: transform var(--d-fast) var(--ease-out); }
+.back:hover svg { transform: translateX(3px); }
+
+/* ─── الكتلة: نفس لغة كتلة القرار في لوحة الجهة (قيم ألوان محلية) ─── */
+.block {
+  --surface: #0F4140;
+  --surface-2: #134B49;
+  --ink: #F1FAF9;
+  --ink-2: #C3DCDA;
+  --ink-3: #94B8B5;
+  --line: #2C6260;
+  --line-soft: #215452;
+  --border-strong: #7FA9A6;
+  --proof: #22C9C6;
+  --proof-text: #7DEBE8;
+  --gap-text: #FFD566;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr);
+  gap: var(--s-8);
+  align-items: center;
+  padding: var(--s-8);
+  margin-bottom: var(--s-5);
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(90% 140% at 100% 0%, rgba(46, 199, 199, 0.18), transparent 55%),
+    #0B3332;
+  color: var(--ink);
+  box-shadow: 0 30px 60px -36px rgba(11, 51, 50, 0.65);
+}
+
+.text { display: grid; gap: var(--s-3); min-width: 0; }
+.kicker { font-size: var(--t-small); font-weight: 600; color: var(--proof-text); }
+.title {
+  font-family: var(--f-display);
+  font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.desc { color: var(--ink-2); line-height: 1.75; max-width: 60ch; }
+
+.stages { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; margin: var(--s-1) 0 0; padding: 0; }
+.stages li {
+  font-size: var(--t-small);
+  padding: 2px var(--s-3);
+  border-radius: var(--r-pill);
+  color: var(--ink-3);
+  border: 1px dashed var(--line);
+}
+.stages li[data-state='done'] { color: var(--ink-2); border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); }
+.stages li[data-state='done']::before { content: '✓ '; color: var(--proof-text); }
+.stages li[data-state='current'] { color: var(--ink); font-weight: 600; border: 1px solid var(--ink-2); }
+
+.coverage {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, 0.05);
+}
+.covHead { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-2); font-size: var(--t-small); color: var(--ink-2); }
+.covHead b { font-size: var(--t-body-lg); color: var(--ink); font-weight: 700; }
+.covNote { font-size: var(--t-micro); color: var(--ink-3); }
+
+.hint { font-size: var(--t-small); color: var(--ink-3); }
+
+.body { min-width: 0; }
+
+@media (max-width: 63.99rem) {
+  .block { grid-template-columns: 1fr; padding: var(--s-6); gap: var(--s-5); }
+}
+@media (max-width: 47.99rem) {
+  .page { padding-top: var(--s-4); }
+  .block { padding: var(--s-5); }
+}

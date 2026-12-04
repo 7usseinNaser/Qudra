@@ -1,0 +1,78 @@
+/* M26CreatePage.module.css — خيارات إنشاء الإعدادات وترقية الحساب */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--s-4);
+}
+
+.itemCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-5) var(--s-6);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-xl);
+  cursor: pointer;
+  text-align: start;
+  transition: border-color var(--d-fast) var(--ease-out), background var(--d-fast) var(--ease-out);
+}
+
+.itemCard:hover {
+  border-color: var(--border-selected);
+  background: var(--surface-2);
+}
+
+.itemIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-lg);
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  transition: color var(--d-fast) var(--ease-out), background var(--d-fast) var(--ease-out);
+}
+
+.itemCard:hover .itemIcon {
+  color: var(--proof-text);
+  background: var(--proof-tint);
+}
+
+.itemTitle {
+  font-family: var(--f-display);
+  font-size: var(--t-h3);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.itemDesc {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.7;
+  margin: 0;
+  flex: 1;
+}
+
+.itemLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--ink-2);
+  margin-top: var(--s-2);
+}
+
+.itemCard:hover .itemLink {
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

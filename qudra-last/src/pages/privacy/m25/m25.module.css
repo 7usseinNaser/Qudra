@@ -1,0 +1,265 @@
+/* m25.module.css — تصميم موديول الخصوصية وإدارة البيانات وفق لغة PageKit وتوكنز قُدرة */
+
+.container {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: var(--s-6) var(--gutter) var(--s-16);
+  display: grid;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+.narrow {
+  max-width: 860px;
+}
+
+/* ═══ الرسوم المتحركة وحالات التحميل ═══ */
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loadingBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  padding: var(--s-12);
+  color: var(--ink-2);
+  font-size: var(--t-body);
+}
+
+/* ═══ بطاقات ونماذج ═══ */
+.formCard {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-xl);
+  padding: var(--s-6);
+  display: grid;
+  gap: var(--s-5);
+}
+
+.formGroup {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.label {
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  font: inherit;
+  font-size: var(--t-body);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s-3) var(--s-4);
+  transition: border-color var(--d-fast) var(--ease-out), box-shadow var(--d-fast) var(--ease-out);
+}
+
+.input:focus-visible,
+.textarea:focus-visible,
+.select:focus-visible {
+  outline: none;
+  border-color: var(--border-selected);
+  box-shadow: 0 0 0 2px var(--proof-tint);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.7;
+}
+
+.hint {
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+  margin: 0;
+}
+
+.checkList {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.checkItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-soft);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: background var(--d-fast) var(--ease-out), border-color var(--d-fast) var(--ease-out);
+}
+
+.checkItem:hover {
+  border-color: var(--line);
+}
+
+.checkItem input[type='checkbox'] {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--proof);
+  cursor: pointer;
+}
+
+.checkItemContent {
+  display: grid;
+  gap: 2px;
+}
+
+.checkItemTitle {
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.checkItemDesc {
+  font-size: var(--t-micro);
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+/* ═══ الأدراج التوضيحية والتنبيهات ═══ */
+.explainBox {
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+  padding: var(--s-4) var(--s-5);
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  line-height: 1.8;
+}
+
+.inlineNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--gap-tint);
+  border: 1px solid var(--gap-line, rgba(234, 179, 8, 0.3));
+  color: var(--ink);
+  font-size: var(--t-small);
+  line-height: 1.6;
+}
+
+.dangerBox {
+  background: var(--surface);
+  border: 1px solid var(--gap-line, rgba(234, 179, 8, 0.3));
+  border-radius: var(--r-xl);
+  padding: var(--s-5) var(--s-6);
+  display: grid;
+  gap: var(--s-3);
+}
+
+/* ═══ جداول وسجلات وصول متجاوبة ═══ */
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-soft);
+}
+
+.logTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-small);
+  text-align: start;
+}
+
+.logTable th {
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-weight: 700;
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--line-soft);
+  white-space: nowrap;
+}
+
+.logTable td {
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--ink);
+}
+
+.logTable tr:last-child td {
+  border-bottom: 0;
+}
+
+.monoCell {
+  font-family: var(--f-mono, monospace);
+  font-size: var(--t-micro);
+  color: var(--ink-2);
+  direction: ltr;
+  text-align: start;
+}
+
+/* ═══ بطاقات المقاييس ═══ */
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s-4);
+}
+
+.metricCard {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+  padding: var(--s-4) var(--s-5);
+  display: grid;
+  gap: var(--s-1);
+}
+
+.metricLabel {
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.metricValue {
+  font-size: var(--t-h3);
+  font-weight: 700;
+  color: var(--ink);
+  font-family: var(--f-display);
+}
+
+/* ═══ أزرار وإجراءات ═══ */
+.actionsRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+/* ═══ التوافق مع الشاشات الصغيرة (Mobile Responsiveness) ═══ */
+@media (max-width: 768px) {
+  .actionsRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .actionsRow button,
+  .actionsRow a {
+    width: 100%;
+    justify-content: center;
+  }
+  .logTable th,
+  .logTable td {
+    padding: var(--s-2) var(--s-3);
+    font-size: var(--t-micro);
+  }
+}

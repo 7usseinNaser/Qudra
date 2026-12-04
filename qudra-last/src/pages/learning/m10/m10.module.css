@@ -1,0 +1,49 @@
+/* m10.module.css: أنماط النماذج والمدخلات الخاصة بوحدة مسارات التعلم */
+
+.formGroup {
+  margin-bottom: var(--s-4);
+}
+
+.formGroup label {
+  display: block;
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: var(--s-1);
+}
+
+.input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--t-body);
+  font-family: inherit;
+  transition: border-color var(--d-fast) var(--ease-out), box-shadow var(--d-fast) var(--ease-out);
+  box-sizing: border-box;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--proof);
+  box-shadow: 0 0 0 3px var(--proof-tint);
+}
+
+.input::placeholder {
+  color: var(--ink-3);
+}
+
+textarea.input {
+  min-height: 90px;
+  padding: var(--s-3);
+  line-height: 1.6;
+}
+
+@media (max-width: 47.99rem) {
+  .input {
+    font-size: var(--t-body);
+  }
+}

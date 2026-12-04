@@ -1,0 +1,230 @@
+/* M19DetailsPage.module.css — تفاصيل المرشح بالمسار بلغة PageKit */
+
+.page {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: var(--s-6) var(--gutter) var(--s-16);
+  display: grid;
+  gap: var(--s-6);
+  overflow-x: clip;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--s-6);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mainCol {
+  display: grid;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+.sideCol {
+  display: grid;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+/* بطاقة الملف الأساسي */
+.profileCard {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-xl);
+  padding: var(--s-5) var(--s-6);
+  display: grid;
+  gap: var(--s-4);
+}
+
+.profileTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-md);
+  background: var(--proof-tint);
+  border: 1px solid var(--proof-line);
+  color: var(--proof-text);
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  display: grid;
+  place-items: center;
+}
+
+.nameBlock {
+  display: grid;
+  gap: 2px;
+}
+
+.candidateName {
+  font-size: var(--t-h3);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.candidateTitle {
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.matchBadge {
+  font-family: var(--f-display);
+  font-size: var(--t-h3);
+  font-weight: 700;
+  color: var(--proof-text);
+  background: var(--proof-tint);
+  padding: 4px var(--s-3);
+  border-radius: var(--r-pill);
+}
+
+/* تدفق المراحل (Process Stepper) */
+.stageStepper {
+  display: flex;
+  gap: 4px;
+  padding-block: var(--s-3);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  overflow-x: auto;
+}
+
+.stepItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t-micro);
+  font-weight: 600;
+  color: var(--ink-3);
+  padding: 4px var(--s-2);
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+}
+
+.stepCompleted {
+  color: var(--proof-text);
+}
+
+.stepCurrent {
+  background: var(--surface-2);
+  color: var(--ink);
+  font-weight: 700;
+  border: 1px solid var(--line-soft);
+}
+
+.stepDot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--line);
+}
+
+.stepCompleted .stepDot {
+  background: var(--proof);
+}
+
+.stepCurrent .stepDot {
+  background: var(--ink);
+}
+
+/* معلومات التواصل */
+.contactRow {
+  display: flex;
+  gap: var(--s-5);
+  flex-wrap: wrap;
+  font-size: var(--t-small);
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.contactLabel {
+  color: var(--ink-3);
+}
+
+.contactValue {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contactValue:hover {
+  text-decoration: underline;
+}
+
+/* الملاحظات */
+.notesCard {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-xl);
+  padding: var(--s-5) var(--s-6);
+  display: grid;
+  gap: var(--s-2);
+}
+
+.notesTitle {
+  font-size: var(--t-body);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.notesBody {
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* عمود الإجراء الجانبي */
+.sideActionCard {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-xl);
+  padding: var(--s-5) var(--s-6);
+  display: grid;
+  gap: var(--s-3);
+}
+
+.sideActionTitle {
+  font-size: var(--t-body);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.btnStack {
+  display: grid;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

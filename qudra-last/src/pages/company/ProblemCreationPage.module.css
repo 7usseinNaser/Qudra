@@ -1,0 +1,187 @@
+/* ═════════ «صف مشكلتك» (UIUX-F) ═════════ */
+
+.page {
+  max-width: var(--maxw);
+  padding-block: clamp(var(--s-6), 4vw, var(--s-10)) var(--s-16);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: var(--t-small);
+  cursor: pointer;
+}
+.back:hover { color: var(--ink); }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: var(--s-8);
+  align-items: start;
+}
+
+.form {
+  display: grid;
+  gap: var(--s-5);
+  padding: clamp(var(--s-5), 3vw, var(--s-8));
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+}
+
+.field { display: grid; gap: var(--s-2); min-width: 0; }
+
+.label {
+  font-size: var(--t-body);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.optional { font-weight: 400; color: var(--ink-3); font-size: var(--t-small); }
+
+.control {
+  width: 100%;
+  min-height: var(--target-min);
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-body);
+  line-height: 1.6;
+  transition: border-color var(--d-fast) var(--ease-out), box-shadow var(--d-fast) var(--ease-out);
+}
+.control::placeholder { color: var(--ink-3); }
+.control:hover { border-color: var(--ink-3); }
+.control:focus-visible { outline: none; border-color: var(--proof); box-shadow: var(--focus-ring); }
+.control[aria-invalid='true'] { border-color: var(--danger); }
+textarea.control { resize: vertical; }
+
+.textareaLg {
+  min-height: 9rem;
+  padding: var(--s-4);
+  font-size: var(--t-body-lg);
+}
+
+.hintRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+  font-size: var(--t-small);
+  color: var(--ink-3);
+}
+.counter { font-family: var(--f-mono); }
+.error { color: var(--danger); font-size: var(--t-small); }
+
+.examples { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-top: calc(var(--s-2) * -1); }
+.examplesLabel { font-size: var(--t-small); color: var(--ink-3); }
+
+.chip {
+  min-height: 34px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--t-small);
+  cursor: pointer;
+  transition: border-color var(--d-fast) var(--ease-out), color var(--d-fast) var(--ease-out);
+}
+.chip:hover { border-color: var(--proof-line); color: var(--ink); }
+
+.row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s-4); }
+.row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+
+.details { border-top: 1px solid var(--line-soft); padding-top: var(--s-2); }
+
+.detailsToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--target-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chev { color: var(--ink-3); transition: transform var(--d-base) var(--ease-out); }
+.detailsToggle[aria-expanded='true'] .chev { transform: rotate(180deg); }
+
+.detailsBody { display: grid; gap: var(--s-4); padding-top: var(--s-3); }
+
+.actions { display: flex; align-items: center; gap: var(--s-4); flex-wrap: wrap; }
+
+.cancel {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  cursor: pointer;
+}
+.cancel:hover { color: var(--ink); }
+
+/* ─── Aside ─── */
+.aside {
+  position: sticky;
+  top: calc(var(--header-h) + var(--s-6));
+  padding: var(--s-6);
+  border-radius: var(--r-lg);
+  background: var(--proof-tint);
+  border: 1px solid var(--proof-line);
+}
+
+.asideTitle { font-size: var(--t-h3); font-weight: 700; margin-bottom: var(--s-4); }
+
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+.timeline li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s-3); }
+.timeline strong { display: block; font-size: var(--t-body); color: var(--ink); }
+.timeline p { font-size: var(--t-small); color: var(--ink-2); line-height: 1.6; }
+
+.tN {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1.5px solid var(--proof);
+  color: var(--proof-text);
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  font-weight: 600;
+}
+
+.privacy {
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--proof-line);
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+@media (max-width: 63.99rem) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .aside { position: static; }
+}
+
+@media (max-width: 47.99rem) {
+  .row, .row3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* الجولة 1: تبويب «الوصف» داخل كائن المشكلة */
+.tabTitle { font-family: var(--f-display); font-size: var(--t-h2); font-weight: 700; color: var(--ink); }
+.tabLead { margin: var(--s-1) 0 var(--s-5); color: var(--ink-2); max-width: 65ch; }

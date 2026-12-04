@@ -1,0 +1,25 @@
+/* OrganizationRolesPage.module.css: مبني على التوكنز ومتوافق مع PageKit */
+.permList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.permItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+.permCheck {
+  color: var(--proof-text);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}

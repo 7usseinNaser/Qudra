@@ -1,0 +1,748 @@
+/* SimulationPage.module.css — معمارية PageKit لمسار محاكاة التقييم */
+
+.pageContainer {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: var(--s-6) var(--gutter, 1.25rem) var(--s-16);
+  display: grid;
+  gap: var(--s-6);
+  overflow-x: clip;
+}
+
+.introWrapper,
+.runWrapper {
+  display: grid;
+  gap: var(--s-6);
+}
+
+/* ═══ التخطيط المزدوج (المحتوى والشريط الجانبي) ═══ */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--s-6);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mainColumn {
+  display: grid;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+.railColumn {
+  position: sticky;
+  top: calc(var(--header-h, 64px) + var(--s-4));
+  display: grid;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+@media (max-width: 960px) {
+  .railColumn {
+    position: static;
+  }
+}
+
+/* ═══ السطح القوي في شاشة المقدمة (.strong) ═══ */
+.strongIntroCard {
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-6);
+  border-radius: var(--r-xl);
+  color: var(--surface);
+  background: radial-gradient(90% 140% at 100% 0%, rgba(34, 201, 198, 0.22), transparent 55%), #0B3332;
+  border: 1px solid rgba(127, 169, 166, 0.4);
+  box-shadow: 0 20px 40px -24px rgba(11, 51, 50, 0.8);
+}
+
+.introHead {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.introBadge {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  color: #7DEBE8;
+  background: rgba(34, 201, 198, 0.16);
+  border: 1px solid rgba(34, 201, 198, 0.4);
+  padding: 2px var(--s-3);
+  border-radius: var(--r-pill);
+  justify-self: start;
+}
+
+.introTitle {
+  font-family: var(--f-display);
+  font-size: var(--t-h2);
+  font-weight: 700;
+  color: #F1FAF9;
+  margin: 0;
+}
+
+.introDesc {
+  font-size: var(--t-body);
+  color: #C3DCDA;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.simStatsStrip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: rgba(15, 65, 64, 0.8);
+  border: 1px solid rgba(44, 98, 96, 0.6);
+  border-radius: var(--r-lg);
+}
+
+.statItem {
+  display: grid;
+  gap: 2px;
+}
+
+.statLabel {
+  font-size: var(--t-micro);
+  color: #94B8B5;
+}
+
+.statValue {
+  font-size: var(--t-body);
+  color: #F1FAF9;
+  font-weight: 700;
+}
+
+.introActionRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  padding-top: var(--s-2);
+}
+
+.primaryCta {
+  min-height: 48px;
+  padding: 0 var(--s-6);
+  font-size: var(--t-body);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  background: var(--action-primary);
+  color: var(--action-primary-text);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: transform var(--d-fast) var(--ease-out), background var(--d-fast) var(--ease-out);
+}
+
+.primaryCta:hover {
+  background: var(--action-primary-hover);
+  transform: translateY(-1px);
+}
+
+.introHint {
+  font-size: var(--t-small);
+  color: #94B8B5;
+}
+
+/* ═══ بطاقات الشريط الجانبي في المقدمة ═══ */
+.railCard {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-xl);
+}
+
+.railCardTitle {
+  font-size: var(--t-body);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.criteriaMiniList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+
+.criteriaItem {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+}
+
+.criteriaNum {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: var(--t-micro);
+  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border: 1px solid var(--line-soft);
+  flex-shrink: 0;
+}
+
+.criteriaItem div {
+  display: grid;
+  gap: 2px;
+}
+
+.criteriaItem b {
+  font-size: var(--t-small);
+  color: var(--ink);
+}
+
+.criteriaItem em {
+  font-style: normal;
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+
+.tipCard {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4) var(--s-5);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+}
+
+.tipHead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--proof-text);
+}
+
+.tipHead h4 {
+  font-size: var(--t-small);
+  font-weight: 700;
+  margin: 0;
+}
+
+.tipCard p {
+  font-size: var(--t-micro);
+  color: var(--ink-2);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ═══ شريط حالة التحدي والمؤقت (simRun) ═══ */
+.statusBarCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--s-4) var(--s-6);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-xl);
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.statusMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.taskCounterBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.currentSkillPill {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  color: var(--proof-text);
+  background: var(--proof-tint);
+  border: 1px solid var(--proof-line);
+  padding: 2px var(--s-3);
+  border-radius: var(--r-pill);
+}
+
+.timerGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-3);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+  color: var(--ink-2);
+}
+
+.timerDisplay {
+  font-family: var(--f-mono);
+  font-size: var(--t-body-lg);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.timerLow {
+  color: var(--danger);
+  animation: pulseTimer 1s infinite alternate;
+}
+
+@keyframes pulseTimer {
+  0% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+/* ═══ بطاقة المهمة الحالية ═══ */
+.taskCard {
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-6);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-xl);
+}
+
+.taskHeader {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.skillSubtitle {
+  font-size: var(--t-small);
+  color: var(--proof-text);
+  font-weight: 600;
+}
+
+.taskQuestion {
+  font-family: var(--f-display);
+  font-size: var(--t-h2);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.taskHint {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.timeAlert {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  background: var(--danger-tint);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  border-radius: var(--r-md);
+  font-weight: 600;
+  font-size: var(--t-small);
+}
+
+.answerAreaGroup {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.answerLabelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.answerLabel {
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.wordsBadge {
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+}
+
+.answerTextarea {
+  width: 100%;
+  padding: var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--t-body);
+  line-height: 1.8;
+  resize: vertical;
+  min-height: 180px;
+  outline: none;
+  transition: border-color var(--d-fast) var(--ease-out), box-shadow var(--d-fast) var(--ease-out);
+  box-sizing: border-box;
+}
+
+.answerTextarea:focus {
+  border-color: var(--border-selected);
+  box-shadow: 0 0 0 2px var(--line-soft);
+}
+
+.taskActionsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+}
+
+.prevButton {
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  font-weight: 600;
+  border-radius: var(--r-md);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  cursor: pointer;
+  transition: all var(--d-fast) var(--ease-out);
+}
+
+.prevButton:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.prevButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nextPrimaryButton {
+  min-height: 44px;
+  padding: 0 var(--s-5);
+  background: var(--action-primary);
+  color: var(--action-primary-text);
+  border: 0;
+  font-size: var(--t-body);
+  font-weight: 700;
+  border-radius: var(--r-md);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  cursor: pointer;
+  transition: all var(--d-fast) var(--ease-out);
+}
+
+.nextPrimaryButton:hover:not(:disabled) {
+  background: var(--action-primary-hover);
+  transform: translateY(-1px);
+}
+
+.nextPrimaryButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ═══ الشريط الجانبي أثناء simRun ═══ */
+.taskListSide {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+
+.taskSideItem {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  padding: var(--s-3);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+  transition: all var(--d-fast) var(--ease-out);
+}
+
+.taskSideItem.taskActive {
+  background: var(--surface);
+  border-color: var(--border-selected);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.taskSideItem.taskDone {
+  border-color: var(--proof-line);
+}
+
+.taskSideNum {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--line-soft);
+  color: var(--ink-3);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.taskSideItem.taskActive .taskSideNum {
+  background: var(--action-primary);
+  color: var(--action-primary-text);
+}
+
+.taskSideItem.taskDone .taskSideNum {
+  background: var(--proof-tint);
+  color: var(--proof-text);
+}
+
+.taskSideTexts {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.taskSideSkill {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  color: var(--proof-text);
+}
+
+.taskSideQ {
+  font-size: var(--t-small);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* مؤشرات الكتابة sig3 */
+.signalsHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.signalsNote {
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+}
+
+.signalsList {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.signalItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--s-2) var(--s-3);
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  border: 1px solid transparent;
+  transition: all var(--d-fast) var(--ease-out);
+}
+
+.signalItem.signalHit {
+  background: var(--proof-tint);
+  border-color: var(--proof-line);
+  color: var(--proof-text);
+  font-weight: 600;
+}
+
+.signalDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  margin-inline-end: var(--s-2);
+}
+
+.signalItem.signalHit .signalDot {
+  background: var(--proof);
+}
+
+.signalLabel {
+  flex: 1;
+}
+
+.signalValue {
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+}
+
+.signalsHintText {
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.problemRecallCard {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-4);
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: var(--r-lg);
+}
+
+.recallLabel {
+  font-size: var(--t-micro);
+  font-weight: 700;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+
+.recallText {
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ═══ نافذة التقييم الانتقالية (Grading Modal) ═══ */
+.gradingOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 26, 26, 0.75);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  z-index: var(--z-modal, 100);
+  padding: var(--s-4);
+}
+
+.gradingCard {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-xl);
+  padding: var(--s-8) var(--s-6);
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  display: grid;
+  gap: var(--s-4);
+  justify-items: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.gradingRing {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid var(--line-soft);
+  border-top-color: var(--proof);
+  animation: spinRing 0.8s linear infinite;
+}
+
+@keyframes spinRing {
+  to { transform: rotate(360deg); }
+}
+
+.gradingTitle {
+  font-family: var(--f-display);
+  font-size: var(--t-h3);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.gradingSub {
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.gradingStepsList {
+  width: 100%;
+  display: grid;
+  gap: var(--s-2);
+  text-align: start;
+  margin-top: var(--s-2);
+}
+
+.gradingStepRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  font-size: var(--t-small);
+  color: var(--ink-3);
+  transition: all var(--d-fast) var(--ease-out);
+}
+
+.gradingStepRow.stepDone {
+  background: var(--proof-tint);
+  color: var(--proof-text);
+  font-weight: 600;
+}
+
+.stepStatusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.gradingStepRow.stepDone .stepStatusDot {
+  background: var(--proof);
+}
+
+/* ═══ التجاوب للشاشات الصغيرة ═══ */
+@media (max-width: 640px) {
+  .pageContainer {
+    padding-bottom: calc(var(--s-16) + 56px);
+  }
+
+  .taskActionsRow {
+    position: sticky;
+    bottom: var(--s-2);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: var(--s-3);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    z-index: var(--z-sticky, 20);
+  }
+
+  .nextPrimaryButton {
+    flex: 1;
+    justify-content: center;
+  }
+}

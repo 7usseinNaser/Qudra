@@ -1,0 +1,97 @@
+/* Tabs: تبويبات أفقية موحّدة (SCREEN_REDESIGN_PROMPT §6) */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  border-bottom: 1px solid var(--line-soft);
+  margin-bottom: var(--s-6);
+  background: var(--ground);
+}
+.bar[data-sticky] {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 5;
+}
+
+.list {
+  display: flex;
+  gap: var(--s-1);
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+.list::-webkit-scrollbar { display: none; }
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--t-body);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  scroll-snap-align: start;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  transition: color var(--d-fast) var(--ease-out), background var(--d-fast) var(--ease-out);
+}
+.tab:hover { color: var(--ink); background: var(--hover-tint); }
+.tab:active { background: var(--active-tint); }
+.tab:focus-visible { outline-offset: -3px; }
+
+/* المؤشر السفلي يتمدد عند التفعيل */
+.tab::after {
+  content: '';
+  position: absolute;
+  inset-inline: var(--s-3);
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-selected, var(--ink));
+  transform: scaleX(0);
+  transition: transform var(--d-slow) var(--ease-out);
+}
+.tab[aria-selected='true'],
+.tab[aria-current='page'] { color: var(--ink); font-weight: 600; }
+.tab[aria-selected='true']::after,
+.tab[aria-current='page']::after { transform: scaleX(1); }
+
+.tab:disabled,
+.tab[aria-disabled='true'] { color: var(--ink-3); opacity: .55; cursor: not-allowed; pointer-events: none; }
+
+.count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  color: var(--ink-2);
+}
+.tab[aria-selected='true'] .count,
+.tab[aria-current='page'] .count { background: var(--bg-selected); color: var(--ink); }
+
+.trailing { flex-shrink: 0; display: flex; align-items: center; gap: var(--s-2); padding-bottom: var(--s-1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tab::after { transition: none; }
+}
+
+@media (max-width: 47.99rem) {
+  .bar { margin-inline: calc(var(--s-4) * -1); padding-inline: var(--s-4); }
+  .trailing { display: none; }
+}

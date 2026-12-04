@@ -1,0 +1,95 @@
+/* ملف المرشح للجهة (UIUX 2026-11-14) */
+
+.page { max-width: 1180px; margin-inline: auto; padding: var(--s-6) var(--gutter) var(--s-16); display: grid; gap: var(--s-6); }
+.back { justify-self: start; display: inline-flex; align-items: center; gap: var(--s-1); padding: 4px 0; border: 0; background: none; color: var(--ink-3); font: inherit; font-size: var(--t-small); font-weight: 600; cursor: pointer; }
+.back:hover { color: var(--ink); }
+
+.head { display: flex; gap: var(--s-5); align-items: center; }
+.av {
+  flex-shrink: 0; display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%;
+  font-size: 2rem; font-weight: 700;
+  background: color-mix(in srgb, var(--hue) 18%, var(--surface));
+  color: color-mix(in srgb, var(--hue) 80%, var(--ink));
+  box-shadow: 0 0 0 4px var(--ground), 0 0 0 6px color-mix(in srgb, var(--hue) 40%, transparent);
+}
+.headText { display: grid; gap: var(--s-1); min-width: 0; }
+.name { font-family: var(--f-display); font-size: clamp(1.625rem, 2.6vw, 2.25rem); font-weight: 700; color: var(--ink); line-height: 1.25; }
+.title { color: var(--ink-2); text-align: start; }
+.tags { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-1); }
+.team { display: inline-flex; align-items: center; gap: 4px; font-size: var(--t-small); font-weight: 700; color: var(--proof-text); background: var(--proof-tint); padding: 2px var(--s-3); border-radius: var(--r-pill); }
+.similar { font-size: var(--t-small); color: var(--ink-2); background: var(--surface-2); padding: 2px var(--s-3); border-radius: var(--r-pill); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--s-6); align-items: start; }
+.main { display: grid; gap: var(--s-5); min-width: 0; }
+
+/* أقوى دليل: ورقة بختم */
+.best {
+  display: flex; align-items: center; gap: var(--s-4);
+  padding: var(--s-4) var(--s-5); border-radius: var(--r-lg);
+  background: var(--surface); border: 1px dashed var(--line); color: var(--ink); text-decoration: none;
+  transition: border-color var(--d-fast) var(--ease-out), transform var(--d-fast) var(--ease-out);
+}
+a.best:hover { border-color: var(--proof); }
+a.best:active { transform: scale(.99); }
+.bestStamp { flex-shrink: 0; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 2.5px double var(--proof-text); color: var(--proof-text); font-weight: 700; font-size: var(--t-small); transform: rotate(-12deg); }
+.bestText { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.bestText small { font-size: var(--t-small); color: var(--ink-3); font-weight: 600; }
+.bestText b { font-family: var(--f-display); font-size: var(--t-h3); font-weight: 700; line-height: 1.45; }
+.bestOpen { display: inline-flex; align-items: center; gap: 4px; font-size: var(--t-small); font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+
+/* لماذا يناسب: الكتلة القوية */
+.why {
+  --surface: #0F4140;
+  --ink: #F1FAF9;
+  --ink-2: #C3DCDA;
+  --ink-3: #94B8B5;
+  --line: #2C6260;
+  --line-soft: #215452;
+  --border-strong: #7FA9A6;
+  --proof: #22C9C6;
+  --proof-text: #7DEBE8;
+  --gap-text: #FFD566;
+  display: grid; gap: var(--s-4);
+  padding: var(--s-6);
+  border-radius: var(--r-xl);
+  background: radial-gradient(90% 140% at 100% 0%, rgba(46, 199, 199, 0.18), transparent 55%), #0B3332;
+  color: var(--ink);
+  box-shadow: 0 24px 50px -32px rgba(11, 51, 50, 0.7);
+}
+.whyHead { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-4); }
+.kicker { font-size: var(--t-small); font-weight: 600; color: var(--proof-text); }
+.whyTitle { font-family: var(--f-display); font-size: var(--t-h2); font-weight: 700; color: var(--ink); margin-top: 2px; }
+.score { font-family: var(--f-display); font-size: 2.75rem; font-weight: 700; line-height: 1; color: var(--ink); }
+.whyNote { font-size: var(--t-small); color: var(--ink-2); line-height: 1.7; }
+.whyNote b { color: var(--ink); }
+
+.caps { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line-soft); }
+.caps li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: var(--s-3); align-items: center; padding-block: var(--s-3); border-bottom: 1px solid var(--line-soft); }
+.mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px dashed var(--border-strong); color: var(--ink-2); }
+.caps li[data-state='proven'] .mark { background: var(--proof); border: 0; color: #04201F; }
+.caps li[data-state='gap'] .mark { border-color: var(--gap-text); color: var(--gap-text); }
+.capName { display: flex; align-items: baseline; gap: var(--s-2); min-width: 0; font-weight: 600; color: var(--ink); }
+.capName small { font-size: var(--t-micro); color: var(--ink-3); font-weight: 500; }
+.capWhat { font-size: var(--t-small); color: var(--ink-2); }
+.caps li[data-state='gap'] .capWhat { color: var(--gap-text); }
+.capLink { display: inline-flex; align-items: center; gap: 4px; font-size: var(--t-small); font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.capLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* البطاقة الجانبية */
+.side { position: sticky; top: calc(var(--header-h) + var(--s-4)); }
+.sideCard { display: grid; gap: var(--s-3); padding: var(--s-5); border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--line); }
+.sideCard :global(.btn) { width: 100%; }
+.sideState { display: flex; align-items: center; gap: var(--s-2); font-weight: 700; color: var(--proof-text); }
+.sideNote { font-size: var(--t-small); color: var(--ink-2); line-height: 1.7; }
+
+@media (max-width: 63.99rem) {
+  .grid { grid-template-columns: 1fr; }
+  .side { position: static; }
+}
+@media (max-width: 47.99rem) {
+  .head { flex-direction: column; align-items: flex-start; }
+  .av { width: 72px; height: 72px; font-size: 1.625rem; }
+  .best { flex-wrap: wrap; }
+  .caps li { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .capWhat { grid-column: 2 / -1; grid-row: 2; }
+}
