@@ -13,10 +13,7 @@ from app.core.config import settings  # noqa: E402
 from app.db.base import Base  # noqa: E402
 from app.db.models import (  # noqa: E402,F401  (ensures models are registered on Base.metadata)
     capability,
-<<<<<<< HEAD
     challenge,
-=======
->>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
     evidence,
     project,
     project_capability,
@@ -49,11 +46,9 @@ def run_migrations_offline() -> None:
 
     This configures the context with just a URL
     and not an Engine, though an Engine is acceptable
-    here as well.  By skipping the Engine creation
-    we don't even need a DBAPI to be available.
+    here as well.
 
-    Calls to context.execute() here emit the given string to the
-    script output.
+    Calls to context.execute() here emit the string output.
 
     """
     url = config.get_main_option("sqlalchemy.url")
