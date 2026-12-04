@@ -50,13 +50,22 @@ export function SignUpPage() {
 
     setLoading(true);
     try {
-      await AuthService.signUp({
+      const user = await AuthService.signUp({
         fullName: name,
         email,
         role: 'talent',
         password,
         acceptTerms: true
       });
+      if (user.isEmailVerified) {
+        // Local/dev registration without an email provider: the backend
+        // verified the account immediately, so there is nothing to confirm.
+        localStorage.removeItem('qudra_pending_email');
+        navigate(ROUTES.LOGIN, {
+          state: { notice: 'تم إنشاء حسابك وتفعيله محليًا. سجّل الدخول للمتابعة.' },
+        });
+        return;
+      }
       signup(name, email);
       navigate(ROUTES.VERIFY_EMAIL);
     } catch (err: unknown) {

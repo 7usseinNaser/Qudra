@@ -72,25 +72,20 @@ export const AuthService = {
       throw new Error('كلمة المرور يجب ألا تقل عن 8 أحرف.');
     }
 
-    try {
-      // 1. Call Backend Register
-      const remoteUser = await apiClient.post<RemoteUser>(
-        '/api/v1/auth/register',
-        {
-          email: payload.email,
-          password: payload.password,
-          full_name: payload.fullName,
-        },
-        { skipAuth: true }
-      );
+    // 1. Call Backend Register
+    const remoteUser = await apiClient.post<RemoteUser>(
+      '/api/v1/auth/register',
+      {
+        email: payload.email,
+        password: payload.password,
+        full_name: payload.fullName,
+      },
+      { skipAuth: true }
+    );
 
-      localStorage.setItem('qudra_pending_email', payload.email);
-      return mapRemoteUserToDomain(remoteUser, payload.role || 'talent');
-    } catch (err) {
-      throw err;
-    }
+    localStorage.setItem('qudra_pending_email', payload.email);
+    return mapRemoteUserToDomain(remoteUser, payload.role || 'talent');
   },
-
   /**
    * Real OAuth2 Password Form Login via POST /api/v1/auth/login
    * Gracefully persists local user session if DB is not yet populated
@@ -126,6 +121,36 @@ export const AuthService = {
       throw err;
     }
     throw new Error('تعذر تسجيل الدخول إلى الخادم.');
+  },
+
+  /**
+   * Real Google Identity Services login: exchange a Google ID token for a QUDRA session.
+   */
+  async loginWithGoogle(credential: string): Promise<User> {
+    if (!credential) {
+      throw new Error('تعذر قراءة استجابة Google. حاول مرة أخرى.');
+    }
+
+    try {
+      const tokenResponse = await apiClient.post<TokenResponse>(
+        '/api/v1/auth/google',
+        { credential },
+        { skipAuth: true }
+      );
+
+      if (!tokenResponse?.access_token) {
+        throw new Error('تعذر تسجيل الدخول عبر Google.');
+      }
+
+      apiClient.setToken(tokenResponse.access_token);
+      const remoteUser = await apiClient.get<RemoteUser>('/api/v1/users/me');
+      const user = mapRemoteUserToDomain(remoteUser);
+      QudraStore.setUser(user);
+      return user;
+    } catch (err) {
+      apiClient.clearToken();
+      throw err;
+    }
   },
 
   /**

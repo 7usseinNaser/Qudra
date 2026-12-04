@@ -94,6 +94,39 @@
   margin-bottom: 1.4rem;
 }
 
+.googleBlock {
+  display: grid;
+  gap: 0.9rem;
+  margin-bottom: 1.2rem;
+}
+
+.or {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--ink-3);
+  font-size: 0.78rem;
+}
+
+.or::before,
+.or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.infomsg {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--accent-soft);
+  color: var(--ink-2);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
 .field {
   display: grid;
   gap: 0.4rem;

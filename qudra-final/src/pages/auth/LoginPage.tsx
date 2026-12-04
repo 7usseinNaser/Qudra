@@ -8,29 +8,37 @@
  */
 
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { ROUTES } from '../../constants/routes'
 import { useRole } from '../../contexts/useRole'
 import { useAuth } from '../../contexts/useAuth'
 import { AuthService } from '../../services/auth.service'
 import { QudraLogo } from '../../components/ui/QudraLogo'
+import { GoogleSignInButton } from '../../components/auth/GoogleSignInButton'
 import styles from './LoginPage.module.css'
 import { Link } from 'react-router-dom'
 
 export function LoginPage() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { login } = useRole()
   const { refreshSession } = useAuth()
 
+  const [infoNotice] = useState(() => {
+    const state = location.state as { notice?: string } | null
+    return typeof state?.notice === 'string' ? state.notice : ''
+  })
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [rememberMe, setRememberMe] = useState(true)
   const [errorNotice, setErrorNotice] = useState('')
   const [loading, setLoading] = useState(false)
+  const [googleBusy, setGoogleBusy] = useState(false)
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (loading || googleBusy) return
     if (!email.trim() || !password.trim()) {
       setErrorNotice('البريد أو كلمة المرور غير صحيحة. تحقّق وحاول مرة أخرى.')
       return
@@ -48,6 +56,27 @@ export function LoginPage() {
       setErrorNotice(msg)
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleGoogleCredential = async (credential: string) => {
+    if (loading || googleBusy) return
+
+    setGoogleBusy(true)
+    setErrorNotice('')
+    try {
+      const user = await AuthService.loginWithGoogle(credential)
+      await refreshSession()
+      login(user.fullName, user.email, user.isEmailVerified)
+      navigate(ROUTES.ROLE_SELECT)
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : 'تعذر تسجيل الدخول عبر Google. حاول مرة أخرى.'
+      setErrorNotice(msg)
+    } finally {
+      setGoogleBusy(false)
     }
   }
 
@@ -84,6 +113,24 @@ export function LoginPage() {
           <h1>أهلًا بعودتك</h1>
           <p>أدلتك محفوظة كما تركتها.</p>
         </div>
+
+        <div className={styles.googleBlock}>
+          <GoogleSignInButton
+            onCredential={handleGoogleCredential}
+            onError={setErrorNotice}
+            disabled={loading}
+            busy={googleBusy}
+          />
+          <div className={styles.or} aria-hidden="true">
+            <span>أو</span>
+          </div>
+        </div>
+
+        {infoNotice && (
+          <p className={styles.infomsg} role="status">
+            {infoNotice}
+          </p>
+        )}
 
         <form className={styles.fields} onSubmit={handleLogin}>
           <div className={styles.field}>
@@ -178,7 +225,7 @@ export function LoginPage() {
             </Link>
           </div>
 
-          <button className={styles.cta} type="submit" id="loginSubmitBtn" disabled={loading}>
+          <button className={styles.cta} type="submit" id="loginSubmitBtn" disabled={loading || googleBusy}>
             {loading ? 'جارٍ الدخول…' : 'تسجيل الدخول'}
           </button>
         </form>
