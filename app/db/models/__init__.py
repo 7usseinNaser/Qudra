@@ -1,8 +1,5 @@
 from app.db.models.capability import Capability
-<<<<<<< HEAD
 from app.db.models.challenge import Challenge, ChallengeSubmission, ChallengeSubmissionStatus
-=======
->>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 from app.db.models.evidence import Evidence, EvidenceType, VerificationStatus
 from app.db.models.match_result import MatchResult
 from app.db.models.problem import Problem, ProblemAnalysis, ProblemCapability, ProblemStatus
@@ -36,12 +33,9 @@ from app.db.models.workspace import (
 __all__ = [
     "User",
     "Capability",
-<<<<<<< HEAD
     "Challenge",
     "ChallengeSubmission",
     "ChallengeSubmissionStatus",
-=======
->>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
     "UserCapability",
     "Project",
     "ProjectCapability",
@@ -71,5 +65,3 @@ __all__ = [
     "WorkspaceStatus",
     "WorkspaceMemberStatus",
 ]
-
-
