@@ -25,14 +25,11 @@ class InactiveUserError(AppError):
     detail = "This user account is inactive."
 
 
-<<<<<<< HEAD
 class EmailNotVerifiedError(AppError):
     status_code = 403
     detail = "يرجى تأكيد البريد الإلكتروني قبل تسجيل الدخول."
 
 
-=======
->>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 class NotAuthenticatedError(AppError):
     status_code = 401
     detail = "Could not validate credentials."
@@ -86,4 +83,3 @@ class ProblemAnalysisFailedError(AppError):
 class ProblemNotAnalyzedError(AppError):
     status_code = 400
     detail = "Problem has not been analyzed yet."
-
