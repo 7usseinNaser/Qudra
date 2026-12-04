@@ -61,9 +61,9 @@ class ChallengeRepository:
         answer: str | None,
         code: str | None,
         repository_url: str | None,
-        test_score: float,
-        ai_score: float,
-        final_score: float,
+        test_score: float | None,
+        ai_score: float | None,
+        final_score: float | None,
         feedback: str | None,
     ) -> ChallengeSubmission:
         submission = ChallengeSubmission(

@@ -1,4 +1,5 @@
 from app.db.models.capability import Capability
+from app.db.models.challenge import Challenge, ChallengeSubmission, ChallengeSubmissionStatus
 from app.db.models.evidence import Evidence, EvidenceType, VerificationStatus
 from app.db.models.match_result import MatchResult
 from app.db.models.problem import Problem, ProblemAnalysis, ProblemCapability, ProblemStatus
@@ -32,6 +33,9 @@ from app.db.models.workspace import (
 __all__ = [
     "User",
     "Capability",
+    "Challenge",
+    "ChallengeSubmission",
+    "ChallengeSubmissionStatus",
     "UserCapability",
     "Project",
     "ProjectCapability",

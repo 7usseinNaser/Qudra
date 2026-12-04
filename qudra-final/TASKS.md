@@ -6,6 +6,18 @@
 >
 > عند فشل أي بند من Quality Gate (`QUDRA_FINAL_BOLT_PROMPT.md` القسم 38)، اذكر معرّفه بالضبط هنا (مثال: "QG-14 FAILED: ...") بدل وصف حر بدون رقم مرجعي.
 
+## Local task — Social profile links (2026-11-26)
+
+| Deliverable | Status | Notes |
+|---|---|---|
+| Persist the authenticated user's GitHub and LinkedIn profile URLs in PostgreSQL | `DONE_UNVERIFIED` | API GET/PATCH + Alembic migration added; migration not applied yet |
+| Collect and validate profile URLs in Sources tab | `DONE_UNVERIFIED` | GitHub and LinkedIn host/path validation; each link can be removed separately |
+| Fetch consented GitHub public metadata for up to 10 selected repositories | `DONE_UNVERIFIED` | Actual GitHub API: repository languages and README headings; no PAT; no skill score |
+| Replace fixed GitHub results in the direct profile flow | `DONE_UNVERIFIED` | Direct flow uses fetched metadata, does not assert verified capabilities |
+| Route onboarding and legacy GitHub URLs into the profile-link flow | `DONE_UNVERIFIED` | `/profile/sources` now renders the active Sources tab; M14 links use the live metadata flow |
+| LinkedIn profile ingestion and profile-based scoring | `NOT_STARTED` | LinkedIn link alone cannot expose profile details; this app has no social-profile evaluation endpoint |
+| Local runtime/admin UI checks | `NOT_STARTED` | TypeScript passes; backend/DB unavailable in this session; no browser pass claimed |
+
 ---
 
 ## مرحلة B0 — إعادة البناء كتطبيق React (Frontend فقط، بيانات Demo)

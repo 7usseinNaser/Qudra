@@ -23,11 +23,11 @@ export const FirstIntentPage: React.FC = () => {
     {
       id: 'github',
       icon: <GithubIcon size={22} />,
-      title: 'إثبات كود مستودعات GitHub الخاصة بي',
-      desc: 'المسار الأسرع لبناء Master Profile موثوق عبر مسح المستودعات واستخراج المهارات تلقائياً.',
+      title: 'إضافة روابط GitHub وLinkedIn إلى ملفي',
+      desc: 'أضف روابطك المهنية، واختر مستودعات GitHub العامة التي تريد عرض ملخص بياناتها.',
       badge: 'المسار الموصى به',
       isFeatured: true,
-      route: ROUTES.GITHUB_CONNECT
+      route: ROUTES.SOURCES
     },
     {
       id: 'discover',

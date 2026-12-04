@@ -10,6 +10,8 @@ from app.core.exceptions import (
     ProblemNotFoundError,
 )
 from app.db.models.capability import Capability
+from app.core.config import settings
+from app.ai.gemini import analyze_problem_with_gemini
 from app.db.models.problem import Problem, ProblemStatus
 from app.repositories.capability_repository import CapabilityRepository
 from app.repositories.problem_repository import ProblemRepository
@@ -72,12 +74,21 @@ class ProblemAnalysisService:
         self.repo.update_status(problem, ProblemStatus.ANALYZING)
 
         try:
-            analysis_response = self._generate_analysis(
-                description=problem.description,
-                title=problem.title,
-                domain=problem.domain,
-            )
-            validated_response = ProblemAnalysisResponse.model_validate(analysis_response)
+            if settings.GEMINI_API_KEY:
+                validated_response = await analyze_problem_with_gemini(
+                    description=problem.description,
+                    title=problem.title,
+                    domain=problem.domain,
+                )
+            elif settings.ENVIRONMENT.lower() in {"production", "prod"}:
+                raise RuntimeError("Gemini integration is unavailable: GEMINI_API_KEY is not configured.")
+            else:
+                analysis_response = self._generate_analysis(
+                    description=problem.description,
+                    title=problem.title,
+                    domain=problem.domain,
+                )
+                validated_response = ProblemAnalysisResponse.model_validate(analysis_response)
         except Exception as exc:
             logger.exception("Problem analysis failed for problem %s: %s", problem_id, exc)
             self.repo.update_status(problem, ProblemStatus.FAILED)

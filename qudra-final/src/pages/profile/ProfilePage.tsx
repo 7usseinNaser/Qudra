@@ -19,22 +19,21 @@ export function ProfilePage() {
 
   const path = location.pathname
   let activeTab: ProfileTab = 'u1'
-  let directEvIndex = 0
+  let directEvidenceId = ''
 
   if (path === '/profile/sources') activeTab = 'u0'
   else if (path === '/profile/evidence') activeTab = 'u3'
   else if (path.startsWith('/profile/evidence/')) {
     activeTab = 'evd'
-    const parsed = parseInt(path.replace('/profile/evidence/', ''), 10)
-    if (!isNaN(parsed)) directEvIndex = parsed
+    directEvidenceId = decodeURIComponent(path.replace('/profile/evidence/', ''))
   }
   else if (path === '/profile/timeline') activeTab = 'u6'
   else if (path === '/profile/gaps') activeTab = 'u2'
   else if (path === '/profile/opportunities') activeTab = 'u4'
   else if (path === '/profile/passport') activeTab = 'u5'
 
-  const handleOpenEvidence = (idx: number) => {
-    navigate('/profile/evidence/' + idx)
+  const handleOpenEvidence = (id: string) => {
+    navigate('/profile/evidence/' + encodeURIComponent(id))
   }
 
   return (
@@ -42,7 +41,7 @@ export function ProfilePage() {
       {activeTab === 'u1' && <DashboardTab user={user} navigate={navigate} />}
       {activeTab === 'u0' && <SourcesTab />}
       {activeTab === 'u3' && <EvidenceTab onOpenEvidence={handleOpenEvidence} />}
-      {activeTab === 'evd' && <EvidenceDetailTab evidenceIndex={directEvIndex} navigate={navigate} />}
+      {activeTab === 'evd' && <EvidenceDetailTab evidenceId={directEvidenceId} navigate={navigate} />}
       {activeTab === 'u6' && <TimelineTab />}
       {activeTab === 'u2' && <GapsTab navigate={navigate} />}
       {activeTab === 'u4' && <OpportunitiesTab />}

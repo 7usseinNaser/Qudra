@@ -55,7 +55,8 @@ class Evidence(Base):
     score: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
     verification_status: Mapped[VerificationStatus] = mapped_column(
         Enum(VerificationStatus, name="verification_status"),
-        default=VerificationStatus.VERIFIED,
+        default=VerificationStatus.PENDING,
+        server_default=VerificationStatus.PENDING.value,
         nullable=False,
     )
     evidence_metadata: Mapped[Any | None] = mapped_column(

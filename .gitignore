@@ -1,10 +1,8 @@
-<<<<<<< HEAD
 node_modules/
 __pycache__/
 *.pyc
 .env
 .DS_Store
-=======
 # Python & Virtual Environments
 __pycache__/
 *.py[cod]
@@ -42,4 +40,3 @@ skills-lock.json
 */.vscode/
 *mcp.json
 *mcp_config.json
->>>>>>> 66e35f0773688226e2c1600a4e3aec4150aa1a84

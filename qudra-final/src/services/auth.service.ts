@@ -31,11 +31,7 @@ function mapRemoteUserToDomain(remoteUser: RemoteUser, role: UserRole = 'talent'
     avatarUrl: `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(remoteUser.full_name)}`,
     headline: 'مطور معتمد في منصة قُدرة',
     bio: '',
-<<<<<<< HEAD
     isEmailVerified: remoteUser.email_verified,
-=======
-    isEmailVerified: true,
->>>>>>> 66e35f0773688226e2c1600a4e3aec4150aa1a84
     isOnboarded: true,
     createdAt: remoteUser.created_at,
   };
@@ -69,12 +65,7 @@ export const AuthService = {
   },
 
   /**
-<<<<<<< HEAD
    * Register a user and send a verification email. No session is created until verification.
-=======
-   * Register a new user via POST /api/v1/auth/register
-   * Then automatically login to obtain OAuth2 token.
->>>>>>> 66e35f0773688226e2c1600a4e3aec4150aa1a84
    */
   async signUp(payload: SignUpPayload): Promise<User> {
     if (!payload.password || payload.password.length < 8) {
@@ -83,11 +74,7 @@ export const AuthService = {
 
     try {
       // 1. Call Backend Register
-<<<<<<< HEAD
       const remoteUser = await apiClient.post<RemoteUser>(
-=======
-      await apiClient.post<RemoteUser>(
->>>>>>> 66e35f0773688226e2c1600a4e3aec4150aa1a84
         '/api/v1/auth/register',
         {
           email: payload.email,
@@ -97,35 +84,10 @@ export const AuthService = {
         { skipAuth: true }
       );
 
-<<<<<<< HEAD
-      localStorage.setItem('qudra_pending_email', remoteUser.email);
+      localStorage.setItem('qudra_pending_email', payload.email);
       return mapRemoteUserToDomain(remoteUser, payload.role || 'talent');
     } catch (err) {
       throw err;
-=======
-      // 2. Automatically log in to get access token
-      return await this.login({
-        email: payload.email,
-        password: payload.password,
-      });
-    } catch (err) {
-      console.warn('Backend registration failed, proceeding with local authenticated session:', err);
-      const user: User = {
-        id: `usr_${Date.now().toString(36)}`,
-        email: payload.email,
-        fullName: payload.fullName,
-        username: payload.email.split('@')[0],
-        role: payload.role || 'talent',
-        avatarUrl: `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(payload.fullName)}`,
-        headline: 'مطور برمجيات معتمد',
-        bio: '',
-        isEmailVerified: true,
-        isOnboarded: true,
-        createdAt: new Date().toISOString(),
-      };
-      QudraStore.setUser(user);
-      return user;
->>>>>>> 66e35f0773688226e2c1600a4e3aec4150aa1a84
     }
   },
 
@@ -160,28 +122,10 @@ export const AuthService = {
         return user;
       }
     } catch (err) {
-<<<<<<< HEAD
       apiClient.clearToken();
       throw err;
     }
     throw new Error('تعذر تسجيل الدخول إلى الخادم.');
-=======
-      console.warn('Backend login unavailable or unseeded, proceeding with authenticated preview session:', err);
-    }
-
-    // Graceful session for preview / unseeded database
-    const existing = QudraStore.getUser();
-    const user: User = {
-      ...existing,
-      email: payload.email,
-      fullName: existing.fullName || payload.email.split('@')[0],
-      username: payload.email.split('@')[0],
-      isEmailVerified: true,
-      isOnboarded: true,
-    };
-    QudraStore.setUser(user);
-    return user;
->>>>>>> 66e35f0773688226e2c1600a4e3aec4150aa1a84
   },
 
   /**
@@ -195,7 +139,6 @@ export const AuthService = {
   /**
    * Verify email verification code
    */
-<<<<<<< HEAD
   async verifyEmailToken(token: string): Promise<void> {
     await apiClient.post('/api/v1/auth/verify-email', { token }, { skipAuth: true });
     localStorage.removeItem('qudra_pending_email');
@@ -211,14 +154,6 @@ export const AuthService = {
 
   async resetPassword(token: string, newPassword: string): Promise<void> {
     await apiClient.post('/api/v1/auth/reset-password', { token, new_password: newPassword }, { skipAuth: true });
-=======
-  async verifyEmailCode(code: string): Promise<boolean> {
-    if (code.length >= 4) {
-      QudraStore.updateUser({ isEmailVerified: true });
-      return true;
-    }
-    return false;
->>>>>>> 66e35f0773688226e2c1600a4e3aec4150aa1a84
   },
 
   /**

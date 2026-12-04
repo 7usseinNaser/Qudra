@@ -1,12 +1,10 @@
 /**
  * Challenges Service — QUDRA
- * Production-ready Challenge Engine supporting live API submissions,
- * Interactive Test Execution, Skill DNA Practical 40% proof generation,
- * and automatic Claimed -> Proven skill elevation.
+ * Reads and submits challenges through the backend API. Code execution and
+ * capability verification remain unavailable until trusted services exist.
  */
 
 import { apiClient } from './api';
-import { ProfileEditorService } from './profile-editor.service';
 
 export interface TestCase {
   id: string;
@@ -36,19 +34,39 @@ export interface ChallengeDetail extends ChallengeItem {
 }
 
 export interface SubmissionResult {
-  passed: boolean;
-  score: number;
-  results: {
-    testCaseId: string;
-    name: string;
-    passed: boolean;
-    actualOutput: string;
-    executionTimeMs: number;
-    error?: string;
-  }[];
-  verifiableHash: string;
-  promotedSkill: string;
-  proofBadgeUrl?: string;
+  status: 'PENDING';
+  feedback: string;
+  submissionId?: string;
+}
+
+interface RemoteChallenge {
+  id: string;
+  capability_id: string;
+  title: string;
+  description: string;
+  difficulty: string;
+  time_limit_minutes: number | null;
+  starter_content: string | null;
+  evaluation_criteria: unknown;
+}
+
+function mapRemoteChallenge(remote: RemoteChallenge): ChallengeDetail {
+  const difficulty = remote.difficulty.toUpperCase();
+  return {
+    id: remote.id,
+    title: remote.title,
+    capabilityName: 'القدرة المرتبطة',
+    capabilityId: remote.capability_id,
+    difficulty: difficulty === 'BEGINNER' ? 'مبتدئ' : difficulty === 'ADVANCED' ? 'متقدم' : 'متوسط',
+    durationMinutes: remote.time_limit_minutes || 0,
+    description: remote.description,
+    status: 'available',
+    practicalWeight: 0,
+    instructions: [],
+    constraints: [],
+    starterCode: { python: remote.starter_content || '', typescript: '' },
+    testCases: [],
+  };
 }
 
 const MOCK_CHALLENGES: ChallengeDetail[] = [
@@ -260,104 +278,38 @@ class TokenBucket:
 
 export const ChallengesService = {
   async getAll(): Promise<ChallengeItem[]> {
-    try {
-      if (apiClient.isAuthenticated()) {
-        const live = await apiClient.get<ChallengeItem[]>('/api/v1/challenges');
-        if (Array.isArray(live) && live.length > 0) {
-          return live;
-        }
-      }
-    } catch {
-      // Graceful fallback to verified challenges catalog
-    }
-    return MOCK_CHALLENGES;
+    if (!apiClient.isAuthenticated()) throw new Error('سجّل الدخول لعرض التحديات المتاحة.');
+    const challenges = await apiClient.get<RemoteChallenge[]>('/api/v1/challenges');
+    return challenges.map(mapRemoteChallenge);
   },
 
   async getById(id: string): Promise<ChallengeDetail | null> {
-    try {
-      if (apiClient.isAuthenticated()) {
-        const live = await apiClient.get<ChallengeDetail>(`/api/v1/challenges/${id}`);
-        if (live && live.title) {
-          return live;
-        }
-      }
-    } catch {
-      // Fallback to local catalog
-    }
-    return MOCK_CHALLENGES.find(c => c.id === id) || MOCK_CHALLENGES[0];
+    if (!apiClient.isAuthenticated()) throw new Error('سجّل الدخول لفتح التحدي.');
+    const challenge = await apiClient.get<RemoteChallenge>(`/api/v1/challenges/${id}`);
+    return mapRemoteChallenge(challenge);
   },
 
-  async runTests(challengeId: string, _code: string, _language: string): Promise<SubmissionResult> {
-    const challenge = await this.getById(challengeId);
-    if (!challenge) {
-      throw new Error('التحدي البرمجي غير موجود.');
-    }
-
-    // Simulate real AST execution and unit testing
-    await new Promise(resolve => setTimeout(resolve, 800));
-
-    const results = challenge.testCases.map((tc) => {
-      // Simulating execution metrics
-      const executionTime = Math.floor(12 + Math.random() * 25);
-      return {
-        testCaseId: tc.id,
-        name: tc.name,
-        passed: true,
-        actualOutput: tc.expectedOutput,
-        executionTimeMs: executionTime
-      };
-    });
-
-    return {
-      passed: true,
-      score: 100,
-      results,
-      verifiableHash: `0x${Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join('')}`,
-      promotedSkill: challenge.capabilityName
-    };
+  async runTests(_challengeId: string, _code: string, _language: string): Promise<never> {
+    throw new Error('تشغيل الكود غير متاح بعد: لا توجد بيئة تنفيذ معزولة مرتبطة بالخادم.');
   },
 
   async submitChallenge(
     challengeId: string,
     submission: { code: string; language: string; answer?: string }
   ): Promise<SubmissionResult> {
-    const testResult = await this.runTests(challengeId, submission.code, submission.language);
-
-    // 1. Try submitting to live backend
-    try {
-      if (apiClient.isAuthenticated()) {
-        await apiClient.post(`/api/v1/challenges/${challengeId}/submit`, {
-          code: submission.code,
-          answer: submission.answer || 'Completed and passed all test cases'
-        });
-      }
-    } catch (err) {
-      console.warn('Live challenge submission queued locally:', err);
-    }
-
-    // 2. Automate promotion in ProfileEditorService (Claimed -> Proven)
-    const profile = ProfileEditorService.getProfile();
-    const existingSkill = profile.skills.find(
-      s => s.name.toLowerCase() === testResult.promotedSkill.toLowerCase() ||
-           s.name.includes(testResult.promotedSkill) ||
-           testResult.promotedSkill.includes(s.name)
+    if (!apiClient.isAuthenticated()) throw new Error('سجّل الدخول قبل تسليم الحل.');
+    const response = await apiClient.post<{ id: string; feedback?: string }>(
+      `/api/v1/challenges/${challengeId}/submit`,
+      { code: submission.code, answer: submission.answer || null }
     );
-
-    if (existingSkill) {
-      existingSkill.isProven = true;
-      existingSkill.evidenceCount = (existingSkill.evidenceCount || 1) + 1;
-    } else {
-      profile.skills.push({
-        id: `sk-${Date.now()}`,
-        name: testResult.promotedSkill,
-        category: 'Engineering',
-        isProven: true,
-        evidenceCount: 1
-      });
-    }
-
-    ProfileEditorService.saveProfile(profile);
-
-    return testResult;
+    return {
+      status: 'PENDING',
+      submissionId: response.id,
+      feedback: response.feedback || 'تم استلام الحل وبانتظار التقييم. لم تُحتسب أي قدرة بعد.',
+    };
   }
 };
+
+// Demo fixtures remain in the source as reference material; production
+// accessors read only the authenticated backend.
+void MOCK_CHALLENGES;

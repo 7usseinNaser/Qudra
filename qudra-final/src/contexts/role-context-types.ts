@@ -7,6 +7,7 @@ export interface UserInfo {
   email: string
   avatar: string
   isAuthenticated: boolean
+  isEmailVerified: boolean
 }
 
 export interface RoleContextValue {
@@ -14,7 +15,7 @@ export interface RoleContextValue {
   switchRole: (r: Role) => void
   user: UserInfo
   signup: (name: string, email: string) => void
-  login: (email: string) => void
+  login: (name: string, email: string, isEmailVerified: boolean) => void
 }
 
 export const RoleContext = createContext<RoleContextValue | undefined>(undefined)

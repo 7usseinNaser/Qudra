@@ -3,8 +3,6 @@ import { useParams, useNavigate } from 'react-router-dom';
 import {
   Play,
   Send,
-  CheckCircle2,
-  XCircle,
   Clock,
   ShieldCheck,
   Sparkles,
@@ -12,7 +10,6 @@ import {
   FileCode,
   Terminal,
   Cpu,
-  Award
 } from 'lucide-react';
 import { ROUTES } from '../../constants/routes';
 import {
@@ -34,15 +31,25 @@ export const ChallengeSandboxPage: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [testResult, setTestResult] = useState<SubmissionResult | null>(null);
   const [showCelebration, setShowCelebration] = useState(false);
+  const [actionError, setActionError] = useState('');
+  const [challengeError, setChallengeError] = useState('');
 
   useEffect(() => {
-    ChallengesService.getById(id || 'chal-backend-01').then(data => {
+    if (!id) {
+      setChallengeError('لم يتم تحديد تحدٍّ صالح من الخادم.');
+      return;
+    }
+    ChallengesService.getById(id).then(data => {
       if (data) {
         setChallenge(data);
         setCode(data.starterCode[language] || data.starterCode.python || '');
+      } else {
+        setChallengeError('التحدي غير موجود في الخادم.');
       }
+    }).catch((error: unknown) => {
+      setChallengeError(error instanceof Error ? error.message : 'تعذر تحميل التحدي من الخادم.');
     });
-  }, [id]);
+  }, [id, language]);
 
   const handleLanguageChange = (newLang: 'python' | 'typescript') => {
     setLanguage(newLang);
@@ -57,6 +64,8 @@ export const ChallengeSandboxPage: React.FC = () => {
     try {
       const res = await ChallengesService.runTests(challenge.id, code, language);
       setTestResult(res);
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : 'تعذر تشغيل الاختبارات.');
     } finally {
       setIsRunning(false);
     }
@@ -69,6 +78,8 @@ export const ChallengeSandboxPage: React.FC = () => {
       const res = await ChallengesService.submitChallenge(challenge.id, { code, language });
       setTestResult(res);
       setShowCelebration(true);
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : 'تعذر إرسال الحل.');
     } finally {
       setIsSubmitting(false);
     }
@@ -77,7 +88,8 @@ export const ChallengeSandboxPage: React.FC = () => {
   if (!challenge) {
     return (
       <div style={{ padding: '4rem', textAlign: 'center', color: '#fff' }} dir="rtl">
-        <p>جاري تحميل بيئة التحدي البرمجي...</p>
+        <p role={challengeError ? 'alert' : 'status'}>{challengeError || 'جاري تحميل التحدي من الخادم...'}</p>
+        <Button variant="secondary" onClick={() => navigate(ROUTES.CHALLENGES)}>العودة إلى التحديات</Button>
       </div>
     );
   }
@@ -101,7 +113,7 @@ export const ChallengeSandboxPage: React.FC = () => {
           <div className={styles.metaPills}>
             <span className={`${styles.badge} ${styles.badgeDiff}`}>{challenge.difficulty}</span>
             <span className={`${styles.badge} ${styles.badgeWeight}`}>
-              {challenge.practicalWeight}% وزن عملي (Practical)
+              التقييم غير مفعّل
             </span>
           </div>
         </div>
@@ -133,7 +145,7 @@ export const ChallengeSandboxPage: React.FC = () => {
             disabled={isRunning || isSubmitting}
             leftIcon={<Send size={14} />}
           >
-            {isSubmitting ? 'جاري التحقق والتسليم...' : 'تسليم الحل وتوثيق القدرة'}
+            {isSubmitting ? 'جاري الإرسال...' : 'إرسال الحل للمراجعة'}
           </Button>
         </div>
       </header>
@@ -183,7 +195,7 @@ export const ChallengeSandboxPage: React.FC = () => {
               fontSize: '0.84rem',
               color: 'var(--ink-2)'
             }}>
-              حل هذا التحدي يحول مهارة <strong>{challenge.capabilityName}</strong> من ادعاء ذاتي إلى قدرة مثبتة رسمياً (Proven ✓) مع إضافة توقيع مشفر في جواز القدرات.
+              التسليم يُحفظ للمراجعة فقط. لن تُثبت مهارة <strong>{challenge.capabilityName}</strong> قبل ربط تقييم فعلي ومراجعته.
             </div>
           </div>
         </div>
@@ -192,7 +204,7 @@ export const ChallengeSandboxPage: React.FC = () => {
         <div className={styles.editorPane}>
           <div className={styles.editorHeader}>
             <span>محرر الكود الحي ({language.toUpperCase()})</span>
-            <span style={{ fontSize: '0.75rem', color: '#00B8B8' }}>بيئة معزولة Sandbox ✓</span>
+            <span style={{ fontSize: '0.75rem', color: '#F59E0B' }}>بيئة التنفيذ غير مفعّلة</span>
           </div>
 
           <div className={styles.codeAreaWrapper}>
@@ -220,7 +232,7 @@ export const ChallengeSandboxPage: React.FC = () => {
               </div>
               {testResult && (
                 <span style={{ color: '#10B981', fontSize: '0.78rem' }}>
-                  اجتاز {testResult.results.filter(r => r.passed).length} من {testResult.results.length} اختبارات ✓
+                  بانتظار التقييم
                 </span>
               )}
             </div>
@@ -228,69 +240,49 @@ export const ChallengeSandboxPage: React.FC = () => {
             <div className={styles.testResultsGrid}>
               {!testResult && !isRunning && (
                 <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--ink-3)' }}>
-                  اضغط على <strong>"تشغيل الاختبارات"</strong> للتحقق من كودك واختبار حالات المدخلات والمخرجات.
+                  تشغيل الاختبارات غير متاح حتى تُربط بيئة تنفيذ آمنة بالخادم.
                 </div>
               )}
+
+              {actionError && <div role="alert" style={{ color: '#EF4444', padding: '1rem' }}>{actionError}</div>}
 
               {isRunning && (
                 <div style={{ textAlign: 'center', padding: '2rem', color: '#00B8B8' }}>
-                  جاري بناء واختبار الكود عبر بيئة التشغيل المعزولة...
+                  جارٍ إرسال الطلب إلى الخادم...
                 </div>
               )}
 
-              {testResult && testResult.results.map((r, idx) => (
-                <div
-                  key={idx}
-                  className={`${styles.testCaseCard} ${r.passed ? styles.passed : styles.failed}`}
-                >
-                  <div className={styles.testCaseTitle}>
-                    {r.passed ? (
-                      <CheckCircle2 size={16} style={{ color: '#10B981' }} />
-                    ) : (
-                      <XCircle size={16} style={{ color: '#EF4444' }} />
-                    )}
-                    <span>{r.name}</span>
-                  </div>
-
-                  <div className={styles.testCaseMeta}>
-                    <span>زمن التنفيذ: {r.executionTimeMs}ms</span>
-                    <span style={{ color: r.passed ? '#10B981' : '#EF4444' }}>
-                      {r.passed ? 'ناجح ✓' : 'فشل'}
-                    </span>
-                  </div>
-                </div>
-              ))}
+              {testResult && <div role="status" style={{ textAlign: 'center', padding: '1rem' }}>{testResult.feedback}</div>}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Success Celebration Modal */}
+      {/* Pending review notice */}
       {showCelebration && testResult && (
         <div className={styles.modalOverlay}>
           <div className={styles.celebrationCard}>
             <div className={styles.celebrationIcon}>
-              <Award size={32} />
+              <Clock size={32} />
             </div>
 
-            <h2 className={styles.celebrationTitle}>تم إثبات قدرتك البرمجية بنجاح!</h2>
+            <h2 className={styles.celebrationTitle}>تم استلام الحل</h2>
             <p className={styles.celebrationDesc}>
-              تهانينا! لقد اجتزت التحدي بنجاح بنسبة 100%. تم توثيق كودك، وتحولت مهارة{' '}
-              <strong style={{ color: '#00B8B8' }}>{challenge.capabilityName}</strong> إلى مهارة مثبتة رسمياً (Proven Capability).
+              {testResult.feedback} لن تظهر كقدرة مثبتة حتى تتم مراجعة الحل من جهة مخولة.
             </p>
 
             <div className={styles.scoreImpactBox}>
               <div className={styles.impactMetric}>
-                <span className={styles.impactVal}>+40%</span>
-                <span className={styles.impactLabel}>رصيد Practical</span>
+                <span className={styles.impactVal}>قيد</span>
+                <span className={styles.impactLabel}>حالة الطلب</span>
               </div>
               <div className={styles.impactMetric}>
-                <span className={styles.impactVal}>Proven ✓</span>
-                <span className={styles.impactLabel}>حالة المهارة</span>
+                <span className={styles.impactVal}>مراجعة</span>
+                <span className={styles.impactLabel}>لا إثبات بعد</span>
               </div>
               <div className={styles.impactMetric}>
-                <span className={styles.impactVal}>100 / 100</span>
-                <span className={styles.impactLabel}>نقاط التقييم</span>
+                <span className={styles.impactVal}>—</span>
+                <span className={styles.impactLabel}>لم يُقيّم بعد</span>
               </div>
             </div>
 
@@ -304,7 +296,7 @@ export const ChallengeSandboxPage: React.FC = () => {
               marginBottom: '1.5rem',
               wordBreak: 'break-all'
             }}>
-              بصمة الإثبات الرقمي: {testResult.verifiableHash}
+              رقم التسليم: {testResult.submissionId || 'تم استلامه'}
             </div>
 
             <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center' }}>

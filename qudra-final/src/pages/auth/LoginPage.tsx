@@ -11,13 +11,16 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ROUTES } from '../../constants/routes'
 import { useRole } from '../../contexts/useRole'
+import { useAuth } from '../../contexts/useAuth'
 import { AuthService } from '../../services/auth.service'
 import { QudraLogo } from '../../components/ui/QudraLogo'
 import styles from './LoginPage.module.css'
+import { Link } from 'react-router-dom'
 
 export function LoginPage() {
   const navigate = useNavigate()
   const { login } = useRole()
+  const { refreshSession } = useAuth()
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -36,8 +39,9 @@ export function LoginPage() {
     setLoading(true)
     setErrorNotice('')
     try {
-      await AuthService.login({ email, password })
-      login(email)
+      const user = await AuthService.login({ email, password })
+      await refreshSession()
+      login(user.fullName, user.email, user.isEmailVerified)
       navigate(ROUTES.ROLE_SELECT)
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'حدث خطأ أثناء تسجيل الدخول. حاول مرة أخرى.'
@@ -169,13 +173,9 @@ export function LoginPage() {
               <span className={styles.cbx} />
               تذكّرني
             </label>
-            <button
-              type="button"
-              className={styles.linkbtn}
-              onClick={() => alert('إعادة تعيين كلمة المرور ستتوفر قريباً')}
-            >
+            <Link className={styles.linkbtn} to={ROUTES.FORGOT_PASSWORD}>
               نسيت كلمة المرور؟
-            </button>
+            </Link>
           </div>
 
           <button className={styles.cta} type="submit" id="loginSubmitBtn" disabled={loading}>

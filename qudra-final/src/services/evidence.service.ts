@@ -7,11 +7,9 @@ import { apiClient, RemoteEvidence } from './api';
 import { Evidence, EvidenceType } from './types';
 
 function mapRemoteToDomainEvidence(remote: RemoteEvidence): Evidence {
-  let mappedType: EvidenceType = 'PROJECT';
-  if (remote.type === 'GITHUB_REPO') mappedType = 'GITHUB_REPO';
-  else if (remote.type === 'PRACTICAL') mappedType = 'CHALLENGE';
-  else if (remote.type === 'ORAL') mappedType = 'ORAL_ASSESSMENT';
-  else if (remote.type === 'PROJECT') mappedType = 'PROJECT';
+  const mappedType: EvidenceType = remote.type === 'PRACTICAL'
+    ? 'CHALLENGE'
+    : remote.type === 'ORAL' ? 'ORAL_ASSESSMENT' : 'PROJECT';
 
   return {
     id: remote.id,
@@ -22,7 +20,7 @@ function mapRemoteToDomainEvidence(remote: RemoteEvidence): Evidence {
     description: remote.description || undefined,
     strength: Math.round(remote.strength),
     qualityScore: Math.round(remote.strength),
-    status: 'VERIFIED',
+    status: remote.verification_status,
     projectId: remote.project_id || undefined,
     createdAt: remote.created_at,
   };
@@ -50,7 +48,7 @@ export const EvidenceService = {
    */
   async addEvidence(payload: {
     capabilityId: string;
-    type: 'GITHUB_REPO' | 'PRACTICAL' | 'PROJECT' | 'ORAL' | 'ASSESSMENT';
+    type: 'PRACTICAL' | 'PROJECT' | 'ORAL';
     title: string;
     description?: string;
     strength?: number;

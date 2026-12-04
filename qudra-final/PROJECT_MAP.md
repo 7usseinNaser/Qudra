@@ -321,9 +321,15 @@
 
 ### `src/pages/profile/tabs/SourcesTab.tsx`
 
-**الغرض:** تبويب مصادر الأدلة — GitHub، LeetCode، مشاريع العملاء، والشهادات مع حالة الربط والمخرجات.
+**الغرض:** جمع روابط GitHub وLinkedIn للحساب الحالي، حفظها عبر API، وإظهار ملخص بيانات GitHub العامة بعد موافقة صريحة. لا يقرأ LinkedIn تلقائياً ولا ينتج درجة مهارة.
 
-**آخر تحديث:** B0.5.10 — 2026-09-07
+**الخدمة المرتبطة:** `src/services/social-profiles.service.ts` — تحقق الروابط، حفظها عبر `/api/v1/users/me/social-profiles`، وقراءة ملخص GitHub العام دون PAT.
+
+**مسار المراجعة:** `src/pages/profile/sources/GitHubConnectPage.tsx` → `RepoSelectPage.tsx` → `GitHubScanPage.tsx` → `GitHubResultsPage.tsx`. يجمع `GitHubService` لغات المستودع وعناوين README فقط؛ لا يقيّم المهارة ولا يثبت هوية صاحب الحساب.
+
+**التوجيه:** `/profile/sources` في `src/app/router/routes.tsx` يعرض `ProfilePage` بتبويب المصادر. روابط M14 القديمة تُحوّل إلى مسار GitHub العام نفسه.
+
+**آخر تحديث:** 2026-11-26 — تنفيذ محلي منفصل، بانتظار فحص الواجهة مع API وقاعدة البيانات.
 
 ---
 

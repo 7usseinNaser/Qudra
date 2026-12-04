@@ -35,7 +35,31 @@ export interface RemoteUser {
   email: string;
   full_name: string;
   is_active: boolean;
+  email_verified: boolean;
   created_at: string;
+}
+
+export interface RemoteUserSocialProfiles {
+  github_profile_url: string | null;
+  linkedin_profile_url: string | null;
+}
+
+export interface RemoteProfileAnalysis {
+  review_status: 'DRAFT_FOR_HUMAN_REVIEW';
+  generated_at: string;
+  summary: string;
+  findings: Array<{
+    capability: string;
+    observation: string;
+    citations: Array<{
+      source_type: 'PUBLIC_GITHUB' | 'USER_SUPPLIED_LINKEDIN';
+      source_label: string;
+      source_url: string | null;
+      excerpt: string;
+    }>;
+  }>;
+  repositories: Array<{ full_name: string; url: string; languages: string[]; files_reviewed: string[] }>;
+  limitations: string[];
 }
 
 // Backend Capability Payload
@@ -56,24 +80,10 @@ export interface RemoteUserCapability {
   strength: number;
   evidence_strength: number;
   evidence_count: number;
-  breakdown: Record<string, number>;
+  components: Record<string, number>;
+  weights: Record<string, number>;
+  last_evaluated_at: string | null;
   updated_at: string;
-}
-
-// Backend Full Capability Profile
-export interface RemoteFullCapabilityProfile {
-  user_id: string;
-  full_name: string | null;
-  email: string;
-  capabilities: Array<{
-    capability_id: string;
-    capability_name: string;
-    capability_category: string | null;
-    evidence_strength: number;
-    evidence_count: number;
-    breakdown: Record<string, number>;
-    updated_at: string;
-  }>;
 }
 
 // Backend Project Payload
@@ -94,11 +104,14 @@ export interface RemoteEvidence {
   id: string;
   user_id: string;
   capability_id: string;
-  type: 'GITHUB_REPO' | 'PRACTICAL' | 'PROJECT' | 'ORAL' | 'ASSESSMENT';
+  type: 'PRACTICAL' | 'PROJECT' | 'ORAL';
   project_id: string | null;
   title: string;
   description: string | null;
   strength: number;
+  score: number;
+  verification_status: 'PENDING' | 'VERIFIED' | 'REJECTED';
+  evidence_metadata: Record<string, unknown> | null;
   created_at: string;
 }
 

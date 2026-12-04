@@ -13,6 +13,7 @@ from app.core.config import settings  # noqa: E402
 from app.db.base import Base  # noqa: E402
 from app.db.models import (  # noqa: E402,F401  (ensures models are registered on Base.metadata)
     capability,
+    challenge,
     evidence,
     project,
     project_capability,

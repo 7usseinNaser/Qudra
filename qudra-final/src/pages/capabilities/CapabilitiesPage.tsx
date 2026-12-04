@@ -10,7 +10,7 @@
  * راجع PROJECT_MAP.md → src/pages/capabilities/CapabilitiesPage.tsx للتفاصيل الكاملة.
  */
 
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { ROUTES } from '../../constants/routes'
 import { useProblem } from '../../contexts/useProblem'
 import styles from './CapabilitiesPage.module.css'
@@ -59,8 +59,12 @@ function renderIcon(iconKey: string) {
 }
 
 export function CapabilitiesPage() {
-  const navigate = useNavigate()
-  const { summary, category, capabilities } = useProblem()
+  const { summary, category, capabilities, analysis } = useProblem()
+  const essential = capabilities.filter((item) => item.priority === 'أساسية')
+  const supporting = capabilities.filter((item) => item.priority === 'مساندة')
+  const averageImportance = (items: typeof capabilities) => items.length
+    ? Math.round(items.reduce((sum, item) => sum + item.importance, 0) / items.length)
+    : 0
 
   return (
     <main id="main" className="wrap" tabIndex={-1} style={{ padding: 'clamp(1.5rem,4vw,2.75rem) 0 5rem' }} dir="rtl">
@@ -71,16 +75,16 @@ export function CapabilitiesPage() {
         <div className={styles.sumrow}>
           <div>
             <span className={styles.lbl}>المشكلة كما فهمناها</span>
-            <p className={styles.sumtxt}>{summary}</p>
+            <p className={styles.sumtxt}>{summary || 'لا يوجد ملخص تحليل بعد.'}</p>
           </div>
-          <span className={styles.cat}>التصنيف: {category}</span>
+          <span className={styles.cat}>التصنيف: {category || 'غير محدد'}</span>
         </div>
       </div>
 
       <div className="headrow" style={{ marginTop: '1.6rem' }}>
         <div>
-          <h1 className="scr-t">لحلّ مشكلتك، تحتاج 5 قدرات</h1>
-          <p className="scr-p">ليست قائمة عامة — كل قدرة مستخرجة من جملة في نصّك.</p>
+          <h1 className="scr-t">القدرات المطلوبة لحلّ مشكلتك ({capabilities.length})</h1>
+          <p className="scr-p">النتائج أدناه مستلمة من تحليل وصف المشكلة.</p>
         </div>
       </div>
 
@@ -99,63 +103,62 @@ export function CapabilitiesPage() {
                 <q>{s.reason}</q>
               </article>
             ))}
+              {capabilities.length === 0 && (
+                <p className="note" role="status">لم يُرجع التحليل قدرات. ارجع إلى الوصف وأعد المحاولة.</p>
+              )}
           </div>
 
           <div className={`box ${styles.provebox}`}>
-            <h3>الآن سنختبر قدرتك عليها</h3>
+            <h3>تقييم القدرات العملية</h3>
             <p>
-              لن نسألك «هل تعرف UI/UX؟». سنعطيك مهمة حقيقية من مشكلتك أنت، وتحلّها الآن — ونتيجتك تصبح دليلًا.
+              التقييم العملي غير مفعّل حاليًا؛ يلزم إعداد بيئة تشغيل آمنة ومراجع مخوّل قبل احتساب أي نتيجة كدليل.
             </p>
             <button
               type="button"
               id="toSimBtn"
               className="btn dark"
               style={{ marginTop: '.8rem' }}
-              onClick={() => navigate(ROUTES.SIMULATION)}
+              disabled
+              aria-describedby="evaluation-unavailable"
             >
-              ابدأ المحاكاة
+              غير متاح حتى إعداد التقييم
             </button>
+            <p id="evaluation-unavailable" className={styles.note} role="status">لن تُعرض درجات أو تُثبت قدرات قبل وجود تقييم فعلي.</p>
           </div>
         </div>
 
         <aside className={styles.pside}>
           <div className={`box ${styles.pcard}`}>
-            <h3>كيف رتّبنا الأولوية</h3>
+            <h3>أولوية القدرات</h3>
             <div className={styles.prio}>
               <div className={styles.pr}>
-                <span className={styles.prbar} aria-hidden="true"><i style={{ width: '100%' }} /></span>
+                <span className={styles.prbar} aria-hidden="true"><i style={{ width: `${averageImportance(essential)}%` }} /></span>
                 <div>
-                  <b>أساسية</b>
-                  <em>بدونها المشكلة لا تُحلّ أصلًا.</em>
+                  <b>أساسية · {essential.length}</b>
+                  <em>متوسط الأهمية {averageImportance(essential)}%.</em>
                 </div>
               </div>
               <div className={styles.pr}>
-                <span className={`${styles.prbar} ${styles.med}`} aria-hidden="true"><i style={{ width: '55%' }} /></span>
+                <span className={`${styles.prbar} ${styles.med}`} aria-hidden="true"><i style={{ width: `${averageImportance(supporting)}%` }} /></span>
                 <div>
-                  <b>مساندة</b>
-                  <em>تحسّن النتيجة، ولا توقف الإطلاق.</em>
+                  <b>مساندة · {supporting.length}</b>
+                  <em>متوسط الأهمية {averageImportance(supporting)}%.</em>
                 </div>
               </div>
             </div>
-            <p className={styles.prnote}>الترتيب من نصّك: ما ذكرته صراحةً صار أساسيًا، وما استُنتج صار مساندًا.</p>
+            <p className={styles.prnote}>التصنيف مبني على مستوى الأهمية الذي أعاده التحليل.</p>
           </div>
 
           <div className={`box ${styles.exbox2}`}>
-            <h3>استُثني عن قصد</h3>
-            <p className={styles.note} style={{ marginBottom: '.85rem' }}>لأن مشكلتك لا تطلبها — فلا نحاسبك عليها.</p>
+            <h3>القيود التي رصدها التحليل</h3>
+            <p className={styles.note} style={{ marginBottom: '.85rem' }}>معلومات مرجعة من خدمة تحليل المشكلة.</p>
             <div className={styles.exlist}>
-              <div className={styles.ex}>
-                <p className={styles.n}>تطبيق موبايل أصلي</p>
-                <p className={styles.w}>وصفت «تطبيق» بلا منصة محددة — الويب يكفي لأول نسخة.</p>
-              </div>
-              <div className={styles.ex}>
-                <p className={styles.n}>نظام دفع</p>
-                <p className={styles.w}>لا يوجد شراء في مشكلتك.</p>
-              </div>
-              <div className={styles.ex}>
-                <p className={styles.n}>إدارة صلاحيات متقدمة</p>
-                <p className={styles.w}>مستخدم واحد: الطالب.</p>
-              </div>
+              {(analysis?.constraints || []).map((constraint) => (
+                <div className={styles.ex} key={constraint}>
+                  <p className={styles.n}>{constraint}</p>
+                </div>
+              ))}
+              {!analysis?.constraints.length && <p className={styles.note}>لم يُرجع التحليل قيودًا محددة.</p>}
             </div>
           </div>
 
@@ -165,10 +168,10 @@ export function CapabilitiesPage() {
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 8v4l3 2" />
               </svg>
-              سنختبرك على 3 منها
+              اتجاه الحل
             </span>
             <p>
-              المحاكاة تغطّي <b>Product Thinking</b> و<b>UI/UX</b> و<b>Backend</b>. الباقي يُستنتج من إجاباتك.
+              {analysis?.solution_direction || 'لا يوجد اتجاه حل متاح من التحليل.'}
             </p>
           </div>
         </aside>

@@ -3,7 +3,7 @@
  * Direct integration with FastAPI backend capabilities and multi-factor scoring.
  */
 
-import { apiClient, RemoteCapability, RemoteUserCapability, RemoteFullCapabilityProfile } from './api';
+import { apiClient, RemoteCapability, RemoteUserCapability } from './api';
 import { Capability, CapabilityLevel } from './types';
 
 function mapRemoteToDomainCapability(remote: RemoteCapability): Capability {
@@ -12,9 +12,9 @@ function mapRemoteToDomainCapability(remote: RemoteCapability): Capability {
     name: remote.name,
     category: remote.category || 'عام',
     description: remote.description || undefined,
-    level: 'INTERMEDIATE' as CapabilityLevel,
-    strength: 75,
-    confidence: 80,
+    level: 'NOVICE' as CapabilityLevel,
+    strength: 0,
+    confidence: 0,
     evidenceCount: 0,
     isVerified: false,
     lastUpdated: remote.created_at,
@@ -58,11 +58,4 @@ export const CapabilitiesService = {
     return apiClient.get<RemoteUserCapability[]>('/api/v1/users/me/capabilities');
   },
 
-  /**
-   * Fetch the full capability profile from Dana's endpoint:
-   * GET /api/v1/users/me/capability-profile
-   */
-  async getMyCapabilityProfile(): Promise<RemoteFullCapabilityProfile> {
-    return apiClient.get<RemoteFullCapabilityProfile>('/api/v1/users/me/capability-profile');
-  },
 };

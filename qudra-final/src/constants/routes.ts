@@ -4,6 +4,8 @@ export const ROUTES = {
   SIGNUP: '/signup',
   LOGIN: '/login',
   VERIFY_EMAIL: '/verify-email',
+  FORGOT_PASSWORD: '/forgot-password',
+  RESET_PASSWORD: '/reset-password',
 
   // Onboarding & Identity
   ROLE_SELECT: '/onboarding/role',

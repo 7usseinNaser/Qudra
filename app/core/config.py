@@ -27,6 +27,16 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 24h
 
+    # Public frontend URL and allowlisted browser origins (comma-separated).
+    FRONTEND_BASE_URL: str = "http://localhost:5173"
+    ALLOWED_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173,https://qudra-platform.pages.dev"
+
+    # Optional integrations. Never store these in source control.
+    RESEND_API_KEY: str | None = None
+    MAIL_FROM: str = "QUDRA <onboarding@resend.dev>"
+    GEMINI_API_KEY: str | None = None
+    GEMINI_MODEL: str = "gemini-3.8-flash"
+
 
 @lru_cache
 def get_settings() -> Settings:

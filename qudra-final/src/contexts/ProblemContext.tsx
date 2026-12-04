@@ -1,21 +1,26 @@
 import { useState, useCallback, type ReactNode } from 'react'
 import {
   type CapabilityItem,
-  DEFAULT_CAPABILITIES,
-  DEFAULT_PROBLEM_TEXT,
   ProblemContext,
 } from './problem-context-types'
+import type { RemoteProblemAnalysis } from '../services/api'
 
 export function ProblemProvider({ children }: { children: ReactNode }) {
-  const [problemText, setProblemTextState] = useState<string>(DEFAULT_PROBLEM_TEXT)
-  const [summary, setSummaryState] = useState<string>(DEFAULT_PROBLEM_TEXT)
-  const [category, setCategoryState] = useState<string>('تعليم')
-  const [capabilities, setCapabilitiesState] = useState<CapabilityItem[]>(DEFAULT_CAPABILITIES)
+  const [problemId, setProblemIdState] = useState<string | null>(null)
+  const [problemText, setProblemTextState] = useState<string>('')
+  const [summary, setSummaryState] = useState<string>('')
+  const [category, setCategoryState] = useState<string>('')
+  const [capabilities, setCapabilitiesState] = useState<CapabilityItem[]>([])
+  const [analysis, setAnalysisState] = useState<RemoteProblemAnalysis | null>(null)
   const [simulationAnswers, setSimulationAnswersState] = useState<string[]>(['', '', ''])
   const [isAnalyzing, setIsAnalyzingState] = useState<boolean>(false)
 
   const setProblemText = useCallback((text: string) => {
     setProblemTextState(text)
+  }, [])
+
+  const setProblemId = useCallback((id: string | null) => {
+    setProblemIdState(id)
   }, [])
 
   const setSummary = useCallback((sum: string) => {
@@ -30,6 +35,10 @@ export function ProblemProvider({ children }: { children: ReactNode }) {
     setCapabilitiesState(caps)
   }, [])
 
+  const setAnalysis = useCallback((result: RemoteProblemAnalysis | null) => {
+    setAnalysisState(result)
+  }, [])
+
   const setSimulationAnswers = useCallback((answers: string[]) => {
     setSimulationAnswersState(answers)
   }, [])
@@ -41,6 +50,8 @@ export function ProblemProvider({ children }: { children: ReactNode }) {
   return (
     <ProblemContext.Provider
       value={{
+        problemId,
+        setProblemId,
         problemText,
         setProblemText,
         summary,
@@ -49,6 +60,8 @@ export function ProblemProvider({ children }: { children: ReactNode }) {
         setCategory,
         capabilities,
         setCapabilities,
+        analysis,
+        setAnalysis,
         simulationAnswers,
         setSimulationAnswers,
         isAnalyzing,

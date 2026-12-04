@@ -15,7 +15,6 @@ class EvidenceCreate(BaseModel):
     description: str | None = None
     strength: float = Field(default=1.0, gt=0, le=100)
     score: float | None = None
-    verification_status: VerificationStatus = VerificationStatus.VERIFIED
     evidence_metadata: dict[str, Any] | None = None
 
 
@@ -35,6 +34,6 @@ class EvidenceRead(BaseModel):
     description: str | None
     strength: float
     score: float = 0.0
-    verification_status: VerificationStatus = VerificationStatus.VERIFIED
+    verification_status: VerificationStatus = VerificationStatus.PENDING
     evidence_metadata: dict[str, Any] | None = None
     created_at: datetime

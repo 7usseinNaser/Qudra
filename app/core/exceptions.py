@@ -25,6 +25,11 @@ class InactiveUserError(AppError):
     detail = "This user account is inactive."
 
 
+class EmailNotVerifiedError(AppError):
+    status_code = 403
+    detail = "يرجى تأكيد البريد الإلكتروني قبل تسجيل الدخول."
+
+
 class NotAuthenticatedError(AppError):
     status_code = 401
     detail = "Could not validate credentials."
