@@ -1,7 +1,6 @@
 import enum
 import uuid
 from datetime import datetime
-
 from typing import Any
 
 from sqlalchemy import DateTime, Enum, Float, ForeignKey, String, Text, func, JSON
@@ -26,7 +25,7 @@ class VerificationStatus(str, enum.Enum):
 class Evidence(Base):
     """A single piece of evidence contributing to a user's Capability Profile.
 
-    `project_id` is populated (and required) when type == PROJECT, linking
+    project_id is populated (and required) when type == PROJECT, linking
     back to the Project that serves as proof. ORAL/PRACTICAL evidence is
     logged directly here in Phase 2; the assessment mechanics that generate
     them (OralAssessment, Challenge/ChallengeSubmission) arrive in Phase 4.
@@ -55,12 +54,8 @@ class Evidence(Base):
     score: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
     verification_status: Mapped[VerificationStatus] = mapped_column(
         Enum(VerificationStatus, name="verification_status"),
-<<<<<<< HEAD
         default=VerificationStatus.PENDING,
         server_default=VerificationStatus.PENDING.value,
-=======
-        default=VerificationStatus.VERIFIED,
->>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
         nullable=False,
     )
     evidence_metadata: Mapped[Any | None] = mapped_column(
