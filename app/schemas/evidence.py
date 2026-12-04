@@ -15,6 +15,7 @@ class EvidenceCreate(BaseModel):
     description: str | None = None
     strength: float = Field(default=1.0, gt=0, le=100)
     score: float | None = None
+    verification_status: VerificationStatus = VerificationStatus.VERIFIED
     evidence_metadata: dict[str, Any] | None = None
 
 

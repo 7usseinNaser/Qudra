@@ -14,6 +14,7 @@ from app.schemas.capability import (
     CapabilityScoreDetailRead,
     CapabilityScoreWeights,
     CapabilitySummary,
+    UserCapabilityProfileRead,
     UserCapabilityRead,
 )
 from app.schemas.user import UserRead, UserSocialProfilesRead, UserSocialProfilesUpdate
@@ -70,28 +71,48 @@ async def analyze_my_github_profile(
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
+def _user_capability_read(uc, cap) -> UserCapabilityRead:
+    components = uc.breakdown or {}
+    return UserCapabilityRead(
+        id=uc.id,
+        capability_id=uc.capability_id,
+        capability_name=cap.name,
+        capability_category=cap.category,
+        strength=uc.strength,
+        evidence_strength=uc.evidence_strength if uc.last_evaluated_at is not None else uc.strength,
+        evidence_count=uc.evidence_count,
+        components=components,
+        breakdown={
+            "practical_evidence": components.get("practical", 0.0),
+            "project_evidence": components.get("project", 0.0),
+            "oral_evidence": components.get("oral", 0.0),
+            "freshness": components.get("freshness", 0.0),
+        },
+        weights=CAPABILITY_SCORE_WEIGHTS,
+        last_evaluated_at=uc.last_evaluated_at,
+        updated_at=uc.updated_at,
+    )
+
+
 @router.get("/me/capabilities", response_model=list[UserCapabilityRead])
 def read_my_capability_profile(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> list[UserCapabilityRead]:
     rows = UserCapabilityRepository(db).list_for_user_with_capability(current_user.id)
-    return [
-        UserCapabilityRead(
-            id=uc.id,
-            capability_id=uc.capability_id,
-            capability_name=cap.name,
-            capability_category=cap.category,
-            strength=uc.strength,
-            evidence_strength=uc.evidence_strength if uc.last_evaluated_at is not None else uc.strength,
-            evidence_count=uc.evidence_count,
-            components=uc.breakdown or {},
-            weights=CAPABILITY_SCORE_WEIGHTS,
-            last_evaluated_at=uc.last_evaluated_at,
-            updated_at=uc.updated_at,
-        )
-        for uc, cap in rows
-    ]
+    return [_user_capability_read(uc, cap) for uc, cap in rows]
+
+
+@router.get("/me/capability-profile", response_model=UserCapabilityProfileRead)
+def read_full_capability_profile(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> UserCapabilityProfileRead:
+    rows = UserCapabilityRepository(db).list_for_user_with_capability(current_user.id)
+    return UserCapabilityProfileRead(
+        full_name=current_user.full_name,
+        capabilities=[_user_capability_read(uc, cap) for uc, cap in rows],
+    )
 
 
 @router.get(

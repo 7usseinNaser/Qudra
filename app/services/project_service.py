@@ -8,6 +8,7 @@ from app.core.exceptions import (
     ProjectCapabilityAlreadyExistsError,
     ProjectNotFoundError,
 )
+from app.db.models.evidence import EvidenceType, VerificationStatus
 from app.db.models.project import Project
 from app.repositories.capability_repository import CapabilityRepository
 from app.repositories.project_repository import ProjectRepository
@@ -25,6 +26,8 @@ class ProjectService:
             title=data.title,
             description=data.description,
             status=data.status,
+            technologies=data.technologies,
+            contribution=data.contribution,
         )
 
     def list_for_owner(self, owner_id: uuid.UUID) -> list[Project]:
@@ -45,6 +48,8 @@ class ProjectService:
             title=data.title,
             description=data.description,
             status=data.status,
+            technologies=data.technologies,
+            contribution=data.contribution,
         )
 
     def add_capability(self, owner_id: uuid.UUID, project_id: uuid.UUID, capability_id: uuid.UUID):
@@ -54,4 +59,45 @@ class ProjectService:
             raise CapabilityNotFoundError()
         if self.repo.get_project_capability(project.id, capability_id):
             raise ProjectCapabilityAlreadyExistsError()
-        return self.repo.add_capability(project.id, capability_id)
+        link = self.repo.add_capability(project.id, capability_id)
+        self._create_project_evidence(owner_id, project, capability_id)
+        return link
+
+    def _create_project_evidence(
+        self, owner_id: uuid.UUID, project: Project, capability_id: uuid.UUID
+    ) -> None:
+        """Create reviewable PROJECT evidence when a project is tagged.
+
+        The evidence is PENDING by default: linking a project is a user claim,
+        not independent verification. The deterministic strength is a scoring
+        seed that reviewers can override; it is not an AI-generated verdict.
+        """
+        from app.schemas.evidence import EvidenceCreate
+        from app.services.evidence_service import EvidenceService
+
+        description_parts = [f"Project: {project.title}"]
+        if project.description:
+            description_parts.append(project.description)
+        if project.technologies:
+            description_parts.append("Technologies: " + ", ".join(project.technologies))
+        if project.contribution:
+            description_parts.append("Contributions: " + ", ".join(project.contribution))
+
+        EvidenceService(self.repo.db).create(
+            user_id=owner_id,
+            data=EvidenceCreate(
+                capability_id=capability_id,
+                type=EvidenceType.PROJECT,
+                project_id=project.id,
+                title=f"Project evidence: {project.title}",
+                description="\n".join(description_parts),
+                strength=80.0,
+                verification_status=VerificationStatus.PENDING,
+                evidence_metadata={
+                    "source": "project_capability_tag",
+                    "project_status": project.status.value,
+                    "technologies": project.technologies,
+                    "contribution": project.contribution,
+                },
+            ),
+        )
