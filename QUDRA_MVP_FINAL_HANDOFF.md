@@ -1,0 +1,289 @@
+# QUDRA MVP — Final Integration Handoff
+
+**Date:** 2026-12-04  
+**Branch:** `integration/mvp-stabilization`  
+**Repository:** https://github.com/7usseinNaser/Qudra  
+**Baseline snapshot:** `94486dd` (local integration snapshot, preserved history)  
+**Feature commits:** `8ca71c6`, `4c6b71c`, `81c3762` (plus the handoff commit)
+
+---
+
+## 1. Status at a glance
+
+| Area | Status | Evidence |
+|---|---|---|
+| Backend test suite | **PASS** | `171 passed in 83.96s` (full `python -m pytest -q`) |
+| Frontend typecheck | **PASS** | `npm run typecheck` → no output/errors |
+| Frontend lint | **PASS (0 errors, 2 pre-existing warnings)** | `npm run lint` |
+| Frontend production build | **PASS** | `npm run build` → 2618 modules, built in 14.80s |
+| Google Sign-In code (backend + frontend) | **PASS (unit/integration, mocked / unconfigured paths)** | `tests/test_google_auth.py`, live 503 check without client ID |
+| Real Google OAuth end-to-end | **BLOCKED** | No Google Cloud OAuth Client ID / test user available |
+| Local email/password auth through UI | **PASS** | Browser: signup → notice → login → `/onboarding/role`, token stored |
+| Backend ↔ frontend integration | **PASS (SQLite smoke)** | health, register, login, me, projects, capability tagging, evidence, profile |
+| Alembic migration chain | **PASS (graph only)** | single head `m6_project_evidence_fields` |
+| Migrations against real PostgreSQL | **NOT RUN** | PostgreSQL/Docker unavailable in this environment |
+| `npm audit` remediation | **NOT DONE** | 24 advisories (2 critical) still open |
+
+This is an **MVP stabilization handoff**, not a production-readiness claim. The items marked BLOCKED / NOT RUN require credentials or infrastructure that were not available.
+
+---
+
+## 2. What changed
+
+### 2.1 Real Google Sign-In (no simulation)
+
+Flow: Google Identity Services in the browser → signed ID token (JWT) → `POST /auth/google` → backend verifies → QUDRA JWT session.
+
+- **Backend verification** (`app/services/google_auth.py`): `google-auth` validates signature, issuer, expiry, and audience (`GOOGLE_CLIENT_ID`). Verified email is required.
+- **Account linking** (`app/services/auth_service.py`):
+  - Stable identity is the Google `sub`, stored in `users.google_sub`.
+  - Existing accounts are linked **only** by a Google-verified email and only if no conflicting Google subject exists.
+  - New accounts get an unguessable random password hash, so password login stays unavailable until the owner sets one.
+  - Unverified Google emails are rejected; no silent auto-linking.
+- **Endpoint**: `POST /api/v1/auth/google` and `POST /api/auth/google` (the app mounts both prefixes). Returns `503` when `GOOGLE_CLIENT_ID` is unset (fail closed), `401` for invalid tokens, `409` for subject conflicts.
+- **Migration** `m5_google_identity`: adds nullable unique `users.google_sub`.
+- **Frontend** (`qudra-final/src/components/auth/GoogleSignInButton.tsx`):
+  - Loads `https://accounts.google.com/gsi/client` once, renders the official button, Arabic locale, RTL-safe layout.
+  - Shows a clear Arabic "not configured in this environment" state when `VITE_GOOGLE_CLIENT_ID` is empty.
+  - Handles load failure, missing credential, duplicate submits, and busy state.
+- **Frontend service**: `AuthService.loginWithGoogle(credential)` exchanges the credential, stores the token, loads `/users/me`, and returns the domain user. No mock fallback.
+
+### 2.2 Local/demo registration fallback (production still fails closed)
+
+`app/routers/auth.py` auto-verifies a new account **only when all** of the following hold:
+
+1. `RESEND_API_KEY` is empty/unset,
+2. `ENVIRONMENT` is not `production`/`prod`,
+3. `DEV_AUTO_VERIFY_EMAILS` is true (default in `.env.example`, documented as local/demo only).
+
+Any real email provider configuration, or a production environment, follows the normal verification flow. Production defaults remain secure.
+
+### 2.3 Integration repairs (restored from the `e2f223b` implementation patterns)
+
+- **Projects**: `technologies` and `contribution` persisted on the model, schemas, repository, and service (JSON on SQLite, JSONB on PostgreSQL).
+- **Capability tagging**: tagging a capability on a project auto-creates `PROJECT` evidence in `PENDING` state. Linking a project is a user claim, not independent verification.
+- **Capability profile**: `/users/me/capabilities` now returns a `breakdown` object; new `/users/me/capability-profile` returns `{ full_name, capabilities[] }`.
+- **Evidence gating**:
+  - Owner-submitted evidence can no longer self-verify by default.
+  - `ALLOW_SELF_VERIFIED_EVIDENCE=false` in production; tests/local opt in explicitly.
+  - `ALLOW_MOCK_AI=false` by default; mock AI providers are refused unless explicitly enabled.
+  - Evidence creation updates accumulated capability strength and recalculates the score.
+- **Migration** `m6_project_evidence_fields`: normalizes legacy `technologies` / `contribution` columns to JSON/JSONB (handles both fresh databases and databases that already ran `h5c6d7e8f9g0`). Current single Alembic head.
+
+### 2.4 Test-only security opt-ins
+
+`tests/conftest.py` sets, for the test process only:
+
+```
+REQUIRE_EMAIL_VERIFICATION=false
+ALLOW_SELF_VERIFIED_EVIDENCE=true
+ALLOW_MOCK_AI=true
+```
+
+Production defaults in `app/core/config.py` stay secure.
+
+---
+
+## 3. Verification evidence (actually executed)
+
+### 3.1 Backend
+
+```
+python -m pytest -q
+171 passed in 83.96s (0:01:23)
+```
+
+New/updated test files:
+
+- `tests/test_google_auth.py` — verified/unverified email, invalid token, unconfigured server, account linking, subject conflict.
+- `tests/test_local_registration.py` — local auto-verify on/off matrix, production fail-closed.
+- `tests/test_auth.py` — updated for the verification/reset flow.
+
+### 3.2 Frontend
+
+```
+cd qudra-final
+npm run typecheck   # PASS
+npm run lint        # 0 errors, 2 pre-existing warnings
+npm run build       # PASS (2618 modules, 14.80s)
+```
+
+Pre-existing lint warnings (not introduced by this work):
+
+- `src/pages/github/RepoDeepInspectorPage.tsx:108` — missing `selectedRepoName` dependency.
+- `src/pages/import/m04/M04DetailsPage.tsx:130` — missing `source` dependency.
+
+Pre-existing esbuild CSS warnings about camelCase properties (e.g. `justifyContent`) still appear during build; they do not fail the build.
+
+### 3.3 Live API smoke test (SQLite, `uvicorn` on `127.0.0.1:8000`)
+
+Result of the scripted smoke run:
+
+```
+health                          : ok
+register_email_verified         : True
+login_token                     : True
+me_email                        : integration…@example.com
+project_technologies            : FastAPI,PostgreSQL
+project_contribution_count      : 2
+tag_status                      : created
+evidence_count                  : 1
+project_evidence_type           : PROJECT
+capability_name                 : Backend Development
+breakdown_keys                  : practical_evidence,project_evidence,oral_evidence,freshness
+profile_full_name               : Integration User
+profile_capabilities            : 1
+google_without_client_id_status : 503
+```
+
+The Google `503` is the expected fail-closed behavior without credentials — **not** a successful OAuth test.
+
+### 3.4 Browser UI checks (Vite on `127.0.0.1:5173`)
+
+- `/login` renders in Arabic RTL with no console errors.
+- Without `VITE_GOOGLE_CLIENT_ID`, the Google block correctly shows: `تسجيل الدخول عبر Google — غير مُعدّ في هذه البيئة.`
+- `/signup` with a fresh email redirects to `/login` with the notice: `تم إنشاء حسابك وتفعيله محليًا. سجّل الدخول للمتابعة.`
+- Email/password login for that account reaches `/onboarding/role`; `qudra_auth_token` is present in `localStorage`; no console errors.
+
+---
+
+## 4. Configuration
+
+### 4.1 Backend (`.env`)
+
+```dotenv
+ENVIRONMENT=development
+DATABASE_URL=postgresql+psycopg://qudra:qudra@db:5432/qudra
+JWT_SECRET_KEY=<long random secret>
+
+FRONTEND_BASE_URL=http://localhost:5173
+ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173,https://qudra-platform.pages.dev
+
+# Google Sign-In — same Web client ID as the frontend
+GOOGLE_CLIENT_ID=<your-client-id>.apps.googleusercontent.com
+
+# Local/demo only
+DEV_AUTO_VERIFY_EMAILS=true
+ALLOW_SELF_VERIFIED_EVIDENCE=false
+ALLOW_MOCK_AI=false
+
+# Email provider (production)
+RESEND_API_KEY=<resend key>
+MAIL_FROM=QUDRA <onboarding@resend.dev>
+```
+
+### 4.2 Frontend (`qudra-final/.env`)
+
+```dotenv
+VITE_API_BASE_URL=http://127.0.0.1:8000
+VITE_GOOGLE_CLIENT_ID=<your-client-id>.apps.googleusercontent.com
+```
+
+Leave `VITE_GOOGLE_CLIENT_ID` empty to hide the Google button; the app stays usable with email/password.
+
+### 4.3 Google Cloud setup (required to unblock real OAuth)
+
+1. Create an **OAuth 2.0 Client ID → Web application**.
+2. Authorized JavaScript origins:
+   - `http://localhost:5173`
+   - `http://127.0.0.1:5173`
+   - the deployed frontend origin (e.g. `https://qudra-platform.pages.dev`)
+3. No client secret is needed for the ID-token flow.
+4. Put the same client ID in backend `GOOGLE_CLIENT_ID` and frontend `VITE_GOOGLE_CLIENT_ID`.
+5. Add test users in the OAuth consent screen if the app is in testing mode.
+6. Restart both servers, then verify: Google button renders → account chooser → `/onboarding/role` with a QUDRA token.
+
+---
+
+## 5. Blockers and not-run items (explicit)
+
+| Item | Why it is blocked | What is needed |
+|---|---|---|
+| Real Google OAuth end-to-end | No Google Cloud OAuth Client ID or test user in this environment | Client ID + authorized origins + test user (section 4.3) |
+| PostgreSQL migrations | No PostgreSQL/Docker locally; tests use SQLite | Run `alembic upgrade head` against a real Postgres branch/staging DB and re-run the backend suite |
+| Production deployment | Render/Vercel credentials and env ownership | Set env vars, run migrations, redeploy backend + frontend |
+| `npm audit` fixes | 24 advisories (2 critical) not triaged | `npm audit` review; upgrade or override affected packages; re-run typecheck/lint/build |
+| Frontend automated tests | Project has no frontend unit/E2E suite | Add tests if required; current verification is manual browser smoke |
+
+Known environment note: `pip install -r requirements.txt` previously failed on `cryptography` via `python-jose[cryptography]` under Python 3.14. Packages were installed individually for validation. Pin or adjust the Python version in CI/deployment.
+
+---
+
+## 6. Files changed (high level)
+
+**Backend**
+
+- `app/core/config.py`, `app/core/exceptions.py`
+- `app/db/models/user.py`, `app/db/models/project.py`
+- `app/repositories/user_repository.py`, `app/repositories/project_repository.py`
+- `app/routers/auth.py`, `app/routers/users.py`
+- `app/schemas/auth.py`, `app/schemas/capability.py`, `app/schemas/evidence.py`, `app/schemas/project.py`
+- `app/services/auth_service.py`, `app/services/google_auth.py`, `app/services/evidence_service.py`, `app/services/project_service.py`
+- `alembic/versions/m5_google_identity.py`, `alembic/versions/m6_project_evidence_fields.py`
+- `tests/conftest.py`, `tests/test_auth.py`, `tests/test_google_auth.py`, `tests/test_local_registration.py`
+- `.env.example`, `requirements.txt`
+
+**Frontend (`qudra-final/`)**
+
+- `src/components/auth/GoogleSignInButton.tsx` + `.module.css`
+- `src/types/google-identity.d.ts`
+- `src/pages/auth/LoginPage.tsx` + `.module.css`
+- `src/pages/auth/SignUpPage.tsx`
+- `src/services/auth.service.ts`
+- `.env.example`
+
+---
+
+## 7. Migration and deployment order
+
+```bash
+# 1) Backend
+pip install -r requirements.txt
+alembic upgrade head          # expects single head m6_project_evidence_fields
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+# 2) Frontend
+cd qudra-final
+npm ci
+npm run typecheck && npm run lint && npm run build
+npm run dev                   # or deploy dist/
+```
+
+Deployment checklist:
+
+- Set backend `GOOGLE_CLIENT_ID`, `JWT_SECRET_KEY`, `DATABASE_URL`, `RESEND_API_KEY`, `FRONTEND_BASE_URL`, `ALLOWED_ORIGINS`.
+- Keep `DEV_AUTO_VERIFY_EMAILS=false` in production.
+- Keep `ALLOW_SELF_VERIFIED_EVIDENCE=false` and `ALLOW_MOCK_AI=false` in production.
+- Set frontend `VITE_API_BASE_URL` to the deployed backend and `VITE_GOOGLE_CLIENT_ID` to the same client ID.
+- Run migrations before starting the new backend revision.
+- Verify CORS includes the deployed frontend origin.
+
+---
+
+## 8. Rollback
+
+- The branch is additive; `main` was not modified.
+- To roll back a deployment, redeploy the previous backend/frontend revision.
+- Alembic downgrade for the two new revisions:
+
+```bash
+alembic downgrade m4_safe_verification_defaults
+```
+
+`m6` drops `technologies`/`contribution`; `m5` drops `google_sub`. Review data impact before downgrading in any shared environment.
+
+---
+
+## 9. Recommended next steps (priority order)
+
+1. **Unblock Google OAuth** with a real Client ID and test user; repeat the browser flow and record the result in `TEST_REPORT.md`.
+2. **Run `alembic upgrade head` on a real PostgreSQL branch/staging DB**, then re-run the 171-test suite against Postgres.
+3. **Triage `npm audit`** (2 critical) before any public deployment.
+4. Add frontend auth tests (Google button unconfigured/ready/error, signup notice, login redirect).
+5. Update project tracking docs (`STATUS.md`, `TASKS.md`, `CHANGELOG.md`, `PROJECT_MAP.md`) per `qudra-final/AGENTS.md` for the new auth files and endpoints.
+
+---
+
+## 10. Bottom line
+
+The MVP now runs as one integrated app with real Google ID-token support, a usable local registration path, restored project/capability/evidence flows, and a passing backend suite plus clean frontend checks. The only thing between this branch and a verified Google login in production is the Google Cloud OAuth configuration and a PostgreSQL migration run — both external to the code and documented above.
