@@ -5,7 +5,12 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.db.session import get_db
 from app.repositories.user_repository import UserRepository
-from app.schemas.auth import EmailRequest, EmailTokenRequest, PasswordResetRequest
+from app.schemas.auth import (
+    EmailRequest,
+    EmailTokenRequest,
+    GoogleLoginRequest,
+    PasswordResetRequest,
+)
 from app.schemas.token import Token
 from app.schemas.user import UserCreate, UserRead
 from app.services.auth_service import AuthService
@@ -14,10 +19,28 @@ from app.services.email_service import send_account_email
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
+def _auto_verify_local_account() -> bool:
+    """Allow local/demo signup to work without an email provider.
+
+    Production (or any environment with Resend configured) always follows the
+    real verification flow; this branch only applies when email delivery is
+    unavailable and the environment is explicitly non-production.
+    """
+
+    environment = settings.ENVIRONMENT.strip().lower()
+    return bool(
+        settings.DEV_AUTO_VERIFY_EMAILS
+        and not settings.RESEND_API_KEY
+        and environment not in {"production", "prod"}
+    )
+
+
 @router.post("/register", response_model=UserRead, status_code=status.HTTP_201_CREATED)
 async def register(payload: UserCreate, db: Session = Depends(get_db)) -> UserRead:
     service = AuthService(db)
     user = service.register(payload)
+    if _auto_verify_local_account():
+        return service.mark_email_verified(user)
     token = service.issue_email_verification(user)
     try:
         await send_account_email(
@@ -93,5 +116,16 @@ def login(
 ) -> Token:
     service = AuthService(db)
     user = service.authenticate(form_data.username, form_data.password)
+    access_token = service.create_token_for_user(user)
+    return Token(access_token=access_token)
+
+
+@router.post("/google", response_model=Token)
+def google_login(
+    payload: GoogleLoginRequest,
+    db: Session = Depends(get_db),
+) -> Token:
+    service = AuthService(db)
+    user = service.authenticate_google(payload.credential)
     access_token = service.create_token_for_user(user)
     return Token(access_token=access_token)

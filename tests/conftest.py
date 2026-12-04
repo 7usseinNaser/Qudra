@@ -1,6 +1,9 @@
 import os
 
 os.environ.setdefault("JWT_SECRET_KEY", "test-secret-key")
+os.environ.setdefault("REQUIRE_EMAIL_VERIFICATION", "false")
+os.environ.setdefault("ALLOW_SELF_VERIFIED_EVIDENCE", "true")
+os.environ.setdefault("ALLOW_MOCK_AI", "true")
 os.environ.setdefault(
     "DATABASE_URL", os.getenv("TEST_DATABASE_URL", "sqlite:///./test.db")
 )

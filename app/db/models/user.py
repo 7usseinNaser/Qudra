@@ -28,6 +28,11 @@ class User(Base):
     password_reset_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     github_profile_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     linkedin_profile_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    # Stable Google account identifier ("sub" claim). Null for email/password-only
+    # accounts until they sign in with Google for the first time.
+    google_sub: Mapped[str | None] = mapped_column(
+        String(255), unique=True, index=True, nullable=True
+    )
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False

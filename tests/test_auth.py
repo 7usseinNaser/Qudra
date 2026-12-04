@@ -2,12 +2,17 @@ from urllib.parse import parse_qs, urlparse
 
 import pytest
 
+from app.core.config import settings
+
 sent_account_emails: list[dict[str, str]] = []
 
 
 @pytest.fixture(autouse=True)
 def stub_email_delivery(monkeypatch):
     sent_account_emails.clear()
+    # Pretend Resend is configured so registration follows the real
+    # verification flow instead of the local auto-verify fallback.
+    monkeypatch.setattr(settings, "RESEND_API_KEY", "test-resend-key")
 
     async def fake_send_account_email(**kwargs):
         sent_account_emails.append(kwargs)

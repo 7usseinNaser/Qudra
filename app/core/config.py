@@ -22,6 +22,18 @@ class Settings(BaseSettings):
         "postgresql+psycopg://qudra:qudra@localhost:5432/qudra"
     )
 
+    # Email verification. Enforced by default; local/test setups can explicitly
+    # opt out via REQUIRE_EMAIL_VERIFICATION=false.
+    REQUIRE_EMAIL_VERIFICATION: bool = True
+
+    # Evidence submitted by its owner must be reviewed. Local/test suites can
+    # explicitly opt in to self-verification to exercise scoring flows.
+    ALLOW_SELF_VERIFIED_EVIDENCE: bool = False
+
+    # Mock AI providers are only allowed when explicitly enabled for tests or
+    # local development. Production must use a configured real provider.
+    ALLOW_MOCK_AI: bool = False
+
     # JWT
     JWT_SECRET_KEY: str
     JWT_ALGORITHM: str = "HS256"
@@ -36,6 +48,16 @@ class Settings(BaseSettings):
     MAIL_FROM: str = "QUDRA <onboarding@resend.dev>"
     GEMINI_API_KEY: str | None = None
     GEMINI_MODEL: str = "gemini-3.8-flash"
+
+    # Google Identity Services (ID token flow). Set the same web client ID in
+    # the frontend (VITE_GOOGLE_CLIENT_ID) and here.
+    GOOGLE_CLIENT_ID: str | None = None
+
+    # Local/demo convenience: when no email provider is configured and the
+    # environment is not production, new accounts are verified immediately so
+    # the MVP can be exercised without Resend. Production always fails closed
+    # and requires real email delivery + verification.
+    DEV_AUTO_VERIFY_EMAILS: bool = True
 
 
 @lru_cache

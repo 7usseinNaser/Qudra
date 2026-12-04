@@ -7,8 +7,10 @@ from sqlalchemy.orm import Session
 from app.core.exceptions import (
     EmailAlreadyRegisteredError,
     EmailNotVerifiedError,
+    GoogleAccountConflictError,
     InactiveUserError,
     InvalidCredentialsError,
+    InvalidGoogleTokenError,
 )
 from app.core.security import (
     create_access_token,
@@ -18,6 +20,7 @@ from app.core.security import (
 from app.db.models.user import User
 from app.repositories.user_repository import UserRepository
 from app.schemas.user import UserCreate
+from app.services.google_auth import verify_google_id_token
 
 
 class AuthService:
@@ -44,6 +47,58 @@ class AuthService:
             raise InactiveUserError()
         if not user.email_verified:
             raise EmailNotVerifiedError()
+        return user
+
+    def authenticate_google(self, credential: str) -> User:
+        """Sign in with a verified Google ID token, creating/linking safely.
+
+        - The Google subject is the stable identity; if it is already linked we
+          reuse that account.
+        - Otherwise we link an existing account only when the Google email is
+          verified by Google and the account has no different Google subject.
+        - New accounts get an unguessable random password hash so password login
+          stays unavailable until the owner resets it.
+        """
+
+        identity = verify_google_id_token(credential)
+        if not identity.email_verified:
+            raise InvalidGoogleTokenError("يجب أن يكون بريد حساب Google مؤكداً.")
+
+        user = self.repo.get_by_google_sub(identity.subject)
+        if user is not None:
+            if not user.is_active:
+                raise InactiveUserError()
+            if not user.email_verified:
+                # Google has verified this email; keep the account usable.
+                self.mark_email_verified(user)
+            return user
+
+        existing = self.repo.get_by_email(identity.email)
+        if existing is not None:
+            if not existing.is_active:
+                raise InactiveUserError()
+            if existing.google_sub and existing.google_sub != identity.subject:
+                raise GoogleAccountConflictError()
+            existing.google_sub = identity.subject
+            existing.email_verified = True
+            self.db.commit()
+            self.db.refresh(existing)
+            return existing
+
+        return self.repo.create(
+            email=identity.email,
+            hashed_password=hash_password(secrets.token_urlsafe(48)),
+            full_name=identity.full_name,
+            email_verified=True,
+            google_sub=identity.subject,
+        )
+
+    def mark_email_verified(self, user: User) -> User:
+        user.email_verified = True
+        user.email_verification_token = None
+        user.email_verification_expires_at = None
+        self.db.commit()
+        self.db.refresh(user)
         return user
 
     def create_token_for_user(self, user: User) -> str:

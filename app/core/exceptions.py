@@ -35,6 +35,21 @@ class NotAuthenticatedError(AppError):
     detail = "Could not validate credentials."
 
 
+class GoogleAuthNotConfiguredError(AppError):
+    status_code = 503
+    detail = "تسجيل الدخول عبر Google غير مُعدّ على الخادم حالياً."
+
+
+class InvalidGoogleTokenError(AppError):
+    status_code = 401
+    detail = "تعذر التحقق من حساب Google. حاول تسجيل الدخول مرة أخرى."
+
+
+class GoogleAccountConflictError(AppError):
+    status_code = 409
+    detail = "هذا البريد مرتبط بحساب Google مختلف. سجّل الدخول بالطريقة الأصلية."
+
+
 class CapabilityNotFoundError(AppError):
     status_code = 404
     detail = "Capability not found."

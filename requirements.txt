@@ -10,6 +10,8 @@ passlib[bcrypt]==1.7.4
 bcrypt==4.0.1
 python-multipart==0.0.20
 email-validator==2.2.0
+google-auth==2.63.3
+requests>=2.32.0,<3.0.0
 
 # testing
 pytest==8.3.4
