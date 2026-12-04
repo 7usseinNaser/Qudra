@@ -16,4 +16,8 @@ COPY . .
 
 EXPOSE 8000
 
+<<<<<<< HEAD
 CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+=======
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8

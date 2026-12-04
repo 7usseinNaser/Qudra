@@ -7,9 +7,17 @@ import { apiClient, RemoteEvidence } from './api';
 import { Evidence, EvidenceType } from './types';
 
 function mapRemoteToDomainEvidence(remote: RemoteEvidence): Evidence {
+<<<<<<< HEAD
   const mappedType: EvidenceType = remote.type === 'PRACTICAL'
     ? 'CHALLENGE'
     : remote.type === 'ORAL' ? 'ORAL_ASSESSMENT' : 'PROJECT';
+=======
+  let mappedType: EvidenceType = 'PROJECT';
+  if (remote.type === 'GITHUB_REPO') mappedType = 'GITHUB_REPO';
+  else if (remote.type === 'PRACTICAL') mappedType = 'CHALLENGE';
+  else if (remote.type === 'ORAL') mappedType = 'ORAL_ASSESSMENT';
+  else if (remote.type === 'PROJECT') mappedType = 'PROJECT';
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 
   return {
     id: remote.id,
@@ -20,7 +28,11 @@ function mapRemoteToDomainEvidence(remote: RemoteEvidence): Evidence {
     description: remote.description || undefined,
     strength: Math.round(remote.strength),
     qualityScore: Math.round(remote.strength),
+<<<<<<< HEAD
     status: remote.verification_status,
+=======
+    status: 'VERIFIED',
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
     projectId: remote.project_id || undefined,
     createdAt: remote.created_at,
   };
@@ -48,7 +60,11 @@ export const EvidenceService = {
    */
   async addEvidence(payload: {
     capabilityId: string;
+<<<<<<< HEAD
     type: 'PRACTICAL' | 'PROJECT' | 'ORAL';
+=======
+    type: 'GITHUB_REPO' | 'PRACTICAL' | 'PROJECT' | 'ORAL' | 'ASSESSMENT';
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
     title: string;
     description?: string;
     strength?: number;

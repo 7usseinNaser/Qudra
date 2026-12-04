@@ -6,6 +6,7 @@
 >
 > عند فشل أي بند من Quality Gate (`QUDRA_FINAL_BOLT_PROMPT.md` القسم 38)، اذكر معرّفه بالضبط هنا (مثال: "QG-14 FAILED: ...") بدل وصف حر بدون رقم مرجعي.
 
+<<<<<<< HEAD
 ## Local task — Social profile links (2026-11-26)
 
 | Deliverable | Status | Notes |
@@ -18,6 +19,8 @@
 | LinkedIn profile ingestion and profile-based scoring | `NOT_STARTED` | LinkedIn link alone cannot expose profile details; this app has no social-profile evaluation endpoint |
 | Local runtime/admin UI checks | `NOT_STARTED` | TypeScript passes; backend/DB unavailable in this session; no browser pass claimed |
 
+=======
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 ---
 
 ## مرحلة B0 — إعادة البناء كتطبيق React (Frontend فقط، بيانات Demo)

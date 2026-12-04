@@ -11,16 +11,25 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ROUTES } from '../../constants/routes'
 import { useRole } from '../../contexts/useRole'
+<<<<<<< HEAD
 import { useAuth } from '../../contexts/useAuth'
 import { AuthService } from '../../services/auth.service'
 import { QudraLogo } from '../../components/ui/QudraLogo'
 import styles from './LoginPage.module.css'
 import { Link } from 'react-router-dom'
+=======
+import { AuthService } from '../../services/auth.service'
+import { QudraLogo } from '../../components/ui/QudraLogo'
+import styles from './LoginPage.module.css'
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 
 export function LoginPage() {
   const navigate = useNavigate()
   const { login } = useRole()
+<<<<<<< HEAD
   const { refreshSession } = useAuth()
+=======
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -39,9 +48,14 @@ export function LoginPage() {
     setLoading(true)
     setErrorNotice('')
     try {
+<<<<<<< HEAD
       const user = await AuthService.login({ email, password })
       await refreshSession()
       login(user.fullName, user.email, user.isEmailVerified)
+=======
+      await AuthService.login({ email, password })
+      login(email)
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
       navigate(ROUTES.ROLE_SELECT)
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'حدث خطأ أثناء تسجيل الدخول. حاول مرة أخرى.'
@@ -173,9 +187,19 @@ export function LoginPage() {
               <span className={styles.cbx} />
               تذكّرني
             </label>
+<<<<<<< HEAD
             <Link className={styles.linkbtn} to={ROUTES.FORGOT_PASSWORD}>
               نسيت كلمة المرور؟
             </Link>
+=======
+            <button
+              type="button"
+              className={styles.linkbtn}
+              onClick={() => alert('إعادة تعيين كلمة المرور ستتوفر قريباً')}
+            >
+              نسيت كلمة المرور؟
+            </button>
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
           </div>
 
           <button className={styles.cta} type="submit" id="loginSubmitBtn" disabled={loading}>

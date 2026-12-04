@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
@@ -10,11 +11,22 @@ from app.schemas.token import Token
 from app.schemas.user import UserCreate, UserRead
 from app.services.auth_service import AuthService
 from app.services.email_service import send_account_email
+=======
+from fastapi import APIRouter, Depends, status
+from fastapi.security import OAuth2PasswordRequestForm
+from sqlalchemy.orm import Session
+
+from app.db.session import get_db
+from app.schemas.token import Token
+from app.schemas.user import UserCreate, UserRead
+from app.services.auth_service import AuthService
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 @router.post("/register", response_model=UserRead, status_code=status.HTTP_201_CREATED)
+<<<<<<< HEAD
 async def register(payload: UserCreate, db: Session = Depends(get_db)) -> UserRead:
     service = AuthService(db)
     user = service.register(payload)
@@ -86,6 +98,14 @@ def reset_password(
     return {"message": "تم تحديث كلمة المرور. يمكنك تسجيل الدخول الآن."}
 
 
+=======
+def register(payload: UserCreate, db: Session = Depends(get_db)) -> UserRead:
+    service = AuthService(db)
+    user = service.register(payload)
+    return user
+
+
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 @router.post("/login", response_model=Token)
 def login(
     form_data: OAuth2PasswordRequestForm = Depends(),

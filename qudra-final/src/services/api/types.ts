@@ -35,6 +35,7 @@ export interface RemoteUser {
   email: string;
   full_name: string;
   is_active: boolean;
+<<<<<<< HEAD
   email_verified: boolean;
   created_at: string;
 }
@@ -62,6 +63,11 @@ export interface RemoteProfileAnalysis {
   limitations: string[];
 }
 
+=======
+  created_at: string;
+}
+
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 // Backend Capability Payload
 export interface RemoteCapability {
   id: string;
@@ -80,12 +86,35 @@ export interface RemoteUserCapability {
   strength: number;
   evidence_strength: number;
   evidence_count: number;
+<<<<<<< HEAD
   components: Record<string, number>;
   weights: Record<string, number>;
   last_evaluated_at: string | null;
   updated_at: string;
 }
 
+=======
+  breakdown: Record<string, number>;
+  updated_at: string;
+}
+
+// Backend Full Capability Profile
+export interface RemoteFullCapabilityProfile {
+  user_id: string;
+  full_name: string | null;
+  email: string;
+  capabilities: Array<{
+    capability_id: string;
+    capability_name: string;
+    capability_category: string | null;
+    evidence_strength: number;
+    evidence_count: number;
+    breakdown: Record<string, number>;
+    updated_at: string;
+  }>;
+}
+
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 // Backend Project Payload
 export interface RemoteProject {
   id: string;
@@ -104,14 +133,21 @@ export interface RemoteEvidence {
   id: string;
   user_id: string;
   capability_id: string;
+<<<<<<< HEAD
   type: 'PRACTICAL' | 'PROJECT' | 'ORAL';
+=======
+  type: 'GITHUB_REPO' | 'PRACTICAL' | 'PROJECT' | 'ORAL' | 'ASSESSMENT';
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
   project_id: string | null;
   title: string;
   description: string | null;
   strength: number;
+<<<<<<< HEAD
   score: number;
   verification_status: 'PENDING' | 'VERIFIED' | 'REJECTED';
   evidence_metadata: Record<string, unknown> | null;
+=======
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
   created_at: string;
 }
 

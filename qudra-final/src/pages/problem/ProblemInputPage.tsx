@@ -11,6 +11,7 @@
  * راجع PROJECT_MAP.md → src/pages/problem/ProblemInputPage.tsx للتفاصيل المعمارية الكاملة.
  */
 
+<<<<<<< HEAD
 import { useState, useRef, useCallback } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ROUTES } from '../../constants/routes'
@@ -18,6 +19,12 @@ import { useProblem } from '../../contexts/useProblem'
 import type { CapabilityItem } from '../../contexts/problem-context-types'
 import { AuthService } from '../../services/auth.service'
 import { ProblemsService } from '../../services/problems.service'
+=======
+import { useState, useRef, useEffect, useCallback } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ROUTES } from '../../constants/routes'
+import { useProblem } from '../../contexts/useProblem'
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 import { QudraLogo } from '../../components/ui/QudraLogo'
 import styles from './ProblemInputPage.module.css'
 
@@ -28,16 +35,33 @@ const EXAMPLES = [
 ]
 
 const STAGES = [
+<<<<<<< HEAD
   { title: 'حفظ وصف المشكلة', output: 'سيُحفظ الوصف في حسابك.' },
   { title: 'تحليل النص', output: 'أُرسل الوصف إلى خدمة التحليل.' },
   { title: 'استخراج القدرات', output: 'تُستخرج من نتيجة الخادم.' },
   { title: 'تحديد المتطلبات', output: 'تُربط القدرات بقاعدة بيانات المنصة.' },
   { title: 'تجهيز الملخص', output: 'تُجهز النتائج الفعلية للعرض.' },
   { title: 'إنهاء التحليل', output: 'لا تظهر النتائج إلا بعد نجاح التحليل.' },
+=======
+  { title: 'فهم المشكلة', output: 'طلاب جامعة · معلومات موزّعة · مواد ومواعيد' },
+  { title: 'التصنيف', output: 'تعليم — إدارة معلومات، لا شبكة اجتماعية' },
+  { title: 'النتيجة المطلوبة', output: 'مكان واحد يجمع المواد والمواعيد للطالب' },
+  { title: 'استخراج القدرات', output: '5 قدرات: منها 3 أساسية و2 مساندة' },
+  { title: 'توليد المحاكاة', output: '3 مهام مبنية على مشكلتك أنت' },
+  { title: 'تجهيز معايير التقييم', output: '4 معايير لكل مهمة' },
+]
+
+const PHRASES = [
+  { phrase: 'بناء تطبيق', pulled: 'Mobile Development' },
+  { phrase: 'طلاب الجامعة', pulled: 'UI/UX' },
+  { phrase: 'موادهم ومواعيدهم', pulled: 'Backend · Database' },
+  { phrase: 'بسهولة', pulled: 'Product Thinking' },
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 ]
 
 export function ProblemInputPage() {
   const navigate = useNavigate()
+<<<<<<< HEAD
   const {
     problemId,
     setProblemId,
@@ -53,6 +77,11 @@ export function ProblemInputPage() {
   const [inputText, setInputText] = useState<string>(problemText)
   const [hasError, setHasError] = useState<boolean>(false)
   const [errorMessage, setErrorMessage] = useState<string>('')
+=======
+  const { problemText, setProblemText } = useProblem()
+  const [inputText, setInputText] = useState<string>(problemText || EXAMPLES[0])
+  const [hasError, setHasError] = useState<boolean>(false)
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 
   // حالات شاشة التحليل
   const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false)
@@ -60,14 +89,31 @@ export function ProblemInputPage() {
   const [doneStageIdxs, setDoneStageIdxs] = useState<number[]>([])
   const [progressPercent, setProgressPercent] = useState<number>(0)
   const [showExtract, setShowExtract] = useState<boolean>(false)
+<<<<<<< HEAD
 
   const textareaRef = useRef<HTMLTextAreaElement | null>(null)
+=======
+  const [litIndices, setLitIndices] = useState<number[]>([])
+  const [onIndices, setOnIndices] = useState<number[]>([])
+
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null)
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([])
+
+  // تنظيف المؤقتات عند تفكيك المكون
+  useEffect(() => {
+    return () => {
+      timersRef.current.forEach(clearTimeout)
+      timersRef.current = []
+    }
+  }, [])
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 
   // اختيار أحد الأمثلة الجاهزة
   const handleUseExample = useCallback((index: number) => {
     const text = EXAMPLES[index]
     setInputText(text)
     setHasError(false)
+<<<<<<< HEAD
     setErrorMessage('')
     setProblemId(null)
     setAnalysis(null)
@@ -85,12 +131,25 @@ export function ProblemInputPage() {
     if (trimmed.length < 15) {
       setHasError(true)
       setErrorMessage('اكتب وصفًا لا يقل عن 15 حرفًا قبل بدء التحليل.')
+=======
+    if (textareaRef.current) {
+      textareaRef.current.focus()
+    }
+  }, [])
+
+  // بدء التحليل عند الضغط على الزر (Event Handler نقي حسب vercel-react-best-practices)
+  const handleAnalyze = useCallback(() => {
+    const trimmed = inputText.trim()
+    if (trimmed.length < 15) {
+      setHasError(true)
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
       if (textareaRef.current) {
         textareaRef.current.focus()
       }
       return
     }
 
+<<<<<<< HEAD
     if (!AuthService.isAuthenticated()) {
       setHasError(true)
       setErrorMessage('سجّل الدخول بحساب موثّق لتحليل المشكلة وحفظ نتائجها.')
@@ -166,6 +225,73 @@ export function ProblemInputPage() {
       setContextAnalyzing(false)
     }
   }, [inputText, navigate, problemId, setAnalysis, setCapabilities, setCategory, setContextAnalyzing, setProblemId, setProblemText, setSummary])
+=======
+    setHasError(false)
+    setProblemText(trimmed)
+
+    // التحقق من تفضيل تقليل الحركة للتخطي الفوري
+    const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduceMotion) {
+      navigate(ROUTES.CAPABILITIES)
+      return
+    }
+
+    // تنشيط شاشة التحليل
+    setIsAnalyzing(true)
+    setActiveStageIdx(0)
+    setDoneStageIdxs([])
+    setProgressPercent(0)
+    setShowExtract(false)
+    setLitIndices([])
+    setOnIndices([])
+
+    timersRef.current.forEach(clearTimeout)
+    timersRef.current = []
+
+    // جدولة المراحل الست من prototype.html بدقة (780ms لكل مرحلة)
+    STAGES.forEach((_, i) => {
+      timersRef.current.push(
+        setTimeout(() => {
+          setActiveStageIdx(i)
+        }, i * 780),
+      )
+
+      timersRef.current.push(
+        setTimeout(() => {
+          setDoneStageIdxs((prev) => [...prev, i])
+          setProgressPercent(Math.round(((i + 1) / STAGES.length) * 100))
+        }, i * 780 + 700),
+      )
+    })
+
+    // إبراز العبارات المستخرجة عند المرحلة الرابعة
+    timersRef.current.push(
+      setTimeout(() => {
+        setShowExtract(true)
+        PHRASES.forEach((_, k) => {
+          timersRef.current.push(
+            setTimeout(() => {
+              setLitIndices((prev) => [...prev, k])
+              timersRef.current.push(
+                setTimeout(() => {
+                  setOnIndices((prev) => [...prev, k])
+                }, 260),
+              )
+            }, k * 620),
+          )
+        })
+      }, 3 * 780),
+    )
+
+    // الانتقال لصفحة القدرات بعد اكتمال جميع المراحل
+    timersRef.current.push(
+      setTimeout(() => {
+        setIsAnalyzing(false)
+        navigate(ROUTES.CAPABILITIES)
+      }, STAGES.length * 780 + 1500),
+    )
+  }, [inputText, navigate, setProblemText])
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 
   const subText = inputText.length > 70 ? `${inputText.slice(0, 70)}…` : inputText
 
@@ -186,6 +312,7 @@ export function ProblemInputPage() {
 
             {/* صندوق استخراج العبارات المستخلصة من النص */}
             <div className={`${styles.extract} ${showExtract ? styles.on : ''}`}>
+<<<<<<< HEAD
               <span className={styles.exlabel}>النتيجة الفعلية من الخادم</span>
               <div className={styles.exquote}>
                 {analysis?.problem_summary || 'سيظهر ملخص المشكلة بعد اكتمال التحليل.'}
@@ -200,6 +327,29 @@ export function ProblemInputPage() {
                 {showExtract && !analysis?.technical_requirements.length && (
                   <span className={styles.expull}>لم يحدد التحليل متطلبات تقنية إضافية.</span>
                 )}
+=======
+              <span className={styles.exlabel}>من نصّك مباشرة</span>
+              <div className={styles.exquote}>
+                {PHRASES.map((item, idx) => (
+                  <span key={item.phrase}>
+                    {idx > 0 ? ' ' : ''}
+                    <mark className={litIndices.includes(idx) ? styles.lit : ''}>
+                      {item.phrase}
+                    </mark>
+                  </span>
+                ))}
+              </div>
+              <div className={styles.expulled}>
+                {PHRASES.map((item, idx) => (
+                  <span
+                    key={item.pulled}
+                    className={`${styles.expull} ${onIndices.includes(idx) ? styles.on : ''}`}
+                  >
+                    <span className={styles.d} aria-hidden="true" />
+                    {item.pulled}
+                  </span>
+                ))}
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
               </div>
             </div>
 
@@ -227,7 +377,11 @@ export function ProblemInputPage() {
             <div className={styles.abar} aria-hidden="true">
               <i style={{ width: `${progressPercent}%` }} />
             </div>
+<<<<<<< HEAD
             <p className={styles.anote}>تُعرض نتيجة التحليل بعد استجابة الخادم بنجاح.</p>
+=======
+            <p className={styles.anote}>لا شيء يحدث خلف ستار — كل مرحلة تعرض ما أنتجته.</p>
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
           </div>
         </div>
       )}
@@ -251,6 +405,7 @@ export function ProblemInputPage() {
                 className={styles.ta}
                 aria-label="وصف المشكلة"
                 rows={5}
+<<<<<<< HEAD
                 maxLength={2000}
                 value={inputText}
                 onChange={(e) => {
@@ -264,6 +419,14 @@ export function ProblemInputPage() {
                   setSummary('')
                   setCategory('')
                   setCapabilities([])
+=======
+                value={inputText}
+                onChange={(e) => {
+                  setInputText(e.target.value)
+                  if (e.target.value.trim().length >= 15) {
+                    setHasError(false)
+                  }
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
                 }}
               />
               <div className={styles.tafoot}>
@@ -273,15 +436,23 @@ export function ProblemInputPage() {
             </div>
 
             {/* رسالة الخطأ عند نص قصير جداً */}
+<<<<<<< HEAD
             <p className={`${styles.fielderr} ${hasError ? `${styles.on} ${styles.fielderrOn}` : ''}`} role={hasError ? 'alert' : undefined}>
+=======
+            <p className={`${styles.fielderr} ${hasError ? `${styles.on} ${styles.fielderrOn}` : ''}`}>
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" />
                 <path d="M12 8v4M12 16h.01" />
               </svg>
+<<<<<<< HEAD
               {hasError ? errorMessage : 'اكتب مشكلتك أولًا — جملة أو جملتان تكفيان.'}
               {hasError && !AuthService.isAuthenticated() && (
                 <> <Link to={ROUTES.LOGIN}>تسجيل الدخول</Link></>
               )}
+=======
+              اكتب مشكلتك أولًا — جملة أو جملتان تكفيان.
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
             </p>
 
             {/* أزرار الأمثلة السريعة الثلاثة */}
@@ -296,7 +467,11 @@ export function ProblemInputPage() {
 
             <div className="row" style={{ marginTop: '1.4rem' }}>
               <button type="button" id="pSubmitBtn" className="btn dark" onClick={handleAnalyze}>حلّل المشكلة</button>
+<<<<<<< HEAD
               <span className="note">يعتمد الزمن على استجابة خدمة التحليل</span>
+=======
+              <span className="note">متوسط الزمن <span className="num">14</span> ثانية</span>
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
             </div>
           </div>
 

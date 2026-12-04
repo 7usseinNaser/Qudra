@@ -13,7 +13,10 @@ import { RouteFallback } from '../../components/layout/RouteFallback';
 const SignUpPage = lazy(() => import('../../pages/auth/SignUpPage').then(m => ({ default: m.SignUpPage })));
 const LoginPage = lazy(() => import('../../pages/auth/LoginPage').then(m => ({ default: m.LoginPage })));
 const EmailVerificationPage = lazy(() => import('../../pages/auth/EmailVerificationPage').then(m => ({ default: m.EmailVerificationPage })));
+<<<<<<< HEAD
 const PasswordResetPage = lazy(() => import('../../pages/auth/PasswordResetPage').then(m => ({ default: m.PasswordResetPage })));
+=======
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 const RoleSelectPage = lazy(() => import('../../pages/onboarding/RoleSelectPage').then(m => ({ default: m.RoleSelectPage })));
 const BasicIdentityPage = lazy(() => import('../../pages/onboarding/BasicIdentityPage').then(m => ({ default: m.BasicIdentityPage })));
 const FirstIntentPage = lazy(() => import('../../pages/onboarding/FirstIntentPage').then(m => ({ default: m.FirstIntentPage })));
@@ -42,6 +45,10 @@ const WhyThisLevelPage = lazy(() => import('../../pages/profile/master/WhyThisLe
 
 // Profile, Source Center & Passport
 const LinkedInProfilePage = lazy(() => import('../../pages/profile/LinkedInProfilePage').then(m => ({ default: m.LinkedInProfilePage })));
+<<<<<<< HEAD
+=======
+const SourceCenterPage = lazy(() => import('../../pages/profile/sources/SourceCenterPage').then(m => ({ default: m.SourceCenterPage })));
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 const CapabilityPassportPage = lazy(() => import('../../pages/passport/CapabilityPassportPage').then(m => ({ default: m.CapabilityPassportPage })));
 
 // Interactive Challenge Sandbox & Full Vision Pages
@@ -96,6 +103,17 @@ const M12ResultsPage = lazy(() => import('../../pages/oral/m12/M12ResultsPage').
 const M12EmptyPage = lazy(() => import('../../pages/oral/m12/M12EmptyPage').then(m => ({ default: m.M12EmptyPage })));
 const M12ErrorPage = lazy(() => import('../../pages/oral/m12/M12ErrorPage').then(m => ({ default: m.M12ErrorPage })));
 
+<<<<<<< HEAD
+=======
+// M14 GitHub & Code Intelligence (Q-0521, Q-0523, Q-0524, Q-0527, Q-0549, Q-0551)
+const M14OverviewPage = lazy(() => import('../../pages/github/m14/M14OverviewPage').then(m => ({ default: m.M14OverviewPage })));
+const M14DetailsPage = lazy(() => import('../../pages/github/m14/M14DetailsPage').then(m => ({ default: m.M14DetailsPage })));
+const M14CreatePage = lazy(() => import('../../pages/github/m14/M14CreatePage').then(m => ({ default: m.M14CreatePage })));
+const M14ResultsPage = lazy(() => import('../../pages/github/m14/M14ResultsPage').then(m => ({ default: m.M14ResultsPage })));
+const M14EmptyPage = lazy(() => import('../../pages/github/m14/M14EmptyPage').then(m => ({ default: m.M14EmptyPage })));
+const M14ErrorPage = lazy(() => import('../../pages/github/m14/M14ErrorPage').then(m => ({ default: m.M14ErrorPage })));
+
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 // M22 Verification & Trust Matrix (Q-0841, Q-0843, Q-0844, Q-0847, Q-0869, Q-0871)
 const M22OverviewPage = lazy(() => import('../../pages/trust/m22/M22OverviewPage').then(m => ({ default: m.M22OverviewPage })));
 const M22DetailsPage = lazy(() => import('../../pages/trust/m22/M22DetailsPage').then(m => ({ default: m.M22DetailsPage })));
@@ -222,8 +240,11 @@ export const router = createBrowserRouter([
   { path: ROUTES.SIGNUP, element: <Suspense fallback={<RouteFallback />}><SignUpPage /></Suspense> },
   { path: ROUTES.LOGIN, element: <Suspense fallback={<RouteFallback />}><LoginPage /></Suspense> },
   { path: ROUTES.VERIFY_EMAIL, element: <Suspense fallback={<RouteFallback />}><EmailVerificationPage /></Suspense> },
+<<<<<<< HEAD
   { path: ROUTES.FORGOT_PASSWORD, element: <Suspense fallback={<RouteFallback />}><PasswordResetPage mode="request" /></Suspense> },
   { path: ROUTES.RESET_PASSWORD, element: <Suspense fallback={<RouteFallback />}><PasswordResetPage mode="reset" /></Suspense> },
+=======
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
   { path: ROUTES.ROLE_SELECT, element: <Suspense fallback={<RouteFallback />}><RoleSelectPage /></Suspense> },
   { path: ROUTES.ONBOARDING_IDENTITY, element: <Suspense fallback={<RouteFallback />}><BasicIdentityPage /></Suspense> },
   { path: ROUTES.ONBOARDING_INTENT, element: <Suspense fallback={<RouteFallback />}><FirstIntentPage /></Suspense> },
@@ -268,7 +289,11 @@ export const router = createBrowserRouter([
 
       // Profile, Source Center & Capability Passport
       { path: '/profile/edit', element: <Suspense fallback={<RouteFallback />}><LinkedInProfilePage /></Suspense> },
+<<<<<<< HEAD
       { path: ROUTES.SOURCES, element: <Suspense fallback={<RouteFallback />}><ProfilePage /></Suspense> },
+=======
+      { path: '/profile/sources', element: <Suspense fallback={<RouteFallback />}><SourceCenterPage /></Suspense> },
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
       { path: '/profile/passport', element: <Suspense fallback={<RouteFallback />}><CapabilityPassportPage /></Suspense> },
       { path: '/passport', element: <Suspense fallback={<RouteFallback />}><CapabilityPassportPage /></Suspense> },
       { path: ROUTES.PROFILE, element: <Suspense fallback={<RouteFallback />}><ProfilePage /></Suspense> },
@@ -336,6 +361,7 @@ export const router = createBrowserRouter([
       { path: ROUTES.M12_EMPTY, element: <Suspense fallback={<RouteFallback />}><M12EmptyPage /></Suspense> },
       { path: ROUTES.M12_ERROR, element: <Suspense fallback={<RouteFallback />}><M12ErrorPage /></Suspense> },
 
+<<<<<<< HEAD
       // Legacy M14 URLs use the live GitHub public-metadata workflow instead of fixture analysis.
       { path: ROUTES.M14_OVERVIEW, element: <Suspense fallback={<RouteFallback />}><GitHubConnectPage /></Suspense> },
       { path: ROUTES.M14_DETAILS, element: <Suspense fallback={<RouteFallback />}><RepoDetailPage /></Suspense> },
@@ -343,6 +369,15 @@ export const router = createBrowserRouter([
       { path: ROUTES.M14_RESULTS, element: <Suspense fallback={<RouteFallback />}><GitHubResultsPage /></Suspense> },
       { path: ROUTES.M14_EMPTY, element: <Suspense fallback={<RouteFallback />}><GitHubConnectPage /></Suspense> },
       { path: ROUTES.M14_ERROR, element: <Suspense fallback={<RouteFallback />}><GitHubConnectPage /></Suspense> },
+=======
+      // M14 GitHub & Code Intelligence (Q-0521, Q-0523, Q-0524, Q-0527, Q-0549, Q-0551)
+      { path: ROUTES.M14_OVERVIEW, element: <Suspense fallback={<RouteFallback />}><M14OverviewPage /></Suspense> },
+      { path: ROUTES.M14_DETAILS, element: <Suspense fallback={<RouteFallback />}><M14DetailsPage /></Suspense> },
+      { path: ROUTES.M14_CREATE, element: <Suspense fallback={<RouteFallback />}><M14CreatePage /></Suspense> },
+      { path: ROUTES.M14_RESULTS, element: <Suspense fallback={<RouteFallback />}><M14ResultsPage /></Suspense> },
+      { path: ROUTES.M14_EMPTY, element: <Suspense fallback={<RouteFallback />}><M14EmptyPage /></Suspense> },
+      { path: ROUTES.M14_ERROR, element: <Suspense fallback={<RouteFallback />}><M14ErrorPage /></Suspense> },
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 
       // M22 Verification & Trust Matrix (Q-0841, Q-0843, Q-0844, Q-0847, Q-0869, Q-0871)
       { path: ROUTES.M22_OVERVIEW, element: <Suspense fallback={<RouteFallback />}><M22OverviewPage /></Suspense> },

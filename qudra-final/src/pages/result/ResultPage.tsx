@@ -178,7 +178,11 @@ export function ResultPage() {
               {user.avatar || 'أ'}
             </span>
             <div className={styles.info}>
+<<<<<<< HEAD
               <h4>{user.name || 'حسابك'} (أنت)</h4>
+=======
+              <h4>{user.name || 'أحمد السعيد'} (أنت)</h4>
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
               <p>صاحب المشكلة · يغطّي 65% من الاحتياج</p>
             </div>
           </div>

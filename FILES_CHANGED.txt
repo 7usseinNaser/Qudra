@@ -1,4 +1,5 @@
 .env.example
+<<<<<<< HEAD
 .gitignore
 EMAIL_AUTH_FIX_NOTES.md
 FILES_CHANGED.txt
@@ -39,11 +40,23 @@ qudra-final/src/services/api/types.ts
 qudra-final/src/services/capabilities.service.ts
 qudra-final/src/services/challenges.service.ts
 qudra-final/src/services/evidence.service.ts
+=======
+app/db/models/user.py
+app/repositories/user_repository.py
+app/schemas/user.py
+qudra-final/src/contexts/RoleContext.tsx
+qudra-final/src/pages/auth/EmailVerificationPage.tsx
+qudra-final/src/pages/auth/SignUpPage.tsx
+qudra-final/src/services/auth.service.ts
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 skill-gap-analyzer-implementation/qudra-final/.env.example
 skill-gap-analyzer-implementation/qudra-final/src/app/router/routes.tsx
 skill-gap-analyzer-implementation/qudra-final/src/constants/routes.ts
 skill-gap-analyzer-implementation/qudra-final/src/contexts/RoleContext.tsx
+<<<<<<< HEAD
 skill-gap-analyzer-implementation/qudra-final/src/pages/auth/EmailVerificationPage.module.css
+=======
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 skill-gap-analyzer-implementation/qudra-final/src/pages/auth/EmailVerificationPage.tsx
 skill-gap-analyzer-implementation/qudra-final/src/pages/auth/LoginPage.tsx
 skill-gap-analyzer-implementation/qudra-final/src/pages/auth/PasswordResetPage.module.css

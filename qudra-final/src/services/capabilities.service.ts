@@ -3,7 +3,11 @@
  * Direct integration with FastAPI backend capabilities and multi-factor scoring.
  */
 
+<<<<<<< HEAD
 import { apiClient, RemoteCapability, RemoteUserCapability } from './api';
+=======
+import { apiClient, RemoteCapability, RemoteUserCapability, RemoteFullCapabilityProfile } from './api';
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 import { Capability, CapabilityLevel } from './types';
 
 function mapRemoteToDomainCapability(remote: RemoteCapability): Capability {
@@ -12,9 +16,15 @@ function mapRemoteToDomainCapability(remote: RemoteCapability): Capability {
     name: remote.name,
     category: remote.category || 'عام',
     description: remote.description || undefined,
+<<<<<<< HEAD
     level: 'NOVICE' as CapabilityLevel,
     strength: 0,
     confidence: 0,
+=======
+    level: 'INTERMEDIATE' as CapabilityLevel,
+    strength: 75,
+    confidence: 80,
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
     evidenceCount: 0,
     isVerified: false,
     lastUpdated: remote.created_at,
@@ -58,4 +68,14 @@ export const CapabilitiesService = {
     return apiClient.get<RemoteUserCapability[]>('/api/v1/users/me/capabilities');
   },
 
+<<<<<<< HEAD
+=======
+  /**
+   * Fetch the full capability profile from Dana's endpoint:
+   * GET /api/v1/users/me/capability-profile
+   */
+  async getMyCapabilityProfile(): Promise<RemoteFullCapabilityProfile> {
+    return apiClient.get<RemoteFullCapabilityProfile>('/api/v1/users/me/capability-profile');
+  },
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 };

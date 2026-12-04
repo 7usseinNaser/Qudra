@@ -15,6 +15,10 @@ class EvidenceCreate(BaseModel):
     description: str | None = None
     strength: float = Field(default=1.0, gt=0, le=100)
     score: float | None = None
+<<<<<<< HEAD
+=======
+    verification_status: VerificationStatus = VerificationStatus.VERIFIED
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
     evidence_metadata: dict[str, Any] | None = None
 
 
@@ -34,6 +38,10 @@ class EvidenceRead(BaseModel):
     description: str | None
     strength: float
     score: float = 0.0
+<<<<<<< HEAD
     verification_status: VerificationStatus = VerificationStatus.PENDING
+=======
+    verification_status: VerificationStatus = VerificationStatus.VERIFIED
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
     evidence_metadata: dict[str, Any] | None = None
     created_at: datetime

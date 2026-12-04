@@ -1,12 +1,18 @@
+<<<<<<< HEAD
 import hashlib
 import secrets
 from datetime import datetime, timedelta, timezone
 
+=======
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import (
     EmailAlreadyRegisteredError,
+<<<<<<< HEAD
     EmailNotVerifiedError,
+=======
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
     InactiveUserError,
     InvalidCredentialsError,
 )
@@ -30,10 +36,16 @@ class AuthService:
             raise EmailAlreadyRegisteredError()
 
         return self.repo.create(
+<<<<<<< HEAD
             email=data.email.lower(),
             hashed_password=hash_password(data.password),
             full_name=data.full_name,
             email_verified=False,
+=======
+            email=data.email,
+            hashed_password=hash_password(data.password),
+            full_name=data.full_name,
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
         )
 
     def authenticate(self, email: str, password: str) -> User:
@@ -42,12 +54,16 @@ class AuthService:
             raise InvalidCredentialsError()
         if not user.is_active:
             raise InactiveUserError()
+<<<<<<< HEAD
         if not user.email_verified:
             raise EmailNotVerifiedError()
+=======
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
         return user
 
     def create_token_for_user(self, user: User) -> str:
         return create_access_token(subject=str(user.id))
+<<<<<<< HEAD
 
     @staticmethod
     def _token_pair() -> tuple[str, str]:
@@ -93,3 +109,5 @@ class AuthService:
         if expiry.tzinfo is None:
             expiry = expiry.replace(tzinfo=timezone.utc)
         return expiry <= datetime.now(timezone.utc)
+=======
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8

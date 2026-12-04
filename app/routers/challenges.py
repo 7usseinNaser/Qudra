@@ -1,6 +1,10 @@
 import uuid
 
+<<<<<<< HEAD
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+=======
+from fastapi import APIRouter, Depends, Query, status
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 from sqlalchemy.orm import Session
 
 from app.db.models.user import User
@@ -23,10 +27,14 @@ def create_challenge(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> ChallengeRead:
+<<<<<<< HEAD
     raise HTTPException(
         status_code=status.HTTP_403_FORBIDDEN,
         detail="Challenge authoring is unavailable until reviewer/admin roles are configured.",
     )
+=======
+    return ChallengeService(db).create_challenge(payload)
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 
 
 @router.get("", response_model=list[ChallengeRead])

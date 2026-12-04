@@ -10,7 +10,10 @@ export const RepoSelectPage: React.FC = () => {
   const navigate = useNavigate();
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
   const [loading, setLoading] = useState(true);
+<<<<<<< HEAD
   const [error, setError] = useState<string | null>(null);
+=======
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 
   useEffect(() => {
     GitHubService.getRepos().then(list => {
@@ -20,6 +23,7 @@ export const RepoSelectPage: React.FC = () => {
   }, []);
 
   const handleToggle = async (id: string) => {
+<<<<<<< HEAD
     const selected = repos.filter(repo => repo.isSelected).length;
     const target = repos.find(repo => repo.id === id);
     if (target && !target.isSelected && selected >= 10) {
@@ -27,6 +31,8 @@ export const RepoSelectPage: React.FC = () => {
       return;
     }
     setError(null);
+=======
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
     const updated = await GitHubService.toggleRepoSelection(id);
     setRepos(updated);
   };
@@ -53,6 +59,7 @@ export const RepoSelectPage: React.FC = () => {
           اختر المستودعات المراد مسحها
         </h1>
         <p style={{ color: 'var(--ink-2)', fontSize: '0.95rem' }}>
+<<<<<<< HEAD
           اختر حتى 10 مستودعات. سيجمع النظام بيانات اللغات وعناوين README لعرضها كملخص، من دون فحص مهارات أو حساب درجة.
         </p>
       </div>
@@ -73,6 +80,18 @@ export const RepoSelectPage: React.FC = () => {
             onClick={() => void handleToggle(repo.id)}
             style={{
               width: '100%',
+=======
+          حدد المستودعات التي تحتوي على كود يعكس مهاراتك الفعلية (مستودعات backend، واجهات، أو مكتبات مفتوحة).
+        </p>
+      </div>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginBottom: '2rem' }}>
+        {repos.map(repo => (
+          <div
+            key={repo.id}
+            onClick={() => handleToggle(repo.id)}
+            style={{
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
               background: 'var(--surface)',
               border: '1px solid',
               borderColor: repo.isSelected ? 'var(--proof)' : 'var(--line)',
@@ -82,10 +101,14 @@ export const RepoSelectPage: React.FC = () => {
               alignItems: 'center',
               justifyContent: 'space-between',
               cursor: 'pointer',
+<<<<<<< HEAD
               transition: 'all 0.16s ease',
               color: 'var(--ink)',
               textAlign: 'right',
               fontFamily: 'inherit'
+=======
+              transition: 'all 0.16s ease'
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
@@ -105,7 +128,13 @@ export const RepoSelectPage: React.FC = () => {
 
               <div>
                 <h4 style={{ margin: '0 0 0.25rem', fontSize: '1.05rem', fontWeight: 700 }}>{repo.name}</h4>
+<<<<<<< HEAD
                 {repo.description && <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--ink-2)', maxWidth: '48ch' }}>{repo.description}</p>}
+=======
+                <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--ink-2)', maxWidth: '48ch' }}>
+                  {repo.description}
+                </p>
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
                 <div style={{ display: 'flex', gap: '1rem', marginTop: '0.4rem', fontSize: '0.78rem', color: 'var(--ink-3)' }}>
                   <span style={{ fontWeight: 600, color: 'var(--proof-text)' }}>{repo.primaryLanguage}</span>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}>
@@ -120,10 +149,17 @@ export const RepoSelectPage: React.FC = () => {
 
             {repo.isScanned && (
               <span style={{ fontSize: '0.78rem', color: 'var(--proof-text)', background: 'var(--proof-tint)', padding: '0.2rem 0.6rem', borderRadius: '999px' }}>
+<<<<<<< HEAD
                 ملخص محفوظ
               </span>
             )}
           </button>
+=======
+                ممسوح مسبقاً
+              </span>
+            )}
+          </div>
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
         ))}
       </div>
 
@@ -141,17 +177,29 @@ export const RepoSelectPage: React.FC = () => {
       }}>
         <div>
           <span style={{ fontWeight: 700 }}>{selectedCount} مستودعات محددة</span>
+<<<<<<< HEAD
           <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--ink-3)' }}>سيتم جلب لغات المستودعات وعناوين README المحددة</p>
+=======
+          <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--ink-3)' }}>سيتم استخراج المهارات وربطها بملفك المهاري</p>
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
         </div>
 
         <Button
           variant="proof"
           size="md"
+<<<<<<< HEAD
           disabled={selectedCount === 0 || selectedCount > 10}
           onClick={handleStartScan}
           rightIcon={<ScanLine size={18} />}
         >
           جلب ملخص المستودعات
+=======
+          disabled={selectedCount === 0}
+          onClick={handleStartScan}
+          rightIcon={<ScanLine size={18} />}
+        >
+          بدء المسح واستخراج الأدلة
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
         </Button>
       </div>
     </div>

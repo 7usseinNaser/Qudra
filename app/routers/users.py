@@ -1,6 +1,10 @@
 import uuid
 
+<<<<<<< HEAD
 from fastapi import APIRouter, Depends, HTTPException
+=======
+from fastapi import APIRouter, Depends
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import CapabilityNotFoundError
@@ -16,13 +20,20 @@ from app.schemas.capability import (
     CapabilitySummary,
     UserCapabilityRead,
 )
+<<<<<<< HEAD
 from app.schemas.user import UserRead, UserSocialProfilesRead, UserSocialProfilesUpdate
 from app.schemas.social_profile_analysis import GitHubProfileAnalysisRead, GitHubProfileAnalysisRequest
+=======
+from app.schemas.user import UserRead
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 from app.services.capability_scoring_service import (
     CAPABILITY_SCORE_WEIGHTS,
     CapabilityScoringService,
 )
+<<<<<<< HEAD
 from app.services.social_profile_analysis_service import ProfileAnalysisError, analyze_github_profile
+=======
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 
 router = APIRouter(prefix="/users", tags=["users"])
 
@@ -32,6 +43,7 @@ def read_current_user(current_user: User = Depends(get_current_user)) -> UserRea
     return current_user
 
 
+<<<<<<< HEAD
 @router.get("/me/social-profiles", response_model=UserSocialProfilesRead)
 def read_my_social_profiles(
     current_user: User = Depends(get_current_user),
@@ -70,6 +82,8 @@ async def analyze_my_github_profile(
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
+=======
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 @router.get("/me/capabilities", response_model=list[UserCapabilityRead])
 def read_my_capability_profile(
     db: Session = Depends(get_db),

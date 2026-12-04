@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from urllib.parse import parse_qs, urlparse
 
 import pytest
@@ -15,6 +16,8 @@ def stub_email_delivery(monkeypatch):
     monkeypatch.setattr("app.routers.auth.send_account_email", fake_send_account_email)
 
 
+=======
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 def _register(client, email="dana@example.com", password="strongpass123", full_name="Dana"):
     return client.post(
         "/api/v1/auth/register",
@@ -29,6 +32,7 @@ def _login(client, email="dana@example.com", password="strongpass123"):
     )
 
 
+<<<<<<< HEAD
 def _latest_token():
     action_url = sent_account_emails[-1]["action_url"]
     return parse_qs(urlparse(action_url).query)["token"][0]
@@ -39,12 +43,16 @@ def _verify_last_registration(client):
 
 
 def test_register_success_requires_email_verification(client):
+=======
+def test_register_success(client):
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
     response = _register(client)
     assert response.status_code == 201
     body = response.json()
     assert body["email"] == "dana@example.com"
     assert body["full_name"] == "Dana"
     assert body["is_active"] is True
+<<<<<<< HEAD
     assert body["email_verified"] is False
     assert "hashed_password" not in body
     assert "password" not in body
@@ -66,6 +74,10 @@ def test_verification_token_is_single_use(client):
     token = _latest_token()
     assert client.post("/api/v1/auth/verify-email", json={"token": token}).status_code == 200
     assert client.post("/api/v1/auth/verify-email", json={"token": token}).status_code == 401
+=======
+    assert "hashed_password" not in body
+    assert "password" not in body
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 
 
 def test_register_duplicate_email_rejected(client):
@@ -90,6 +102,7 @@ def test_register_short_password_rejected(client):
     assert response.status_code == 422
 
 
+<<<<<<< HEAD
 def test_login_wrong_password_rejected(client):
     _register(client)
     _verify_last_registration(client)
@@ -98,10 +111,31 @@ def test_login_wrong_password_rejected(client):
 
 def test_login_nonexistent_user_rejected(client):
     assert _login(client, email="ghost@example.com").status_code == 401
+=======
+def test_login_success_returns_token(client):
+    _register(client)
+    response = _login(client)
+    assert response.status_code == 200
+    body = response.json()
+    assert body["token_type"] == "bearer"
+    assert body["access_token"]
+
+
+def test_login_wrong_password_rejected(client):
+    _register(client)
+    response = _login(client, password="wrongpassword")
+    assert response.status_code == 401
+
+
+def test_login_nonexistent_user_rejected(client):
+    response = _login(client, email="ghost@example.com")
+    assert response.status_code == 401
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 
 
 def test_current_user_with_valid_token(client):
     _register(client)
+<<<<<<< HEAD
     _verify_last_registration(client)
     token = _login(client).json()["access_token"]
     response = client.get("/api/v1/users/me", headers={"Authorization": f"Bearer {token}"})
@@ -128,4 +162,23 @@ def test_current_user_without_token_rejected(client):
 
 def test_current_user_with_invalid_token_rejected(client):
     response = client.get("/api/v1/users/me", headers={"Authorization": "Bearer garbage.token.here"})
+=======
+    token = _login(client).json()["access_token"]
+    response = client.get(
+        "/api/v1/users/me", headers={"Authorization": f"Bearer {token}"}
+    )
+    assert response.status_code == 200
+    assert response.json()["email"] == "dana@example.com"
+
+
+def test_current_user_without_token_rejected(client):
+    response = client.get("/api/v1/users/me")
+    assert response.status_code == 401
+
+
+def test_current_user_with_invalid_token_rejected(client):
+    response = client.get(
+        "/api/v1/users/me", headers={"Authorization": "Bearer garbage.token.here"}
+    )
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
     assert response.status_code == 401

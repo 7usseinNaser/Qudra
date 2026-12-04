@@ -1,8 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+<<<<<<< HEAD
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { GitHubService } from '../../../services/github.service';
 import { GitHubRepo } from '../../../services/types';
+=======
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { GitHubService } from '../../../services/github.service';
+import { GitHubRepo } from '../../../services/types';
+import { Badge } from '../../../components/ui/Badge';
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 import { GithubIcon } from '../../../components/ui/GithubIcon';
 
 export const RepoDetailPage: React.FC = () => {
@@ -73,9 +80,15 @@ export const RepoDetailPage: React.FC = () => {
             </div>
           </div>
 
+<<<<<<< HEAD
           <span style={{ background: 'var(--surface-2)', color: 'var(--ink-2)', padding: '0.3rem 0.65rem', borderRadius: '999px', fontSize: '0.8rem' }}>
             {repo.publicReview ? 'تم جلب بيانات عامة' : 'لم تُجلب بيانات الملخص بعد'}
           </span>
+=======
+          <Badge variant="proof" icon={<CheckCircle2 size={14} />}>
+            <span>تم التحقق من الكود</span>
+          </Badge>
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
         </div>
 
         <p style={{ color: 'var(--ink-2)', fontSize: '0.92rem', lineHeight: 1.6, margin: '0 0 1.5rem' }}>
@@ -106,6 +119,7 @@ export const RepoDetailPage: React.FC = () => {
         </div>
       </div>
 
+<<<<<<< HEAD
       <section style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: '12px', padding: '1.25rem' }}>
         <h2 style={{ fontSize: '1.1rem', fontWeight: 700, margin: '0 0 0.75rem' }}>ملخص البيانات العامة</h2>
         {repo.publicReview ? (
@@ -132,6 +146,37 @@ export const RepoDetailPage: React.FC = () => {
           فتح المستودع على GitHub <ExternalLink size={14} aria-hidden="true" />
         </a>
       </section>
+=======
+      <div style={{ marginBottom: '1rem' }}>
+        <h3 style={{ fontSize: '1.2rem', fontWeight: 700, margin: '0 0 1rem' }}>
+          المهارات المستخرجة من هذا المستودع
+        </h3>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+          {repo.detectedCapabilities?.map((c, i) => (
+            <div
+              key={i}
+              style={{
+                background: 'var(--surface)',
+                border: '1px solid var(--line)',
+                borderRadius: '10px',
+                padding: '1rem 1.25rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between'
+              }}
+            >
+              <div>
+                <h4 style={{ margin: '0 0 0.2rem', fontSize: '1rem', fontWeight: 600 }}>{c.name}</h4>
+                <span style={{ fontSize: '0.78rem', color: 'var(--ink-3)' }}>
+                  فئة {c.category} • تم مطابقة {c.matchedFiles} ملفات برمجية
+                </span>
+              </div>
+              <Badge variant="proof">ثقة {c.confidence}%</Badge>
+            </div>
+          ))}
+        </div>
+      </div>
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
     </div>
   );
 };

@@ -48,6 +48,7 @@ interface RawGitHubApiRepo {
   default_branch?: string;
 }
 
+<<<<<<< HEAD
 interface GitHubReadmeResponse {
   content?: string;
   encoding?: string;
@@ -77,6 +78,34 @@ function decodeBase64Utf8(value: string): string {
   const bytes = Uint8Array.from(raw, character => character.charCodeAt(0));
   return new TextDecoder('utf-8').decode(bytes);
 }
+=======
+const detectCapabilitiesFromLanguage = (lang: string | null, name: string) => {
+  const list = [];
+  const lowerLang = (lang || '').toLowerCase();
+  const lowerName = name.toLowerCase();
+
+  if (lowerLang.includes('python') || lowerName.includes('fastapi') || lowerName.includes('django') || lowerName.includes('flask')) {
+    list.push({ name: 'Python & Backend Architecture', category: 'Backend', confidence: 94, matchedFiles: 24 });
+  }
+  if (lowerLang.includes('typescript') || lowerLang.includes('javascript') || lowerName.includes('react') || lowerName.includes('next')) {
+    list.push({ name: 'React & TypeScript Architecture', category: 'Frontend', confidence: 95, matchedFiles: 36 });
+  }
+  if (lowerLang.includes('sql') || lowerName.includes('postgres') || lowerName.includes('db')) {
+    list.push({ name: 'PostgreSQL & Database Design', category: 'Database', confidence: 90, matchedFiles: 12 });
+  }
+  if (lowerName.includes('docker') || lowerName.includes('k8s') || lowerName.includes('helm') || lowerLang.includes('shell')) {
+    list.push({ name: 'Docker & Containerization', category: 'DevOps', confidence: 88, matchedFiles: 8 });
+  }
+  if (lowerName.includes('rag') || lowerName.includes('ai') || lowerName.includes('llm') || lowerName.includes('agent')) {
+    list.push({ name: 'LLM Orchestration & RAG', category: 'AI / ML', confidence: 92, matchedFiles: 18 });
+  }
+
+  if (list.length === 0) {
+    list.push({ name: `${lang || 'Software'} Engineering`, category: 'Core', confidence: 85, matchedFiles: 15 });
+  }
+  return list;
+};
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
 
 export const GitHubService = {
   getToken(): string | null {
@@ -182,7 +211,11 @@ export const GitHubService = {
       isPrivate: Boolean(item.private),
       isSelected: true,
       isScanned: false,
+<<<<<<< HEAD
       detectedCapabilities: []
+=======
+      detectedCapabilities: detectCapabilitiesFromLanguage(item.language, item.name)
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
     }));
 
     QudraStore.setGitHubRepos(mappedRepos);
@@ -190,6 +223,7 @@ export const GitHubService = {
     return mappedRepos;
   },
 
+<<<<<<< HEAD
   /** Fetch only public, owner repositories without sending a token. */
   async fetchPublicUserRepos(profile: string): Promise<GitHubRepo[]> {
     const username = extractGitHubUsername(profile);
@@ -224,6 +258,8 @@ export const GitHubService = {
     return mappedRepos;
   },
 
+=======
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
   /**
    * Fetch Real File Tree / Directory Contents for a Repo
    */
@@ -333,6 +369,7 @@ export const GitHubService = {
     const headers = this.getAuthHeaders();
 
     const response = await fetch(url, { headers });
+<<<<<<< HEAD
     if (!response.ok) throw new Error(`تعذر جلب لغات المستودع (كود ${response.status})`);
     return (await response.json()) as Record<string, number>;
   },
@@ -376,6 +413,14 @@ export const GitHubService = {
     };
   },
 
+=======
+    if (!response.ok) {
+      return {};
+    }
+    return (await response.json()) as Record<string, number>;
+  },
+
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
   async disconnect(): Promise<void> {
     await new Promise(res => setTimeout(res, 50));
     this.clearToken();
@@ -397,6 +442,7 @@ export const GitHubService = {
   async scanSelectedRepos(onProgress?: (progress: number, stepName: string) => void): Promise<GitHubRepo[]> {
     const repos = QudraStore.getGitHubRepos();
     const selected = repos.filter(r => r.isSelected);
+<<<<<<< HEAD
     if (selected.length === 0) throw new Error('حدد مستودعًا واحدًا على الأقل للمتابعة.');
     if (selected.length > 10) throw new Error('لضمان اكتمال الطلبات، اختر 10 مستودعات أو أقل في كل مرة.');
 
@@ -419,6 +465,30 @@ export const GitHubService = {
     QudraStore.setGitHubRepos(updated);
     onProgress?.(100, 'اكتمل جلب ملخص البيانات العامة للمستودعات المحددة.');
     return updated.filter(repo => reviews.has(repo.id));
+=======
+
+    const steps = [
+      { p: 15, msg: 'استنساخ شجرة الملفات وفحص معمارية الكود...' },
+      { p: 40, msg: 'تحليل الدوال والكلاسات وربط شجرة الـ AST...' },
+      { p: 70, msg: 'مطابقة الكود ومعدل التوثيق مع شجرة المهارات...' },
+      { p: 95, msg: 'توليد أوزان الثقة وبطاقات الإثبات الرقمية...' },
+      { p: 100, msg: 'اكتمل المسح واستخراج الأدلة بنجاح!' }
+    ];
+
+    for (const step of steps) {
+      if (onProgress) onProgress(step.p, step.msg);
+      await new Promise(res => setTimeout(res, 200));
+    }
+
+    const updated = repos.map(r => {
+      if (r.isSelected) {
+        return { ...r, isScanned: true };
+      }
+      return r;
+    });
+    QudraStore.setGitHubRepos(updated);
+    return selected;
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
   },
 
   async getRepoById(id: string): Promise<GitHubRepo | undefined> {

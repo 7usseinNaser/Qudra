@@ -112,12 +112,15 @@ export interface GitHubRepo {
   isPrivate: boolean;
   isSelected?: boolean;
   isScanned?: boolean;
+<<<<<<< HEAD
   publicReview?: {
     collectedAt: string;
     readmeAvailable: boolean;
     readmeHeadings: string[];
     languages: Array<{ name: string; bytes: number }>;
   };
+=======
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
   detectedCapabilities?: {
     name: string;
     category: string;

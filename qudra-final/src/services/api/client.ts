@@ -24,7 +24,11 @@ class ApiClient {
   private baseUrl: string;
 
   constructor() {
+<<<<<<< HEAD
     this.baseUrl = (import.meta.env.VITE_API_BASE_URL || 'https://qudra-platform-api.onrender.com').replace(/\/$/, '');
+=======
+    this.baseUrl = (import.meta.env.VITE_API_BASE_URL || 'https://qudra-backend.onrender.com').replace(/\/$/, '');
+>>>>>>> 8fe9ce392b68033cd5e0e3787cda5995683302a8
   }
 
   public getBaseUrl(): string {
