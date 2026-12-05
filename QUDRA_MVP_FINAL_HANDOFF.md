@@ -287,3 +287,120 @@ alembic downgrade m4_safe_verification_defaults
 ## 10. Bottom line
 
 The MVP now runs as one integrated app with real Google ID-token support, a usable local registration path, restored project/capability/evidence flows, and a passing backend suite plus clean frontend checks. The only thing between this branch and a verified Google login in production is the Google Cloud OAuth configuration and a PostgreSQL migration run — both external to the code and documented above.
+
+
+---
+
+## Final Completion Sprint — December 5, 2026
+
+### 1) GitHub Push Status
+- **PASS (resolved).** The previous HTTP 408 / send-pack disconnect issue did not reproduce on this run.
+- Push used HTTPS with `http.version=HTTP/1.1` (repo already had `http.postbuffer` configured locally). Branch was pushed successfully.
+- No force-push, no history rewrite, no remote branch deletion, no commit deletion.
+
+### 2) Remote Branch Verification
+- `git ls-remote --heads origin integration/mvp-stabilization` verified remote HEAD at:
+  - `57c0f254aa0c082e0c412eee2d1be46597d2cce0` (latest code/security commit pushed before this doc update)
+- Local/remote match was verified after each push.
+
+### 3) Main Branch Synchronization
+- `git fetch origin --prune` succeeded. `origin/main` was at `dedb087` (`Resolve user schema merge conflict`) during this sprint.
+- `origin/main` was merged into `integration/mvp-stabilization` (merge commit `72c90a3`), not the reverse; `main` was not modified.
+- Conflict resolution strategy (evidence-based):
+  - Kept **our** MVP/auth/integration files where this branch had feature fixes (Google auth, config, user model/repo, auth/users routers, auth/evidence schemas, auth/evidence services, frontend login/signup/auth service, auth tests).
+  - For conflicted files not modified by our feature commits, attempted to take main; discovered `origin/main` contained committed unresolved merge-conflict markers in 48 files. Restored our clean baseline versions for those files to avoid shipping broken markers.
+  - Kept auto-merged clean files from main where Git merged without conflicts (`alembic/env.py`, `app/core/exceptions.py`, `app/db/models/__init__.py`, `app/db/models/evidence.py`, `app/main.py`, `app/schemas/user.py`).
+- Backend tests after merge: **171 passed**.
+
+### 4) Google OAuth Real Test Status
+- **BLOCKED (external credentials not available in this environment).**
+- Checked environment presence only (no secrets printed): `GOOGLE_CLIENT_ID` not set, `VITE_GOOGLE_CLIENT_ID` not set.
+- Code readiness (already implemented, unchanged by this sprint): real GIS ID-token flow (`POST /api/v1/auth/google`), backend signature/audience/issuer/expiry/verified-email checks, `google_sub` linking, 503 fail-closed when unconfigured.
+- Required to complete real test:
+  1. Create Google OAuth 2.0 Web Client ID.
+  2. Add authorized JavaScript origins for the real frontend origins (at minimum `http://localhost:5173`, `http://127.0.0.1:5173`, deployed frontend origin).
+  3. Set the same client ID in backend `GOOGLE_CLIENT_ID` and frontend `VITE_GOOGLE_CLIENT_ID`.
+  4. Add test user(s) if OAuth consent screen is in Testing mode.
+  5. Restart backend/frontend and verify in a real browser: new Google account, existing same-verified-email account, already-linked account, conflicting Google subject, invalid token, cancel flow, logout/login, refresh after login.
+
+### 5) PostgreSQL Migration Status
+- **BLOCKED (no safe PostgreSQL environment available).**
+- Checked environment/tooling: `DATABASE_URL` not set, `docker` not found, `psql` not found.
+- Alembic graph check (no DB required): `python -m alembic heads` => `m6_project_evidence_fields (head)`.
+- Migration chain to run on a real test/staging PostgreSQL DB: `m4_safe_verification_defaults -> m5_google_identity -> m6_project_evidence_fields`.
+- Not run: `alembic upgrade head` on PostgreSQL. SQLite remains a non-substitute for this required check.
+- Safety: no production DB operations performed; no destructive DB commands used.
+
+### 6) npm Audit Before/After
+- Location: `qudra-final/`
+- Before: **24 vulnerabilities (2 critical, 10 high, 12 moderate)**.
+- Action: `npm audit fix` (non-breaking only). No `--force`.
+- After: **2 vulnerabilities (1 high, 1 moderate)**.
+- Remaining:
+  - `react-router` / `react-router-dom` (installed `react-router-dom@6.30.6`) — advisories require upgrade to `7.18.7` (`npm audit fix --force`, breaking major upgrade v6->v7). Not applied to avoid routing regressions.
+- Post-fix verification: `npm run typecheck` PASS, `npm run lint` PASS (0 errors, 2 pre-existing warnings), `npm run build` PASS.
+
+### 7) Backend Test Results
+- `python -m pytest -q` (after main-sync merge resolution): **PASS — 171 passed in 72.31s**.
+- Google auth/local-registration tests included in suite (see prior sprint for specific coverage).
+
+### 8) Frontend Test Results
+- `npm run typecheck`: **PASS**.
+- `npm run lint`: **PASS (0 errors, 2 pre-existing warnings)**.
+  - `src/pages/github/RepoDeepInspectorPage.tsx:108` (`react-hooks/exhaustive-deps`, pre-existing)
+  - `src/pages/import/m04/M04DetailsPage.tsx:130` (`react-hooks/exhaustive-deps`, pre-existing)
+- `npm run build`: **PASS** (built successfully after audit fix).
+- Frontend automated unit/E2E tests: **NOT RUN (no frontend test suite in project).**
+
+### 9) Integration Test Results
+- Prior sprint (unchanged runtime code) evidence: local API smoke PASS (health/register/login/me/project/capability/evidence/profile; Google endpoint without client ID returned 503 fail-closed). Browser UI smoke PASS (RTL login, Google-unconfigured state, signup notice, email/password login to `/onboarding/role`, token stored).
+- This sprint: no runtime feature code changed after those smokes except merge-resolution selection and non-breaking lockfile updates; backend suite and frontend typecheck/lint/build re-run after changes: **PASS**.
+- Real Google browser E2E: **BLOCKED** (no Google client/test user).
+- PostgreSQL-backed integration: **BLOCKED** (no PostgreSQL).
+
+### 10) Remaining Blockers
+- Real Google OAuth end-to-end requires Google Cloud OAuth Web Client ID + authorized origins + test user.
+- PostgreSQL migration execution and Postgres-backed test run require a safe PostgreSQL test/staging environment/credentials.
+- 2 remaining frontend vulnerabilities in `react-router-dom` v6 require a planned v6->v7 migration (breaking).
+
+### 11) Exact Required External Credentials / Inputs
+- `GOOGLE_CLIENT_ID` (backend) = Google OAuth 2.0 Web Application client ID.
+- `VITE_GOOGLE_CLIENT_ID` (frontend) = same client ID.
+- Google OAuth consent screen test user(s) (if app is in Testing mode).
+- Authorized JavaScript origins registered in Google Cloud for every frontend origin used.
+- Safe PostgreSQL connection details for a test/staging DB (`DATABASE_URL`) with permission to run migrations (no production data).
+
+### 12) Latest Commit Hash
+- Latest code commit pushed before this handoff update: `57c0f254aa0c082e0c412eee2d1be46597d2cce0` (`security: apply non-breaking npm audit fixes`).
+- Merge sync commit: `72c90a324b3bf960183c1b7f29fa1c2b8f0fef43`.
+- This handoff document update commit: see final push verification in git log/ls-remote.
+
+### 13) Final Run Instructions
+```bash
+# Backend (from repo root)
+python -m pip install -r requirements.txt
+# set env vars (do not commit): DATABASE_URL, JWT_SECRET_KEY, GOOGLE_CLIENT_ID, FRONTEND_BASE_URL, ALLOWED_ORIGINS
+python -m alembic upgrade head   # run only against a safe test/staging PostgreSQL DB
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+# Frontend
+cd qudra-final
+npm ci
+# set qudra-final/.env: VITE_API_BASE_URL, VITE_GOOGLE_CLIENT_ID
+npm run typecheck && npm run lint && npm run build
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+Verification commands used in this sprint:
+```bash
+git status
+git fetch origin --prune
+git ls-remote --heads origin integration/mvp-stabilization
+python -m pytest -q
+python -m alembic heads
+cd qudra-final && npm audit --json
+cd qudra-final && npm audit fix
+cd qudra-final && npm run typecheck
+cd qudra-final && npm run lint
+cd qudra-final && npm run build
+```
