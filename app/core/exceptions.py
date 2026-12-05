@@ -98,4 +98,3 @@ class ProblemAnalysisFailedError(AppError):
 class ProblemNotAnalyzedError(AppError):
     status_code = 400
     detail = "Problem has not been analyzed yet."
-

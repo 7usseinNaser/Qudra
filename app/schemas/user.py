@@ -1,6 +1,5 @@
 import uuid
 from datetime import datetime
-
 from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
@@ -19,7 +18,7 @@ class UserRead(BaseModel):
     email: EmailStr
     full_name: str
     is_active: bool
-    email_verified: bool = False
+    email_verified: bool = True
     created_at: datetime
 
 
