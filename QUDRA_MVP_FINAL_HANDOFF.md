@@ -370,12 +370,39 @@ The MVP now runs as one integrated app with real Google ID-token support, a usab
 - Authorized JavaScript origins registered in Google Cloud for every frontend origin used.
 - Safe PostgreSQL connection details for a test/staging DB (`DATABASE_URL`) with permission to run migrations (no production data).
 
-### 12) Latest Commit Hash
-- Latest code commit pushed before this handoff update: `57c0f254aa0c082e0c412eee2d1be46597d2cce0` (`security: apply non-breaking npm audit fixes`).
-- Merge sync commit: `72c90a324b3bf960183c1b7f29fa1c2b8f0fef43`.
-- This handoff document update commit: see final push verification in git log/ls-remote.
+### 12) React Router Vulnerability Assessment (remaining 2)
+- Remaining advisories (after non-breaking `npm audit fix`): `react-router` / `react-router-dom@6.30.6` — **1 high, 1 moderate** (open redirect / ReDoS class advisories; fix reported as `react-router-dom@7.18.7`).
+- Impact assessment: app uses `react-router-dom` v6 data-router APIs (`createBrowserRouter`) across many routes; upgrade to v7 is a **major/breaking migration** with import/behavior changes possible.
+- Decision: **NOT applied on delivery branch** (too risky to force-upgrade without a dedicated migration/test pass). No `npm audit fix --force` used.
+- Safe plan: create a separate migration branch, upgrade to v7, follow React Router v6->v7 migration guide, run full typecheck/lint/build and manual route smoke (login/signup/protected/dashboard/all major pages), then merge only after PASS.
 
-### 13) Final Run Instructions
+### 13) Final Delivery Status Table
+
+| Feature | Status | Test Evidence | Blocker |
+|---|---|---|---|
+| Google Login | Code ready / BLOCKED for real OAuth | Unit/integration tests pass (`test_google_auth.py` in 171-suite); local API without client ID returns 503 fail-closed; browser showed unconfigured state (prior sprint). | No Google OAuth Web Client ID / authorized origins / test user in environment |
+| Backend | PASS | `python -m pytest -q` => 171 passed (72.31s) after main sync; local API smoke previously PASS. | No PostgreSQL-backed run in this environment |
+| Frontend | PASS | `npm run typecheck` PASS; `npm run lint` PASS (0 errors, 2 pre-existing warnings); `npm run build` PASS. | No frontend automated E2E/unit suite |
+| PostgreSQL | BLOCKED (not executed) | `alembic heads` => `m6_project_evidence_fields` (head). Migration chain verified statically. | No `DATABASE_URL` / no Docker / no psql / no safe test DB |
+| AI Services | NOT RUN (this sprint) | Code present; no live AI-provider execution evidence collected this sprint. | No verified AI provider credentials/runtime smoke in this session |
+| Project Management | PASS (local smoke, prior sprint) | API smoke: project create/read with `technologies`/`contribution` PASS on SQLite. | PostgreSQL-backed verification not run |
+| Evidence | PASS (local smoke, prior sprint) | Capability tagging created PENDING PROJECT evidence; evidence listing PASS. | PostgreSQL-backed verification not run |
+| Capability Profile | PASS (local smoke, prior sprint) | `/users/me/capabilities` breakdown + `/users/me/capability-profile` PASS. | PostgreSQL-backed verification not run |
+| Skill Gap | NOT RUN (this sprint) | Not re-smoked end-to-end in this sprint. | Needs end-to-end flow/data verification in target environment |
+| Matching | NOT RUN (this sprint) | Not re-smoked end-to-end in this sprint. | Needs end-to-end flow/data verification in target environment |
+| Team Composer | NOT RUN (this sprint) | Not re-smoked end-to-end in this sprint. | Needs end-to-end flow/data verification in target environment |
+| Workspace | NOT RUN (this sprint) | Not re-smoked end-to-end in this sprint. | Needs end-to-end flow/data verification in target environment |
+
+### 14) Final Handoff Summary (required)
+- آخر Commit مدفوع ومُتحقق منه على Remote قبل تعديل هذه الإضافة: `0bfe91cb756638faedc856e40c4434b3cc9dd41b`. (Commit هذا التحديث النهائي سيُدفع ويُتحقق منه مباشرة بعد الحفظ.)
+- رابط الفرع: https://github.com/7usseinNaser/Qudra/tree/integration/mvp-stabilization
+- الاختبارات المنفذة: `pytest -q` (171 PASS)، `alembic heads` (PASS)، `npm audit --json` + `npm audit fix` (non-breaking)، `npm run typecheck` (PASS)، `npm run lint` (PASS, 2 pre-existing warnings)، `npm run build` (PASS)، فحص/دفع/تحقق Git remote (PASS). اختبار Google OAuth الحقيقي بالمتصفح = BLOCKED. تنفيذ migration على PostgreSQL = BLOCKED.
+- المشاكل المتبقية: Google OAuth يحتاج بيانات Google Cloud حقيقية؛ PostgreSQL يحتاج بيئة اختبار آمنة؛ ثغرتا `react-router-dom` v6 تحتاجان ترقية major إلى v7 بخطة منفصلة؛ لا توجد اختبارات E2E frontend آلية.
+- خطوات تشغيل المشروع: انظر قسم "15) Final Run Instructions".
+- متطلبات تشغيل Google OAuth: `GOOGLE_CLIENT_ID` (backend) + `VITE_GOOGLE_CLIENT_ID` (frontend) نفس Web Client ID، Authorized JavaScript Origins، Test User إذا كان consent screen بوضع Testing.
+- متطلبات PostgreSQL: `DATABASE_URL` لقاعدة اختبار/ستيج آمنة، تشغيل `alembic upgrade head`، ثم إعادة اختبارات backend على Postgres.
+
+### 15) Final Run Instructions
 ```bash
 # Backend (from repo root)
 python -m pip install -r requirements.txt
